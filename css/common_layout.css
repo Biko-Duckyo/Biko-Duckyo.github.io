@@ -617,6 +617,16 @@ html[data-theme="dark"] {
 }
 /* BIKO_FOUNDATIONS_END */
 
+/* ---------- 图片遮罩语义令牌：只用于压暗图像，不复用文字 alpha 色阶 ---------- */
+/* 这些令牌始终表示深色遮罩；不随主题反转，避免 Radix alpha 在 dark 下变成白雾。 */
+:root {
+  --ui-image-veil-soft: rgba(4, 9, 18, .12);
+  --ui-image-veil-medium: rgba(4, 9, 18, .42);
+  --ui-image-veil-strong: rgba(4, 9, 18, .72);
+  --ui-image-veil-heavy: rgba(4, 9, 18, .86);
+}
+
+
 /* ---------- 语义色：追番状态 / 评分（语义色不随明暗翻转，软底随主题微调） ---------- */
 :root {
   --status-plan: var(--rdx-blue-10);
