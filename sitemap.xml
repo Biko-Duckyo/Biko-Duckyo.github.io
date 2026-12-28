@@ -11,6 +11,15 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/about/index.html</loc>
+    
+    <lastmod>2026-12-28</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/anime/index.html</loc>
     
     <lastmod>2026-12-27</lastmod>
@@ -83,15 +92,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/nmr/19/</loc>
-    
-    <lastmod>2026-12-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/nmr/06/</loc>
     
     <lastmod>2026-12-17</lastmod>
@@ -101,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/21/</loc>
+    <loc>https://biko-duckyo.pages.dev/nmr/19/</loc>
     
     <lastmod>2026-12-17</lastmod>
     
@@ -110,7 +110,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/20/</loc>
+    <loc>https://biko-duckyo.pages.dev/lect/18/</loc>
     
     <lastmod>2026-12-17</lastmod>
     
@@ -128,7 +128,16 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/18/</loc>
+    <loc>https://biko-duckyo.pages.dev/lect/20/</loc>
+    
+    <lastmod>2026-12-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/lect/21/</loc>
     
     <lastmod>2026-12-17</lastmod>
     
@@ -155,15 +164,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/exp/02/</loc>
-    
-    <lastmod>2026-12-17</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/cal/04/</loc>
     
     <lastmod>2026-12-17</lastmod>
@@ -173,7 +173,16 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/cal/02/</loc>
+    <loc>https://biko-duckyo.pages.dev/exp/02/</loc>
+    
+    <lastmod>2026-12-17</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/cal/03/</loc>
     
     <lastmod>2026-12-15</lastmod>
     
@@ -182,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/cal/03/</loc>
+    <loc>https://biko-duckyo.pages.dev/cal/02/</loc>
     
     <lastmod>2026-12-15</lastmod>
     
@@ -299,25 +308,16 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/lect/01/</loc>
+    
+    <lastmod>2026-11-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/lect/02/</loc>
-    
-    <lastmod>2026-11-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/lect/04/</loc>
-    
-    <lastmod>2026-11-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/lect/05/</loc>
     
     <lastmod>2026-11-25</lastmod>
     
@@ -335,6 +335,15 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/lect/05/</loc>
+    
+    <lastmod>2026-11-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/lect/06/</loc>
     
     <lastmod>2026-11-25</lastmod>
@@ -344,7 +353,16 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/01/</loc>
+    <loc>https://biko-duckyo.pages.dev/lect/04/</loc>
+    
+    <lastmod>2026-11-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/lect/07/</loc>
     
     <lastmod>2026-11-25</lastmod>
     
@@ -371,15 +389,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/07/</loc>
-    
-    <lastmod>2026-11-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/lect/10/</loc>
     
     <lastmod>2026-11-25</lastmod>
@@ -389,7 +398,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/lect/13/</loc>
+    <loc>https://biko-duckyo.pages.dev/lect/11/</loc>
     
     <lastmod>2026-11-25</lastmod>
     
@@ -407,7 +416,25 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/lect/13/</loc>
+    
+    <lastmod>2026-11-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/lect/14/</loc>
+    
+    <lastmod>2026-11-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/lect/16/</loc>
     
     <lastmod>2026-11-25</lastmod>
     
@@ -426,24 +453,6 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/lect/17/</loc>
-    
-    <lastmod>2026-11-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/lect/16/</loc>
-    
-    <lastmod>2026-11-25</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/lect/11/</loc>
     
     <lastmod>2026-11-25</lastmod>
     
@@ -488,15 +497,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/conf/02/</loc>
-    
-    <lastmod>2026-11-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/conf/05/</loc>
     
     <lastmod>2026-11-24</lastmod>
@@ -506,16 +506,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/conf/03/</loc>
-    
-    <lastmod>2026-11-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/conf/06/</loc>
+    <loc>https://biko-duckyo.pages.dev/conf/02/</loc>
     
     <lastmod>2026-11-24</lastmod>
     
@@ -533,7 +524,16 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/conf/08/</loc>
+    <loc>https://biko-duckyo.pages.dev/conf/03/</loc>
+    
+    <lastmod>2026-11-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/conf/07/</loc>
     
     <lastmod>2026-11-24</lastmod>
     
@@ -543,6 +543,15 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/conf/09/</loc>
+    
+    <lastmod>2026-11-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/conf/06/</loc>
     
     <lastmod>2026-11-24</lastmod>
     
@@ -587,7 +596,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/conf/07/</loc>
+    <loc>https://biko-duckyo.pages.dev/conf/08/</loc>
     
     <lastmod>2026-11-24</lastmod>
     
@@ -875,6 +884,15 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/hexo/install/</loc>
+    
+    <lastmod>2026-11-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/hexo/tags/</loc>
     
     <lastmod>2026-11-15</lastmod>
@@ -894,15 +912,6 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/ca/03/</loc>
-    
-    <lastmod>2026-11-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/install/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -938,6 +947,15 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/mag/01/</loc>
+    
+    <lastmod>2026-11-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/mag/03/</loc>
     
     <lastmod>2026-11-15</lastmod>
@@ -956,25 +974,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/mag/01/</loc>
-    
-    <lastmod>2026-11-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/nmr/03/</loc>
-    
-    <lastmod>2026-11-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/nmr/18/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1001,7 +1001,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/res/vpn/</loc>
+    <loc>https://biko-duckyo.pages.dev/nmr/18/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1011,6 +1011,15 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/hexo/start/</loc>
+    
+    <lastmod>2026-11-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/res/vpn/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1046,7 +1055,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/category-tiles/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/mods/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1064,16 +1073,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/mods/</loc>
-    
-    <lastmod>2026-11-15</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/two-col/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/category-tiles/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1091,7 +1091,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/kv/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/history/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1100,7 +1100,16 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/history/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/two-col/</loc>
+    
+    <lastmod>2026-11-15</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/hexo/kv/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1118,7 +1127,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/clock-widget/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/aplayer/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1127,7 +1136,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/hexo/aplayer/</loc>
+    <loc>https://biko-duckyo.pages.dev/hexo/clock-widget/</loc>
     
     <lastmod>2026-11-15</lastmod>
     
@@ -1778,6 +1787,13 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E6%A0%87%E7%AD%BE%E5%A4%96%E6%8C%82/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -1863,6 +1879,13 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E5%8F%AF%E6%BF%80%E6%B4%BBT1%E5%AF%B9%E6%AF%94%E5%89%82/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%BB%E5%AD%A6%E5%8F%B2/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1981,62 +2004,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%BB%91%E8%A1%80%E8%A1%80%E6%A0%93%E6%88%90%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/eStroke/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E6%B0%A7%E5%8C%96%E9%93%81/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/CEST/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/SSE-CEST/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E7%A3%81%E5%9B%BE/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%AB%98%E6%A2%AF%E5%BA%A6MRI/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%BB%E5%AD%A6%E5%8F%B2/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/MRSI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -2093,98 +2060,49 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/OPM-MEG/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%BB%91%E8%A1%80%E8%A1%80%E6%A0%93%E6%88%90%E5%83%8F/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/129Xe/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/eStroke/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%82%BA%E9%83%A8MRI/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E6%B0%A7%E5%8C%96%E9%93%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E8%B0%83%E6%8E%A7/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/CEST/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%A3%B0%E5%88%BA%E6%BF%80/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/SSE-CEST/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%B7%B1%E9%83%A8%E8%84%91%E5%88%BA%E6%BF%80/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E7%A3%81%E5%9B%BE/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/MRI%E9%85%8D%E5%87%86/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%BF%83%E8%84%8FLGE/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E6%9C%BA%E6%8E%A5%E5%8F%A3%E7%94%B5%E6%9E%81/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%AF%E5%8C%96%E5%AD%A6%E4%BD%8D%E7%A7%BBNMR/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%B5%E5%8C%96%E5%AD%A6%E5%8F%91%E5%85%89/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/SANDI/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/TDDMRI/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%AB%98%E6%A2%AF%E5%BA%A6MRI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2226,6 +2144,13 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E8%B0%83%E6%8E%A7/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E5%BC%A5%E6%95%A3MRI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -2240,14 +2165,49 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/MRx/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/OPM-MEG/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E5%8F%82%E6%95%B0%E5%AE%9A%E9%87%8FMRI/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/129Xe/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%82%BA%E9%83%A8MRI/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%A3%B0%E5%88%BA%E6%BF%80/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%B7%B1%E9%83%A8%E8%84%91%E5%88%BA%E6%BF%80/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E5%BD%B1%E5%83%8F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8A%9F%E8%83%BDMRI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2261,14 +2221,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/EPTI/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/GRASE/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/TMAS/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2318,6 +2271,55 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E8%AF%8A%E7%96%97%E4%B8%80%E4%BD%93MRI/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/MRI%E9%85%8D%E5%87%86/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%BF%83%E8%84%8FLGE/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E6%9C%BA%E6%8E%A5%E5%8F%A3%E7%94%B5%E6%9E%81/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%AF%E5%8C%96%E5%AD%A6%E4%BD%8D%E7%A7%BBNMR/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%B5%E5%8C%96%E5%AD%A6%E5%8F%91%E5%85%89/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/SANDI/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/TDDMRI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2450,20 +2452,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/GitHub/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E5%BF%83%E8%82%8C%E8%82%8C%E9%92%99%E8%9B%8B%E7%99%BD/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -2521,6 +2509,20 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E9%98%9C%E5%A4%96%E5%8C%BB%E9%99%A2/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/GitHub/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2597,21 +2599,42 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E5%BD%B1%E5%83%8F/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%87%9D%E8%81%9A%E6%80%81%E7%A3%81%E5%AD%A6/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8A%9F%E8%83%BDMRI/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E7%9F%A9/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/TMAS/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/Hund%E8%A7%84%E5%88%99/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%8C%96%E7%8E%87/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E6%BB%9E%E5%9B%9E%E7%BA%BF/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2689,48 +2712,6 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/SAR%E7%A3%81%E7%83%AD/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%87%9D%E8%81%9A%E6%80%81%E7%A3%81%E5%AD%A6/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E7%9F%A9/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/Hund%E8%A7%84%E5%88%99/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%8C%96%E7%8E%87/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E6%BB%9E%E5%9B%9E%E7%BA%BF/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2821,69 +2802,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A9%BA%E9%97%B4%E7%BC%96%E7%A0%81/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/K%E7%A9%BA%E9%97%B4/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%A2%AF%E5%BA%A6%E7%BA%BF%E5%9C%88/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%BC%9B%E8%B1%AB%E5%BC%80%E5%85%B3/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/MRSw/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81%E7%BA%B3%E7%B1%B3%E9%A2%97%E7%B2%92/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%96%E7%90%83%E5%BC%9B%E8%B1%AB%E7%90%86%E8%AE%BA/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/T1%E5%8A%A0%E6%9D%83/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -2912,6 +2830,34 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A9%BA%E9%97%B4%E7%BC%96%E7%A0%81/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/K%E7%A9%BA%E9%97%B4/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%A2%AF%E5%BA%A6%E7%BA%BF%E5%9C%88/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E5%B0%84%E9%A2%91%E7%BA%BF%E5%9C%88/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -2934,6 +2880,20 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/MRI%E7%A1%AC%E4%BB%B6/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%88%90%E5%83%8F%E6%B5%81%E7%A8%8B/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%80%BB%E8%A7%88/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2975,14 +2935,56 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%88%90%E5%83%8F%E6%B5%81%E7%A8%8B/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%BC%9B%E8%B1%AB%E5%BC%80%E5%85%B3/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%80%BB%E8%A7%88/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/MRSw/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81%E7%BA%B3%E7%B1%B3%E9%A2%97%E7%B2%92/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%96%E7%90%83%E5%BC%9B%E8%B1%AB%E7%90%86%E8%AE%BA/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%9F%E7%89%A9%E4%BC%A0%E6%84%9F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/Cloudflare/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3024,27 +3026,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/Cloudflare/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/MRI%E5%BA%8F%E5%88%97/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -3080,21 +3061,28 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%AB%98%E6%A2%AF%E5%BA%A6/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/MRx/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E5%AF%BC%E7%A3%81%E4%BD%93/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E5%8F%82%E6%95%B0%E5%AE%9A%E9%87%8FMRI/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%BD%8E%E5%9C%BA%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/EPTI/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/GRASE/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3136,6 +3124,48 @@
   </url>
   
   <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%BD%B1%E5%83%8F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%AE%9A%E9%87%8F%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E6%B5%8B%E7%BB%98/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%AB%98%E6%A2%AF%E5%BA%A6/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E5%AF%BC%E7%A3%81%E4%BD%93/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%BD%8E%E5%9C%BA%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E8%B4%A2%E5%8A%A1%E6%8A%A5%E9%94%80/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -3164,7 +3194,42 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%AE%9A%E9%87%8F%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%BC%A5%E6%95%A3%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%85%B1%E6%8C%AF%E6%B3%A2%E8%B0%B1/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E4%BD%8D%E7%A7%BB/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%BB%A3%E8%B0%A2%E6%88%90%E5%83%8F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%B0%98%E4%BB%A3%E8%B0%A2%E6%88%90%E5%83%8F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E6%9E%81%E5%8C%96%E7%A2%B313/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3199,56 +3264,21 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%85%B1%E6%8C%AF%E6%B3%A2%E8%B0%B1/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%AE%A1%E5%A3%81%E6%88%90%E5%83%8F/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E4%BD%8D%E7%A7%BB/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8E%8B%E7%BC%A9%E6%84%9F%E7%9F%A5/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%BB%A3%E8%B0%A2%E6%88%90%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%BC%A5%E6%95%A3%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%B0%98%E4%BB%A3%E8%B0%A2%E6%88%90%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E6%9E%81%E5%8C%96%E7%A2%B313/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%BD%B1%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E6%B5%8B%E7%BB%98/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%BB%91%E8%A1%80%E6%88%90%E5%83%8F/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3318,27 +3348,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%AE%A1%E5%A3%81%E6%88%90%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8E%8B%E7%BC%A9%E6%84%9F%E7%9F%A5/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%BB%91%E8%A1%80%E6%88%90%E5%83%8F/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E6%9F%94%E6%80%A7%E7%94%B5%E6%9E%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -3347,104 +3356,6 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E8%84%91%E7%94%B5%E9%87%87%E9%9B%86%E8%8A%AF%E7%89%87/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E5%8C%BB%E5%AD%A6/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%B2%BB%E7%96%97/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%BA%8C%E6%B0%A7%E5%8C%96%E9%94%B0/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/XAFS/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%9F%E7%89%A9%E6%9D%90%E6%96%99/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%85%B1%E6%8C%AF%E5%BC%95%E5%AF%BC%E4%BB%8B%E5%85%A5/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81%E6%B0%A7%E5%8C%96%E9%93%81/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E5%8F%91%E5%85%89/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%85%A8%E8%A1%80%E6%A3%80%E6%B5%8B/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%8E%B0%E5%9C%BA%E5%BF%AB%E9%80%9F%E6%A3%80%E6%B5%8B/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%80%A5%E6%80%A7%E5%86%A0%E8%84%89%E7%BB%BC%E5%90%88%E5%BE%81/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%83%B8%E7%97%9B%E4%B8%AD%E5%BF%83/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%B4%E5%BA%8A%E6%8C%87%E5%8D%97/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3472,35 +3383,133 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%BC%BB%E8%84%91%E9%80%92%E9%80%81/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/XAFS/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%BC%BB%E5%96%B7%E8%A3%85%E7%BD%AE/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%94%9F%E7%89%A9%E6%9D%90%E6%96%99/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%AD%E6%9E%A2%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E5%8C%BB%E5%AD%A6/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%BD%AC%E5%8C%96%E5%8C%BB%E5%AD%A6/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%B2%BB%E7%96%97/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%9B%91%E7%AE%A1/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%BA%8C%E6%B0%A7%E5%8C%96%E9%94%B0/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%85%B1%E6%8C%AF%E5%BC%95%E5%AF%BC%E4%BB%8B%E5%85%A5/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%B6%85%E9%A1%BA%E7%A3%81%E6%B0%A7%E5%8C%96%E9%93%81/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%9B%BE%E5%83%8F%E9%85%8D%E5%87%86/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%80%A5%E6%80%A7%E5%86%A0%E8%84%89%E7%BB%BC%E5%90%88%E5%BE%81/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%83%B8%E7%97%9B%E4%B8%AD%E5%BF%83/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%B4%E5%BA%8A%E6%8C%87%E5%8D%97/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E5%8F%91%E5%85%89/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%85%A8%E8%A1%80%E6%A3%80%E6%B5%8B/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%8E%B0%E5%9C%BA%E5%BF%AB%E9%80%9F%E6%A3%80%E6%B5%8B/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%87%AA%E6%97%8B%E7%94%B5%E5%AD%90/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E5%BD%A2%E6%80%81%E8%AE%A1%E7%AE%97/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/MTJ/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%89%E5%86%B2%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/XOR/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3508,27 +3517,6 @@
   
   <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E7%A3%81%E5%85%B1%E6%8C%AF/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E4%BA%A4%E6%8D%A2/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E6%8E%A2%E9%92%88/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%85%8D%E7%96%AB%E6%88%90%E5%83%8F/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3570,35 +3558,63 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%87%AA%E6%97%8B%E7%94%B5%E5%AD%90/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%8C%96%E5%AD%A6%E4%BA%A4%E6%8D%A2/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E7%A5%9E%E7%BB%8F%E5%BD%A2%E6%80%81%E8%AE%A1%E7%AE%97/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%BA%B3%E7%B1%B3%E6%8E%A2%E9%92%88/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/MTJ/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%85%8D%E7%96%AB%E6%88%90%E5%83%8F/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E8%84%89%E5%86%B2%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%BC%BB%E8%84%91%E9%80%92%E9%80%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/XOR/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%BC%BB%E5%96%B7%E8%A3%85%E7%BD%AE/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E4%B8%AD%E6%9E%A2%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E8%BD%AC%E5%8C%96%E5%8C%BB%E5%AD%A6/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E7%9B%91%E7%AE%A1/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/%E9%AD%94%E6%94%B9/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3682,13 +3698,6 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E9%AD%94%E6%94%B9/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%A9%E6%B0%94/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -3738,14 +3747,7 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E6%8E%A2%E9%92%88%E5%8C%96%E5%AD%A6/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://biko-duckyo.pages.dev/tags/BAPTA/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3808,7 +3810,14 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/</loc>
+    <loc>https://biko-duckyo.pages.dev/tags/%E6%8E%A2%E9%92%88%E5%8C%96%E5%AD%A6/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://biko-duckyo.pages.dev/tags/BAPTA/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3880,14 +3889,14 @@
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/categories/%E5%89%8D%E6%B2%BF%E7%9F%A5%E8%AF%86%E8%AE%B2%E4%B9%89/</loc>
+    <loc>https://biko-duckyo.pages.dev/categories/PhD%E4%B9%8B%E8%B7%AF/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://biko-duckyo.pages.dev/categories/PhD%E4%B9%8B%E8%B7%AF/</loc>
+    <loc>https://biko-duckyo.pages.dev/categories/%E5%89%8D%E6%B2%BF%E7%9F%A5%E8%AF%86%E8%AE%B2%E4%B9%89/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

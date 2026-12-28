@@ -1,0 +1,16 @@
+{
+  "generated": "2026-12-28T09:16:04.194Z",
+  "primary": "https://biko-duckyo.pages.dev",
+  "lines": [
+    {
+      "id": "cf-main",
+      "name": "主线路",
+      "host": "biko-duckyo.pages.dev",
+      "url": "https://biko-duckyo.pages.dev/",
+      "platform": "Cloudflare Pages",
+      "region": "Anycast 边缘网络",
+      "role": "primary",
+      "status": "online"
+    }
+  ]
+}

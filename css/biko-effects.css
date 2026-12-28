@@ -1,0 +1,91 @@
+/* ============================================================
+ * 氛围特效层（星空 / 霓虹 / 雪花 / 萤火虫 / 猫咪 / 听话鼠标 / 涟漪）
+ * ------------------------------------------------------------
+ * 层级契约：全层 pointer-events:none，绝不拦截点击。
+ * 首页 dashboard 已有 #biko-dash-veil(z-index:2) 与 .dash-card(z-index:110)，
+ * 背景类特效用 z-index:3 落在遮罩之上、卡片之下；
+ * 交互类特效（涟漪/鼠标光点）z-index:1200，低于灵动岛/抽屉(1250+)。
+ * ============================================================ */
+.biko-effects-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.biko-effects-layer .biko-fx { position: absolute; inset: 0; pointer-events: none; }
+
+/* 星空 */
+.biko-fx-stars i {
+  position: absolute; left: var(--sx); top: var(--sy);
+  width: 2px; height: 2px; border-radius: 50%;
+  background: var(--rdx-slate-12);
+  opacity: var(--so);
+  animation: biko-fx-twinkle var(--sd) ease-in-out infinite alternate;
+}
+@keyframes biko-fx-twinkle { from { opacity: .15; transform: scale(.7); } to { opacity: var(--so); transform: scale(1.2); } }
+
+/* 霓虹彩灯（深夜，顶缘低饱和彩色渐变光带） */
+.biko-fx-neon {
+  background: linear-gradient(90deg, var(--rdx-red-9), var(--rdx-amber-9), var(--rdx-green-9), var(--rdx-blue-9), var(--rdx-violet-9), var(--rdx-red-9));
+  background-size: 200% 100%;
+  height: 3px; inset: 0 0 auto 0; opacity: .55;
+  animation: biko-fx-neon 8s linear infinite;
+}
+@keyframes biko-fx-neon { to { background-position: 200% 0; } }
+
+/* 雪花 + 底部薄积雪 */
+.biko-fx-snow i {
+  position: absolute; top: -12px; left: var(--fx);
+  width: var(--fs); height: var(--fs); border-radius: 50%;
+  background: var(--rdx-slate-12); opacity: .7;
+  animation: biko-fx-snow var(--fd) linear var(--fde) infinite;
+}
+.biko-fx-snow-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+  background: var(--rdx-slate-12); opacity: .18;
+}
+@keyframes biko-fx-snow { to { transform: translateY(105vh) translateX(24px); } }
+
+/* 萤火虫微光（默认开启） */
+.biko-fx-fireflies i {
+  position: absolute; left: var(--px); top: var(--py);
+  width: var(--ps); height: var(--ps); border-radius: 50%;
+  background: var(--rdx-amber-9);
+  box-shadow: 0 0 8px var(--rdx-amber-a9);
+  animation: biko-fx-fly var(--pd) ease-in-out var(--pde) infinite alternate;
+}
+@keyframes biko-fx-fly {
+  0% { opacity: .1; transform: translate3d(0, 0, 0); }
+  50% { opacity: .85; transform: translate3d(14px, -22px, 0); }
+  100% { opacity: .25; transform: translate3d(-10px, 12px, 0); }
+}
+
+/* 猫咪挂件：右下角，抬高到卡片之上但避开下功能区 */
+.biko-fx-cat {
+  position: fixed; right: 20px; bottom: 96px; inset: auto;
+  z-index: 1200; font-size: 24px; opacity: .8;
+  animation: biko-fx-bob 3s ease-in-out infinite alternate;
+}
+@keyframes biko-fx-bob { to { transform: translateY(-6px); } }
+
+/* 听话鼠标 */
+.biko-fx-mouse {
+  position: fixed; left: 0; top: 0; inset: auto;
+  z-index: 1200; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; border: .5px solid var(--biko-beauty-color, var(--accent));
+  opacity: 0; transition: opacity 200ms ease;
+}
+.biko-fx-mouse.is-on { opacity: .6; }
+
+/* 点击涟漪 */
+.biko-fx-ripple {
+  position: fixed; z-index: 1200; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%; border: .5px solid var(--biko-beauty-color, var(--accent));
+  animation: biko-fx-ripple 700ms ease-out forwards;
+}
+@keyframes biko-fx-ripple { to { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .biko-effects-layer * { animation: none !important; }
+}

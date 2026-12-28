@@ -194,9 +194,13 @@
   function realDark() {
     return document.documentElement.getAttribute('data-theme') === 'dark'
   }
-  // 顶栏与齿轮面板共用的太阳/月亮 SVG 图标；同时同步齿轮面板按钮的 <i>
+  // 统一「目标语义」：图标与文案都表达「点击后切换到哪种外观」。
+  // 深夜模式显示太阳 /「切换到浅色外观」，浅昼模式显示月亮 /「切换到深色外观」，
+  // 与参考站 Fomalhaut 及灵动岛控制中心一致，避免「显示当前还是目标」的歧义。
   function updateAllIcons() {
     var nowDark = realDark()
+    var goal = nowDark ? '浅色' : '深色'
+    var goalLabel = '切换到' + goal + '外观'
     var modeIcon = document.getElementById('modeicon')
     if (modeIcon) modeIcon.setAttribute('xlink:href', nowDark ? '#icon-sun' : '#icon-moon')
     var gearIcons = document.querySelectorAll('#rightside-config-show button[title*="dark"] i, ' +
@@ -204,46 +208,125 @@
     for (var i = 0; i < gearIcons.length; i++) {
       gearIcons[i].className = nowDark ? 'fas fa-sun' : 'fas fa-moon'
     }
+    // 右键菜单图标曾写死 fa-moon，随主题同步并明确目标文案
+    var rmIcon = document.querySelector('#menu-darkmode i')
+    if (rmIcon) rmIcon.className = nowDark ? 'fas fa-sun' : 'fas fa-moon'
+    var rmText = document.querySelector('#menu-darkmode span')
+    if (rmText) rmText.textContent = goalLabel
+    // 顶栏与齿轮按钮的 title 明确为切换目标，取代中性的「日间和夜间模式切换」
+    var darkmodeBtn = document.getElementById('darkmode')
+    if (darkmodeBtn) darkmodeBtn.title = goalLabel
+    var navThemeBtn = document.querySelector('.bn-icon[onclick*="switchNightMode"]')
+    if (navThemeBtn) navThemeBtn.title = goalLabel
   }
+  window.__bikoUpdateModeIcons = updateAllIcons
 
   function clearStaleSky() {
-    document.querySelectorAll('.Cuteen_DarkSky').forEach(function (sky) {
+    document.querySelectorAll('.Cuteen_DarkSky,.dm-stage').forEach(function (sky) {
       if (sky.parentNode) sky.parentNode.removeChild(sky)
     })
     window.__bikoSkyPlaying = false
   }
 
-  // 统一明暗切换：星球动画 → 触发原生 #darkmode → 同步图标
+  /* 昼夜过场四档（对齐参考站 dm-tier，存 localStorage['biko-dm-tier']）：
+     off       瞬时切换，无动画
+     light     本站既有星球动画（Cuteen_DarkSky）
+     standard  日落 → 暮色 → 星夜过场（dm-stage）
+     flourish  在 standard 基础上增加星光与流星
+     尊重 prefers-reduced-motion，自动降为 off。 */
+  function dmTier() {
+    try {
+      var v = localStorage.getItem('biko-dm-tier')
+      return ['off', 'light', 'standard', 'flourish'].indexOf(v) >= 0 ? v : 'standard'
+    } catch (e) { return 'standard' }
+  }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }
+  function dmOrigin() {
+    var icon = document.getElementById('modeicon')
+    if (icon && icon.getBoundingClientRect) {
+      var r = icon.getBoundingClientRect()
+      if (r.width || r.height) return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
+    }
+    return { x: window.innerWidth - 48, y: 64 }
+  }
+  function buildStage(toDark, tier) {
+    var node = document.createElement('div')
+    node.className = 'dm-stage'
+    node.setAttribute('data-to', toDark ? 'dark' : 'light')
+    node.setAttribute('data-tier', tier)
+    var stars = ''
+    if (tier === 'flourish') {
+      var n = 36
+      for (var i = 0; i < n; i++) {
+        stars += '<i style="--sx:' + (Math.random() * 100).toFixed(1) + '%;--sy:' + (Math.random() * 65 + 2).toFixed(1) +
+          '%;--sd:' + (450 + Math.random() * 700).toFixed(0) + 'ms"></i>'
+      }
+    }
+    node.innerHTML = '<div class="dm-sky"></div><div class="dm-dusk"></div><div class="dm-stars">' + stars +
+      '</div><div class="dm-sun"></div><div class="dm-moon"></div><div class="dm-horizon"></div><div class="dm-meteor"></div>'
+    var o = dmOrigin()
+    node.style.setProperty('--dm-x', o.x + 'px')
+    node.style.setProperty('--dm-y', o.y + 'px')
+    document.body.appendChild(node)
+    setTimeout(function () { node.classList.add('is-reveal') }, 60)
+    setTimeout(function () {
+      node.classList.add('is-done')
+      setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node) }, 700)
+    }, tier === 'flourish' ? 1500 : 1200)
+    return node
+  }
+
+  // 统一明暗切换：按档位播放过场 → 触发原生 #darkmode → 同步图标
   window.__bikoSwitching = false
   window.switchNightMode = function () {
-    if (window.__bikoSwitching) return
-    // 正在播放星球动画时避免重入（而不是因为残留 .Cuteen_DarkSky 就永久短路）
-    if (window.__bikoSkyPlaying) return
-    window.__bikoSkyPlaying = true
-    var existedSky = document.getElementsByClassName('Cuteen_DarkSky')[0]
-    if (!existedSky) {
-      document.body.insertAdjacentHTML('beforeend',
-        '<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>')
-    }
-    setTimeout(function () {
-      window.__bikoSwitching = true
+    if (window.__bikoSwitching || window.__bikoSkyPlaying) return
+    var tier = reducedMotion() ? 'off' : dmTier()
+    if (tier === 'off') {
       var btn = document.getElementById('darkmode')
       if (btn) btn.click()
-      setTimeout(function () { window.__bikoSwitching = false; updateAllIcons() }, 80)
-      var sky = document.getElementsByClassName('Cuteen_DarkSky')[0]
+      updateAllIcons()
+      return
+    }
+    var toDark = document.documentElement.getAttribute('data-theme') !== 'dark'
+    window.__bikoSkyPlaying = true
+    if (tier === 'light') {
+      var existedSky = document.getElementsByClassName('Cuteen_DarkSky')[0]
+      if (!existedSky) {
+        document.body.insertAdjacentHTML('beforeend',
+          '<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>')
+      }
       setTimeout(function () {
-        if (sky) {
-          sky.style.transition = 'opacity 1.2s'
-          sky.style.opacity = '0'
-          setTimeout(function () {
-            if (sky && sky.parentNode) sky.parentNode.removeChild(sky)
+        window.__bikoSwitching = true
+        var btn0 = document.getElementById('darkmode')
+        if (btn0) btn0.click()
+        setTimeout(function () { window.__bikoSwitching = false; updateAllIcons() }, 80)
+        var sky = document.getElementsByClassName('Cuteen_DarkSky')[0]
+        setTimeout(function () {
+          if (sky) {
+            sky.style.transition = 'opacity 1.2s'
+            sky.style.opacity = '0'
+            setTimeout(function () {
+              if (sky && sky.parentNode) sky.parentNode.removeChild(sky)
+              window.__bikoSkyPlaying = false
+            }, 1300)
+          } else {
             window.__bikoSkyPlaying = false
-          }, 1300)
-        } else {
-          window.__bikoSkyPlaying = false
-        }
-      }, 900)
-    }, 1000)
+          }
+        }, 900)
+      }, 1000)
+    } else {
+      // standard / flourish
+      buildStage(toDark, tier)
+      setTimeout(function () {
+        window.__bikoSwitching = true
+        var btn1 = document.getElementById('darkmode')
+        if (btn1) btn1.click()
+        setTimeout(function () { window.__bikoSwitching = false; updateAllIcons() }, 80)
+      }, 520)
+      setTimeout(function () { window.__bikoSkyPlaying = false }, tier === 'flourish' ? 1600 : 1300)
+    }
   }
 
   // 齿轮面板里的 #darkmode：拦截并改走星球动画（重入时放行原生切换）

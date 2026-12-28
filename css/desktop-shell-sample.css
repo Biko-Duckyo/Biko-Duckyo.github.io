@@ -54,9 +54,10 @@ body.biko-shell-sample #content-inner{padding-bottom:110px!important}
    把特异性抬到同一层，Dock 高度（44 + 12 内边距 + 2 边框 + 18 底距 ≈ 76）之上再留 36。 */
 body.biko-shell-sample .page #content-inner.layout{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 body.biko-shell-sample.home-dashboard .dash-card{border-color:var(--bss-line);box-shadow:none}
-/* Surface-only refinements. No rule changes dashboard grid, padding, dimensions or tool track. */
-body.biko-shell-sample.home-dashboard .dash-card{background-color:var(--rdx-blue-a12)}
-html[data-theme=light] body.biko-shell-sample.home-dashboard .dash-card{background-color:var(--rdx-slate-a2)}
+/* Surface-only refinements. No rule changes dashboard grid, padding, dimensions or tool track.
+   卡片底色跟随 --dash-glass（基于 --ui-surface 派生，深浅极性正确），
+   不再用 --rdx-blue-a12 / --rdx-slate-a2 等 alpha 文字色阶粗暴盖底导致深夜过白、浅昼过黑。 */
+body.biko-shell-sample.home-dashboard .dash-card{background-color:var(--dash-glass)}
 body.biko-shell-sample .page.type-archives #content-inner{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-left:var(--layout-pad-x)!important;padding-right:var(--layout-pad-x)!important}
 body.biko-shell-sample .ar{--fg:var(--bss-text);--fg-strong:var(--bss-text);--fg-mute:var(--bss-muted);--fg-dim:var(--bss-muted);max-width:100%;background:var(--bss-surface);border:.5px solid var(--bss-line);border-radius:999px;box-shadow:none;padding:28px 32px 32px}
 body.biko-shell-sample .ar-head{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0 0 24px;margin:0;border-bottom:.5px solid var(--bss-line)}

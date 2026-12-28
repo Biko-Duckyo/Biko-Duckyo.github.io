@@ -18,9 +18,10 @@
 :root,
 html[data-theme='light'] {
   --bg-image: url('https://s2.loli.net/2022/04/11/oDZPBRxHn59rbYO.jpg');
-  /* 背景上的遮罩：浅色下用亮蓝灰纱，压住星空图的对比度，保证正文可读 */
-  --bg-scrim:
-    linear-gradient(var(--rdx-slate-a2), var(--rdx-slate-a2));
+  /* 背景遮罩：浅色用浅色纱、深色用深色纱，均基于主题实色派生（极性正确）。
+     切勿用 alpha 文字色阶 a2/a12——它们深浅极性恰好相反，会把背景盖反。 */
+  --bg-scrim: linear-gradient(var(--ui-surface), var(--ui-surface));
+  --bg-scrim: linear-gradient(color-mix(in srgb, var(--ui-surface) 62%, transparent), color-mix(in srgb, var(--ui-surface) 62%, transparent));
   --bg-fallback: var(--rdx-slate-3);
 
   --fg: var(--rdx-green-12);
@@ -28,9 +29,7 @@ html[data-theme='light'] {
   --fg-dim: var(--rdx-slate-11);
   --fg-mute: var(--rdx-slate-9);
 
-  --card: var(--rdx-slate-a2);
-  --card-solid: var(--rdx-slate-2);
-  --card-2: var(--rdx-slate-a2);
+  --card-solid: var(--ui-surface);
   --card-3: var(--rdx-blue-a3);
   --card-hover: var(--rdx-blue-a3);
 
@@ -41,9 +40,20 @@ html[data-theme='light'] {
      独立页（/books/ /finance/ 等）head 已补引该文件，此处不再复刻。 */
 }
 
+/* 卡片底色：只在 :root 定义一次（特异性 0,1,0），基于随主题极性的实色令牌
+   --ui-surface / --ui-raised 派生半透明，深浅自动正确；且不带 html[data-theme]
+   选择器，确保美化面板注入的 :root{--card:...} 滑块覆盖能生效。 */
+:root {
+  --card: var(--ui-surface);
+  --card: color-mix(in srgb, var(--ui-surface) var(--biko-card-opacity, 98%), transparent);
+  --card-2: var(--ui-raised);
+  --card-2: color-mix(in srgb, var(--ui-raised) 94%, transparent);
+}
+
 /* ---------- 2. 深色令牌 ---------- */
 html[data-theme='dark'] {
-  --bg-scrim:linear-gradient(var(--rdx-slate-a12), var(--rdx-slate-a12));
+  --bg-scrim: linear-gradient(var(--ui-canvas), var(--ui-canvas));
+  --bg-scrim: linear-gradient(color-mix(in srgb, var(--ui-canvas) 72%, transparent), color-mix(in srgb, var(--ui-canvas) 72%, transparent));
   --bg-fallback:var(--rdx-slate-1);
 
   --fg:var(--rdx-slate-10);
@@ -51,9 +61,9 @@ html[data-theme='dark'] {
   --fg-dim:var(--rdx-slate-8);
   --fg-mute:var(--rdx-slate-9);
 
-  --card:var(--rdx-slate-a12);
   --card-solid:var(--rdx-slate-1);
-  --card-2:var(--rdx-slate-a11);
+  /* --card / --card-2 在 :root 统一定义（基于 --ui-surface 随主题极性自动正确），
+     深色下不再重复覆盖，确保美化面板的 :root --card 滑块覆盖在深色下同样生效。 */
   --card-3:var(--rdx-blue-a3);
   --card-hover:var(--rdx-blue-a4);
 

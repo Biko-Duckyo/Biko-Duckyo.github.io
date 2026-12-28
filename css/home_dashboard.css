@@ -4,8 +4,13 @@
  * 页面加载动画：先模糊后清晰（参照 xinghuisama.top）
  * ============================================================ */
 
-/* 深色模式下原生控件（select 下拉、滚动条）自动适配 */
+/* 原生控件（select 下拉 option、滚动条）跟随当前主题，不再写死 dark：
+   浅昼下应为 light（白底深字），深夜下才用 dark（深底浅字），
+   否则浅昼模式的下拉框会被浏览器强制渲染成深色、显得过黑。 */
 body.home-dashboard {
+  color-scheme: light;
+}
+[data-theme='dark'] body.home-dashboard {
   color-scheme: dark;
 }
 body.home-dashboard select {
@@ -143,9 +148,13 @@ body.home-dashboard {
   /* ★ 与深色同理：遮罩是「卡片外围的玻璃」，卡片叠在它上面，
      所以卡片要比遮罩更透（.36 叠在 .20 上 ≈ 最终 .50），
      缝隙与卡片才是同一块玻璃的两种「处理程度」，而不是两个色号。 */
-  --dash-glass: var(--rdx-slate-a2);
+  /* 卡片玻璃底色基于主题实色 --ui-surface 派生（浅色近白 / 深色近黑），
+     极性自动正确；切勿用 a2/a12 等 alpha 文字色阶，它们深浅极性恰好相反。 */
+  --dash-glass: var(--ui-surface);
+  --dash-glass: color-mix(in srgb, var(--ui-surface) calc(var(--biko-card-opacity, 98%) * 0.84), transparent);
   /* 文字区（轮播右侧）用的稍实底色 */
-  --dash-glass-strong: var(--rdx-slate-a2);
+  --dash-glass-strong: var(--ui-surface);
+  --dash-glass-strong: color-mix(in srgb, var(--ui-surface) 92%, transparent);
   --dash-line: var(--rdx-blue-a5);
   --dash-line-soft: var(--rdx-blue-a3);
   --dash-ink: var(--rdx-slate-12);
@@ -176,9 +185,11 @@ body.home-dashboard {
      「一圈等宽的玻璃」就断在卡片边上了。 */
   --dash-veil-1: var(--rdx-slate-a7);
   --dash-veil-2: var(--rdx-slate-a8);
-  /* slate-800 = var(--rdx-slate-12) → var(--rdx-blue-a12) */
-  --dash-glass: var(--rdx-blue-a12);
-  --dash-glass-strong: var(--rdx-blue-a12);
+  /* 深色同样基于 --ui-surface（#18191b 近黑）派生，避免 --rdx-blue-a12 在深色下解析为浅蓝白 */
+  --dash-glass: var(--ui-surface);
+  --dash-glass: color-mix(in srgb, var(--ui-surface) calc(var(--biko-card-opacity, 98%) * 0.84), transparent);
+  --dash-glass-strong: var(--ui-surface);
+  --dash-glass-strong: color-mix(in srgb, var(--ui-surface) 92%, transparent);
   --dash-line:var(--rdx-blue-a4);
   --dash-line-soft:var(--rdx-blue-a4);
   --dash-ink:var(--rdx-slate-11);
@@ -4038,3 +4049,18 @@ body.home-dashboard .is-bookshelf [data-open=true] .dash-book-caption{opacity:1}
 body.home-dashboard .is-bookshelf .dash-tools__track>[data-tool]:focus-visible{outline:.5px solid var(--dash-accent);outline-offset:2px}
 @container tool-shelf (max-width:280px){body.home-dashboard .is-bookshelf .dash-tools__track{gap:3px}body.home-dashboard .is-bookshelf .dash-tools__track>[data-tool]{min-width:19px}body.home-dashboard .is-bookshelf .dash-tools__track>[data-open=true]{flex-basis:64px}body.home-dashboard .is-bookshelf .dash-book-spine{font-size:var(--ui-text-sm)}body.home-dashboard .is-bookshelf .dash-book-caption{font-size:var(--ui-text-sm)}}
 @media(prefers-reduced-motion:reduce){body.home-dashboard .is-bookshelf .dash-tools__track>[data-tool],body.home-dashboard .is-bookshelf .dash-tools__track>[data-tool]>*{transition:none}}
+
+/* 日历卡农历行：与参考站一致，网格只补前置空格、不补尾格，
+   卡片高度随当月 4/5/6 行自适应；农历行自身保持单行高度。 */
+body.home-dashboard .dash-calendar__grid { align-content: start; }
+body.home-dashboard .dash-calendar__lunar {
+  min-height: 22px;
+  padding: 6px 2px 2px;
+  text-align: center;
+  font-size: var(--ui-text-sm);
+  line-height: 1.4;
+  color: var(--fg-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

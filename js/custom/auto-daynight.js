@@ -94,6 +94,8 @@
       else if (!dark && window.btf.activateLightMode) window.btf.activateLightMode()
       if (window.btf.saveToLocal) window.btf.saveToLocal.set('theme', want, 2)
     }
+    // 同步所有主题切换入口的目标语义图标与文案（右键 / 齿轮 / 顶栏）
+    if (typeof window.__bikoUpdateModeIcons === 'function') window.__bikoUpdateModeIcons()
     // MutationObserver 是微任务，下一拍清除自标记
     setTimeout(function () { selfChanging = false }, 0)
   }

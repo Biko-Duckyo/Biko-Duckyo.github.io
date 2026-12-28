@@ -177,8 +177,7 @@
   var TABS = [
     { key: 'all', label: '综合' },
     { key: 'post', label: '文章' },
-    { key: 'resource', label: '资源' },
-    { key: 'friend', label: '友链' }
+    { key: 'resource', label: '资源' }
   ]
 
   /* ---------------- 索引加载 ---------------- */
@@ -264,7 +263,7 @@
     if (it.type === 'post') {
       return '<i class="fas fa-file-lines" aria-hidden="true"></i>'
     }
-    // resource / friend 均为外链
+    // resource 为外链
     return '<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>'
   }
 
@@ -273,7 +272,6 @@
       var cat = (it.categories || [])[0]
       return cat ? esc(cat) : '文章'
     }
-    if (it.type === 'friend') return '友链'
     return esc(it.groupLabel || '资源')
   }
 

@@ -184,6 +184,9 @@
       case 'menu-home':
         navigate(window.location.origin + '/')
         break
+      case 'menu-beauty':
+        if (window.BikoBeautyPanel) window.BikoBeautyPanel.open()
+        break
       case 'menu-darkmode':
         toggleDarkMode()
         break
@@ -216,6 +219,8 @@
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark')
     }
 
+    // 同步所有主题切换入口的目标语义图标与文案
+    if (typeof window.__bikoUpdateModeIcons === 'function') window.__bikoUpdateModeIcons()
     // 通知依赖主题色的第三方组件（与原版行为一致）
     if (typeof window.utterancesTheme === 'function') window.utterancesTheme()
     if (typeof window.loadFBComment === 'function') window.loadFBComment()

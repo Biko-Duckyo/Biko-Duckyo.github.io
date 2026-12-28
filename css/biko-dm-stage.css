@@ -1,0 +1,104 @@
+/* ============================================================
+ * 昼夜过场动画 standard / flourish（对齐参考站 dm-stage）
+ * ------------------------------------------------------------
+ * z-index 1240：高于首页 dashboard 卡片(110) 与氛围特效层(3/1200)，
+ * 低于灵动岛与抽屉(1250+)，过渡期间不遮挡全局控件；pointer-events:none。
+ * 所有色值取本站 Radix 令牌，深浅两态均可呈现日落→暮色→星夜。
+ * ============================================================ */
+.dm-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1240;
+  pointer-events: none;
+  overflow: hidden;
+  --dm-x: 90vw;
+  --dm-y: 64px;
+  --dm-progress: 0;
+}
+.dm-stage > * { position: absolute; inset: 0; pointer-events: none; }
+
+.dm-sky {
+  background: var(--rdx-blue-9);
+  opacity: .28;
+  transition: opacity 700ms ease;
+}
+.dm-stage[data-to="light"] .dm-sky { background: var(--rdx-amber-9); }
+.dm-stage.is-reveal .dm-sky { opacity: 0; }
+
+.dm-dusk {
+  background: radial-gradient(circle at var(--dm-x) var(--dm-y), var(--rdx-violet-9), transparent 55%);
+  opacity: 0;
+  transition: opacity 450ms ease 180ms;
+}
+.dm-stage.is-reveal .dm-dusk { opacity: .45; }
+.dm-stage.is-done .dm-dusk { opacity: 0; }
+
+.dm-sun, .dm-moon {
+  inset: auto;
+  left: var(--dm-x);
+  top: var(--dm-y);
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  transition: transform 900ms cubic-bezier(.4, 0, .2, 1), opacity 600ms ease;
+}
+.dm-sun { background: var(--rdx-amber-9); opacity: .9; }
+.dm-moon { background: var(--rdx-slate-12); opacity: 0; transform: scale(.6) translateY(30px); }
+.dm-stage.is-reveal .dm-sun { opacity: 0; transform: scale(1.8) translateY(45vh); }
+.dm-stage.is-reveal .dm-moon { opacity: .9; transform: scale(1) translateY(0); }
+.dm-stage[data-to="light"] .dm-sun { opacity: 0; transform: scale(.6) translateY(30px); }
+.dm-stage[data-to="light"] .dm-moon { opacity: .9; transform: scale(1.8) translateY(45vh); }
+.dm-stage.is-reveal[data-to="light"] .dm-sun { opacity: .9; transform: scale(1) translateY(0); }
+.dm-stage.is-reveal[data-to="light"] .dm-moon { opacity: 0; transform: scale(1.8) translateY(45vh); }
+.dm-stage.is-done .dm-sun, .dm-stage.is-done .dm-moon { opacity: 0; }
+
+.dm-stars i {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--rdx-slate-12);
+  opacity: 0;
+  animation: biko-dm-star var(--sd) ease-in-out forwards;
+}
+@keyframes biko-dm-star {
+  0% { opacity: 0; transform: scale(.4); }
+  50% { opacity: .9; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(.6); }
+}
+
+.dm-horizon {
+  inset: auto 0 0 0;
+  height: 24vh;
+  background: linear-gradient(to top, var(--rdx-blue-12), transparent);
+  opacity: .2;
+  transition: opacity 700ms ease;
+}
+.dm-stage.is-reveal .dm-horizon { opacity: 0; }
+
+/* flourish 专属流星 */
+.dm-meteor {
+  inset: auto;
+  left: var(--dm-x);
+  top: var(--dm-y);
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rdx-slate-12));
+  opacity: 0;
+  transform: rotate(-28deg);
+}
+.dm-stage[data-tier="flourish"].is-reveal .dm-meteor {
+  animation: biko-dm-meteor 900ms ease-out 200ms forwards;
+}
+@keyframes biko-dm-meteor {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-28deg); }
+  25% { opacity: .8; }
+  100% { opacity: 0; transform: translate3d(-420px, 240px, 0) rotate(-28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-stage { display: none !important; }
+}

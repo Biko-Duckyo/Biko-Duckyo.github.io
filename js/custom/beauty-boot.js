@@ -57,7 +57,7 @@
     hack: ['Hack', '"Hack_1", Hack, "JetBrains Mono", Consolas, monospace']
   }
 
-  // 背景：本地渐变 / 纯色（无外链壁纸组与动态 API）
+  // 背景：本地渐变 / 纯色（零外链），壁纸组见 WALLPAPERS、动态壁纸见 WALLPAPER_APIS
   var BACKGROUNDS = {
     'gradient-1': ['渐变 · 暮紫', 'linear-gradient(135deg, #544a7d, #ffd452)'],
     'gradient-2': ['渐变 · 晴空', 'linear-gradient(160deg, #7f7fd5, #86a8e7, #91eae4)'],
@@ -67,15 +67,56 @@
     'solid-3': ['纯色 · 薄荷', '#ace9ce']
   }
 
+  // 本地自持壁纸组：16 张 webp（anime / landscape / pets / mobile 各 4 张），
+  // 全部位于 source/img/wallpapers/，零外链、加载即用。
+  var WALLPAPER_CATS = [['anime', '二次元'], ['landscape', '风景'], ['pets', '萌宠'], ['mobile', '手机']]
+  var WALLPAPERS = []
+  WALLPAPER_CATS.forEach(function (c) {
+    for (var i = 1; i <= 4; i++) {
+      var id = c[0] + '-' + i
+      WALLPAPERS.push({ id: id, category: c[0], name: c[1] + ' 0' + i, src: '/img/wallpapers/' + id + '.webp' })
+    }
+  })
+
+  // 动态壁纸 API：对齐参考站 8 档品类，全部走本站同源代理 /api/wallpaper?src=<id>，
+  // 由 Cloudflare Pages Function 白名单转发并缓存，前端零密钥、零跨域，失败回退本地壁纸。
+  var WALLPAPER_APIS = [
+    { id: 'bingDayBg', name: '必应每日壁纸' },
+    { id: 'bingHistoryBg', name: '必应随机壁纸' },
+    { id: 'EEEDog', name: '二次元随机' },
+    { id: 'seovx', name: '随机美图' },
+    { id: 'picsum', name: 'Picsum 随机' },
+    { id: 'waiBizhi', name: '高清壁纸随机' },
+    { id: 'btstu', name: '手机二次元随机' },
+    { id: 'unsplash', name: '横屏二次元随机' }
+  ]
+
+  // 氛围特效：对齐参考站开关，默认仅萤火虫生效
+  var EFFECT_DEFAULTS = {
+    universe: false,   // 星空特效（夜间）
+    neon: false,       // 霓虹彩灯（夜间）
+    snow: false,       // 雪花特效（白天）
+    fireflies: true,   // 萤火虫微光（默认开启）
+    cat: false,        // 猫咪挂件
+    mouse: false,      // 听话鼠标
+    ripple: false      // 点击涟漪
+  }
+
+  // 显示偏好默认值对齐参考站 Fomalhaut：卡片不透明度 98%、背景滤镜开启、
+  // 模糊 0px、饱和度 108%、对比度 105%（实时预览，只改变卡片底色与背景滤镜，不影响文字）。
   var DEFAULTS = {
     color: 'default',      // default | 11 色键 | custom
     custom: '#c74bd0',
     textFont: 'default',
     codeFont: 'default',
-    bg: 'default',         // default | BACKGROUNDS 键 | custom
+    bg: 'default',         // default | BACKGROUNDS/WALLPAPERS/WALLPAPER_APIS 键 | custom
     customBg: '',
-    opacity: 100,          // 卡片不透明度 0-100
-    blur: 6                // 背景模糊 0-20px
+    opacity: 98,           // 卡片不透明度 0-100
+    bgFilterOn: true,      // 背景滤镜开关
+    blur: 0,               // 背景模糊 0-60px
+    saturate: 108,         // 背景饱和度 0-200%
+    contrast: 105,         // 背景对比度 0-200%
+    effects: Object.assign({}, EFFECT_DEFAULTS)
   }
 
   function esc (s) {
@@ -115,8 +156,19 @@
       out[k] = s[k] === undefined ? DEFAULTS[k] : s[k]
     })
     if (!validHex(out.custom)) out.custom = DEFAULTS.custom
-    out.opacity = Math.min(100, Math.max(0, Number(out.opacity) || 0))
-    out.blur = Math.min(20, Math.max(0, Number(out.blur) || 0))
+    out.opacity = Math.min(100, Math.max(0, isFinite(Number(out.opacity)) ? Number(out.opacity) : DEFAULTS.opacity))
+    out.bgFilterOn = out.bgFilterOn !== false
+    out.blur = Math.min(60, Math.max(0, Number(out.blur) || 0))
+    out.saturate = Math.min(200, Math.max(0, isFinite(Number(out.saturate)) ? Number(out.saturate) : DEFAULTS.saturate))
+    out.contrast = Math.min(200, Math.max(0, isFinite(Number(out.contrast)) ? Number(out.contrast) : DEFAULTS.contrast))
+    // 特效开关与默认值合并（兼容旧 localStorage 无 effects 字段）
+    var fx = Object.assign({}, EFFECT_DEFAULTS)
+    if (s.effects && typeof s.effects === 'object') {
+      Object.keys(EFFECT_DEFAULTS).forEach(function (k) {
+        if (typeof s.effects[k] === 'boolean') fx[k] = s.effects[k]
+      })
+    }
+    out.effects = fx
     return out
   }
 
@@ -149,17 +201,32 @@
     if (cf && cf[1]) rules.push(':root{--ui-mono:' + cf[1] + ';--ui-font-mono:' + cf[1] + ';--code-font:' + cf[1] + '}' +
       'code,pre,kbd,samp{font-family:' + cf[1] + '}')
 
-    var filter = 'blur(' + s.blur + 'px) saturate(108%) contrast(105%)'
+    // 卡片不透明度：写单一变量 --biko-card-opacity，首页 --dash-glass 与内页 --card
+    // 均引用它并按主题实色 --ui-surface 派生，深浅极性正确、实时生效、只改卡片底色不影响文字。
+    rules.push(':root{--biko-card-opacity:' + s.opacity + '%;--card:' +
+      'color-mix(in srgb, var(--ui-surface) ' + s.opacity + '%, transparent)}')
+    // 背景滤镜三档（对齐参考站）：关闭时用 none，避免不必要的合成开销
+    var filter = s.bgFilterOn
+      ? 'blur(' + s.blur + 'px) saturate(' + s.saturate + '%) contrast(' + s.contrast + '%)'
+      : 'none'
     var bg = ''
     if (BACKGROUNDS[s.bg]) bg = BACKGROUNDS[s.bg][1]
-    else if (s.bg === 'custom' && /^https?:\/\/[^\s"')]+$/i.test(s.customBg)) {
+    else if (s.bg.indexOf('wp:') === 0) {
+      var wpId = s.bg.slice(3)
+      var wp = WALLPAPERS.find(function (w) { return w.id === wpId })
+      if (wp) bg = 'url("' + wp.src + '") no-repeat center center'
+    } else if (s.bg.indexOf('api:') === 0) {
+      var apiId = s.bg.slice(4)
+      if (WALLPAPER_APIS.some(function (a) { return a.id === apiId })) {
+        bg = 'url("/api/wallpaper?src=' + encodeURIComponent(apiId) + '") no-repeat center center'
+      }
+    } else if (s.bg === 'custom' && /^https?:\/\/[^\s"')]+$/i.test(s.customBg)) {
       bg = 'url("' + esc(s.customBg) + '") no-repeat center center'
     }
+    // 动态壁纸失败时由 onError 回退本地壁纸，不留空白（见 beauty-panel.js 的 applyWallpaper）
     if (bg) rules.push('body::before{background:' + bg + ';background-size:cover!important}')
-    rules.push('body::before{filter:' + filter + '}')
-    if (s.opacity < 100) {
-      rules.push(':root{--card:color-mix(in srgb, var(--ui-surface) ' + s.opacity + '%, transparent)}')
-    }
+    // 用 html 前缀抬高特异性，压过 custom.css 的 body::before{filter:blur(6px)}
+    rules.push('html body::before{filter:' + filter + '}')
     return rules.join('\n')
   }
 
@@ -183,6 +250,10 @@
     TEXT_FONTS: TEXT_FONTS,
     CODE_FONTS: CODE_FONTS,
     BACKGROUNDS: BACKGROUNDS,
+    WALLPAPERS: WALLPAPERS,
+    WALLPAPER_CATS: WALLPAPER_CATS,
+    WALLPAPER_APIS: WALLPAPER_APIS,
+    EFFECT_DEFAULTS: EFFECT_DEFAULTS,
     DEFAULTS: DEFAULTS,
     read: read,
     write: write,

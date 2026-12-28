@@ -37,17 +37,31 @@
     if (window.BikoSearch) window.BikoSearch.open(returnTo)
     else document.querySelector('#search-button > .search')?.click()
   }
+  function panelTitle(mode) { return mode === 'controls' ? '控制中心' : mode === 'beauty' ? '美化设置' : mode === 'timeline' ? '旧时光' : '去哪里逛逛？' }
   function close(restore) { if (restore === false) previousFocus = null; if (drawer && drawer.open) drawer.close() }
   function open(mode) {
     if (!drawer || !enabled()) return
-    if (drawer.open) { close(); return }
+    // 已在同模式则关闭；不同模式（如 美化设置 ↔ 控制中心）就地切换，不关闭抽屉
+    if (drawer.open) {
+      if (drawer.dataset.mode === mode) { close(); return }
+      drawer.dataset.mode = mode
+      document.getElementById('bss-panel-title').textContent = panelTitle(mode)
+      drawer.classList.toggle('bss-beauty-mode', mode === 'beauty')
+      drawer.classList.toggle('bss-timeline-mode', mode === 'timeline')
+      if (mode === 'beauty' && window.BikoBeautyPanel) window.BikoBeautyPanel.sync()
+      if (mode === 'timeline' && window.BikoTimeline?.sync) window.BikoTimeline.sync()
+      return
+    }
     previousFocus = document.activeElement
     drawer.dataset.mode = mode || 'navigation'
-    document.getElementById('bss-panel-title').textContent = mode === 'controls' ? '控制中心' : '去哪里逛逛？'
+    document.getElementById('bss-panel-title').textContent = panelTitle(mode)
+    drawer.classList.toggle('bss-beauty-mode', mode === 'beauty')
+    drawer.classList.toggle('bss-timeline-mode', mode === 'timeline')
     drawer.showModal()
     document.body.classList.add('bss-open')
     trigger.setAttribute('aria-expanded', 'true')
     drawer.querySelector('[data-bss-close]').focus()
+    if (mode === 'timeline' && window.BikoTimeline?.sync) window.BikoTimeline.sync()
   }
   function update() {
     if (!root) return
@@ -102,7 +116,7 @@
     drawer.id = 'bss-drawer'
     drawer.setAttribute('aria-labelledby', 'bss-panel-title')
     drawer.innerHTML = '<header><div><p>BIKO · PERSONAL SPACE</p><h2 id="bss-panel-title">去哪里逛逛？</h2></div><button type="button" aria-label="关闭导航面板" data-bss-close>' + glyph('xmark') + '</button></header><nav class="bss-destinations" aria-label="全站导航"></nav>' +
-      '<section class="bss-control-section" aria-label="全局工具"><p class="bss-section-title">随时可用</p><div class="bss-controls"><button type="button" data-bss-action="search">' + glyph('magnifying-glass') + '<span>站内搜索</span></button><button type="button" data-bss-action="theme" aria-pressed="false">' + glyph('circle-half-stroke') + '<span>切换外观</span></button><button type="button" data-bss-action="music">' + glyph('music') + '<span>音乐播放器</span></button><button type="button" data-bss-action="translate">' + glyph('language') + '<span>简繁转换</span></button></div></section><div class="bss-panel-foot"><span>你的个人数字桌面</span><span>Esc 关闭</span></div>'
+      '<section class="bss-control-section" aria-label="全局工具"><p class="bss-section-title">随时可用</p><div class="bss-controls"><button type="button" data-bss-action="search">' + glyph('magnifying-glass') + '<span>站内搜索</span></button><button type="button" data-bss-action="theme" aria-pressed="false">' + glyph('circle-half-stroke') + '<span>切换外观</span></button><button type="button" data-bss-action="beauty">' + glyph('palette') + '<span>美化设置</span></button><button type="button" data-bss-action="timeline">' + glyph('clock-rotate-left') + '<span>旧时光</span></button><button type="button" data-bss-action="music">' + glyph('music') + '<span>音乐播放器</span></button><button type="button" data-bss-action="translate">' + glyph('language') + '<span>简繁转换</span></button></div></section><div class="bss-panel-foot"><span>你的个人数字桌面</span><span>Esc 关闭</span></div>'
     if (navSource) {
       navSource.querySelectorAll('a[href]').forEach(function (source) {
         var link = source.cloneNode(true)
@@ -166,6 +180,8 @@
     var action = button.dataset.bssAction
     if (action === 'search') search(button)
     if (action === 'controls') open('controls')
+    if (action === 'beauty') open('beauty')
+    if (action === 'timeline') open('timeline')
     if (action === 'theme') {
       var toggle = nativeToggle()
       if (toggle) toggle.click()
@@ -295,7 +311,14 @@
     update()
     fpsRender()
   }
-  window.__bikoShellSample = { boot: boot, close: close, dispose: function () { observer?.disconnect(); weatherObserver?.disconnect(); clearInterval(controls); fpsStop() } }
+  window.__bikoShellSample = {
+    boot: boot,
+    close: close,
+    openBeauty: function () { open('beauty') },
+    openTimeline: function () { open('timeline') },
+    openControls: function () { open('controls') },
+    dispose: function () { observer?.disconnect(); weatherObserver?.disconnect(); clearInterval(controls); fpsStop() }
+  }
   document.addEventListener('pjax:send', function () { close(false) })
   window.addEventListener('pagehide', function () { close(false); fpsStop() })
   // BFCache 恢复：清掉抽屉/滚动锁残留并重启帧率采样（pagehide 已停表）。

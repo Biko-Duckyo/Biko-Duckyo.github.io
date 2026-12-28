@@ -102,21 +102,15 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
 
 /* ---------- 3. 卡片 / 文章页背景（精修：蓝灰、接近不透明，保证在星空背景上清晰可读） ---------- */
 .layout_post > #post,
+/* 卡片/文章列表项/页面容器统一基于主题实色 --ui-surface 派生半透明，
+   深浅极性自动正确，并跟随美化面板 --biko-card-opacity；前置字面回退。 */
 #aside-content .card-widget,
 #recent-posts > .recent-post-item,
 .layout_page > div:first-child:not(.recent-posts),
 .layout_post > #page,
 .read-mode .layout_post > #post {
-  background: var(--rdx-slate-a2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-[data-theme="dark"] .layout_post > #post,
-[data-theme="dark"] #aside-content .card-widget,
-[data-theme="dark"] #recent-posts > .recent-post-item,
-[data-theme="dark"] .layout_page > div:first-child:not(.recent-posts),
-[data-theme="dark"] .layout_post > #page {
-  background:var(--rdx-slate-a12);
+  background: var(--ui-surface);
+  background: color-mix(in srgb, var(--ui-surface) var(--biko-card-opacity, 98%), transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -317,7 +311,8 @@ div#fixedcard-dashboard {
     justify-content: center;
   }
   [data-theme="dark"] div#fixedcard-dashboard {
-    background:var(--rdx-slate-a12);
+    background: var(--ui-surface);
+    background: color-mix(in srgb, var(--ui-surface) var(--biko-card-opacity, 98%), transparent);
   }
   [data-theme="dark"] div#fixedcard-dashboard button {
     color:var(--rdx-gray-8);
@@ -642,12 +637,13 @@ body.page-books::after {
 #page {
   background: transparent !important;
 }
+/* 侧栏卡片基于主题实色 --ui-surface 派生半透明（深浅极性正确），
+   并跟随美化面板的 --biko-card-opacity；不再用 a12/a2 等 alpha 文字色阶盖底
+   （深色 a12 近白、浅色 a2 近透明，恰好导致深夜过白、浅昼过黑）。 */
 #aside-content .card-widget {
-  background: var(--rdx-slate-a12) !important;
+  background: var(--ui-surface) !important;
+  background: color-mix(in srgb, var(--ui-surface) var(--biko-card-opacity, 98%), transparent) !important;
   backdrop-filter: blur(12px);
-}
-[data-theme]:not([data-theme="dark"]) #aside-content .card-widget {
-  background:var(--rdx-slate-a2) !important;
 }
 
 /* 公告栏样式 */

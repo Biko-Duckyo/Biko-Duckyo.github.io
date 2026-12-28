@@ -765,6 +765,7 @@
       '  <button class="dash-calendar__btn dash-calendar__btn--next"><i class="fas fa-chevron-right"></i></button>' +
       '</div>' +
       '<div class="dash-calendar__grid"></div>' +
+      '<div class="dash-calendar__lunar" aria-live="polite"></div>' +
       '<div class="dash-calendar__holiday"></div>'
 
     // 初始化日历逻辑
@@ -987,6 +988,47 @@
         bindDay(dayEl, dateKey, looseKey)
         grid.appendChild(dayEl)
       }
+
+      // 与参考站一致：只补 1 号前的 lead 空位，不补尾部空格，
+      // 由 CSS Grid 自然换行，日历卡高度随月份 4/5/6 行自适应变化。
+      // 农历 / 节气 / 周数 / 日出日落（全部本地计算，零请求）
+      renderLunar()
+    }
+
+    function renderLunar () {
+      var box = card.querySelector('.dash-calendar__lunar')
+      if (!box) return
+      if (typeof window.solar2lunar !== 'function') { box.hidden = true; return }
+      var l = window.solar2lunar(viewYear, viewMonth + 1, 1)
+      if (!l) { box.hidden = true; return }
+      box.hidden = false
+      var parts = [l.gzYear + l.Animal + '年 ' + l.IMonthCn]
+      // 当月节气（取月内第一个节气）
+      if (typeof window.getTerm === 'function') {
+        var termDay = window.getTerm(viewYear, viewMonth * 2 + 1)
+        if (termDay > 0 && termDay < 32) {
+          var solarTerm = ['小寒', '大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至']
+          parts.push(termDay + '日 ' + solarTerm[viewMonth * 2])
+        }
+      }
+      // ISO 周数
+      var d0 = new Date(Date.UTC(viewYear, viewMonth, 1))
+      var dayNum = (d0.getUTCDay() + 6) % 7
+      d0.setUTCDate(d0.getUTCDate() + 3 - dayNum)
+      var firstThu = new Date(Date.UTC(d0.getUTCFullYear(), 0, 4))
+      var weekNo = 1 + Math.round(((d0 - firstThu) / 86400000 - 3 + ((firstThu.getUTCDay() + 6) % 7)) / 7)
+      parts.push('第 ' + weekNo + ' 周')
+      // 日出日落（复用 auto-daynight 的 NOAA 公式，零请求）
+      var sun = window.BikoAutoDayNight && typeof window.BikoAutoDayNight.sunTimes === 'function'
+        ? window.BikoAutoDayNight.sunTimes(new Date(viewYear, viewMonth, 1))
+        : null
+      if (sun) {
+        var fmt = function (dt) {
+          return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0')
+        }
+        parts.push('☀ ' + fmt(sun.rise) + ' · ☾ ' + fmt(sun.set))
+      }
+      box.textContent = parts.join(' · ')
     }
 
     // 左右箭头切换

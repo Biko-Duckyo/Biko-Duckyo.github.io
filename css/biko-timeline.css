@@ -1,0 +1,84 @@
+/* ============================================================
+ * 旧时光 · 小站建设进程（控制中心内嵌视图）
+ * 与美化面板同构：复用 #bss-drawer，data-mode="timeline" 下隐藏原生
+ * 头部/导航/随时可用/底栏，仅展开时间线 +「返回控制面板」按钮。
+ * ============================================================ */
+#bss-drawer[data-mode="timeline"] { padding: 0; overflow: hidden; }
+#bss-drawer[data-mode="timeline"] > header,
+#bss-drawer[data-mode="timeline"] > .bss-destinations,
+#bss-drawer[data-mode="timeline"] > .bss-control-section,
+#bss-drawer[data-mode="timeline"] > .bss-panel-foot { display: none; }
+#bss-drawer:not([data-mode="timeline"]) .biko-timeline { display: none; }
+
+.biko-timeline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 110px - env(safe-area-inset-top,0px));
+  border: 0;
+  border-radius: 0;
+  background: var(--ui-surface, var(--rdx-slate-1));
+  color: var(--ui-ink, var(--rdx-slate-12));
+  overflow: hidden;
+}
+.bt-bar {
+  display: flex; align-items: center; flex: 0 0 auto;
+  height: 44px; padding: 0 14px;
+  background: var(--biko-beauty-color, var(--accent, var(--rdx-slate-9)));
+  color: var(--biko-beauty-ink, var(--accent-fg, var(--rdx-slate-1)));
+}
+.bt-back {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 30px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent; color: inherit;
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.bt-back:hover { background: var(--rdx-slate-a2); }
+
+.bt-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px 24px; }
+.bt-head { padding-bottom: 12px; border-bottom: .5px solid var(--ui-hairline, var(--rdx-slate-5)); }
+.bt-head p:first-child { margin: 0 0 4px; font-size: var(--ui-text-sm); letter-spacing: .14em; color: var(--ui-muted, var(--rdx-slate-11)); }
+.bt-head h3 { margin: 0 0 4px; font-size: var(--ui-text-section); font-weight: 500; }
+.bt-sub { margin: 0; font-size: var(--ui-text-sm); color: var(--ui-muted, var(--rdx-slate-11)); }
+.bt-search {
+  width: 100%; min-height: 36px; margin: 12px 0 14px; padding: 0 10px;
+  border: .5px solid var(--ui-border, var(--rdx-slate-6)); border-radius: 8px;
+  background: var(--ui-raised, var(--rdx-slate-1)); color: var(--ui-ink, var(--rdx-slate-12));
+  font-family: inherit; font-size: 12px;
+}
+.bt-count { margin: 0 0 12px; font-size: var(--ui-text-sm); color: var(--ui-muted, var(--rdx-slate-11)); }
+.bt-empty { margin: 18px 0; text-align: center; font-size: var(--ui-text-sm); color: var(--ui-muted, var(--rdx-slate-11)); }
+
+.bt-day { position: relative; padding-left: 18px; margin-bottom: 16px; }
+.bt-day::before {
+  content: ''; position: absolute; left: 3px; top: 12px; bottom: -16px;
+  width: .5px; background: var(--ui-border, var(--rdx-slate-6));
+}
+.bt-day:last-child::before { display: none; }
+.bt-date { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.bt-dot {
+  position: absolute; left: 0; top: 5px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--biko-beauty-color, var(--accent, var(--rdx-slate-9)));
+}
+.bt-date time { font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ui-ink, var(--rdx-slate-12)); }
+/* 参考站格式：每日一个日期圆点 + 有序条目列表 */
+.bt-items { display: grid; gap: 6px; margin: 0; padding-left: 20px; list-style: decimal; }
+.bt-item {
+  padding: 2px 0 2px 4px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ui-ink, var(--rdx-slate-12));
+}
+.bt-item::marker { color: var(--ui-muted, var(--rdx-slate-11)); font-variant-numeric: tabular-nums; }
+.bt-filters { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) auto; gap:8px; margin:12px 0; }
+.bt-filters .bt-search { grid-column:1/-1; margin:0; }
+.bt-filters > *, .biko-timeline [data-bt-retry] {
+  box-sizing:border-box; min-width:0; min-height:36px; padding:0 8px;
+  font:inherit; font-size:12px; color:inherit; background:var(--ui-raised,var(--rdx-slate-1));
+  border:.5px solid var(--ui-border,var(--rdx-slate-6)); border-radius:8px;
+}
+.bt-filters :is(button,select), .biko-timeline [data-bt-retry] { cursor:pointer; }
+.biko-timeline :focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.bt-tag { display:inline-block; margin-right:6px; padding:0 5px; border-radius:4px; background:var(--rdx-slate-a3); font-size:11px; }
+.bt-item { min-width:0; overflow-wrap:anywhere; }
+.bt-count { font-variant-numeric:tabular-nums; }

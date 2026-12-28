@@ -256,18 +256,55 @@
   /* ---------------- 自检报告：只打一次，任何一页都能用 F12 复现 ---------------- */
   // 本站品牌欢迎语（随自检报告只打一次，纯装饰、不参与守卫逻辑）
   function welcomeBanner () {
-    var art = '  ____  _  ____  _  __   鸭喵屋\n' +
-      ' | __ )(_)/ ___|| |/ /   biko-duckyo\n' +
-      ' |  _ \\| | |  _|| \' /    实验 · 记录 · 阅读\n' +
-      ' | |_) | | |_| ||   \\    https://biko-duckyo.pages.dev\n' +
-      ' |____/|_|\\____||_|\\_\\'
-    console.log('%c' + art, 'color:#378add;font-weight:700;line-height:1.35')
+    var art = [
+      '  ____  _  ____  _  __   ',
+      ' | __ )(_)/ ___|| |/ /   ',
+      ' |  _ \\| | |  _|| \' /    ',
+      ' | |_) | | |_| ||   \\    ',
+      ' |____/|_|\\____||_|\\_\\   '
+    ].join('\n')
+    console.log('%c' + art, 'color:#378add;font-weight:700;line-height:1.3')
     console.log(
-      '%c 鸭喵屋 %c 保持好奇，也保持怀疑 · 控制台执行 __BIKO_FA__.selfTest() 可自检图标字形',
-      'color:#fff;background:#0f766e;padding:1px 6px;border-radius:3px',
+      '%c 鸭喵屋 BIKO %c 实验 · 记录 · 阅读  |  https://biko-duckyo.pages.dev',
+      'color:#fff;background:#0f766e;padding:2px 8px;border-radius:3px',
       'color:#0f766e'
     )
+    console.log(
+      '%c 保持好奇，也保持怀疑 %c 控制台执行 __BIKO_FA__.selfTest() 自检图标 · __bikoCheck() 自检脚本',
+      'color:#fff;background:#6513df;padding:2px 8px;border-radius:3px',
+      'color:#6513df'
+    )
   }
+
+  /* 防 F12 / DevTools 快捷键玩笑通知：仅提示、不阻止开发者工具、不做反调试。
+     3 秒防抖，避免连续按键刷屏；对齐参考站 shell.js 的玩笑语气但更克制。 */
+  function devtoolsJoke () {
+    var last = 0
+    var lines = [
+      '被发现啦～不过本站是开源的，随便看 🐱',
+      ' curiosity is welcome here · 欢迎翻源码',
+      '别偷看太久，记得先喝口水 🍵'
+    ]
+    var idx = 0
+    function notify () {
+      var now = Date.now()
+      if (now - last < 3000) return
+      last = now
+      var msg = lines[idx++ % lines.length]
+      if (window.BikoFeedback && typeof window.BikoFeedback.show === 'function') {
+        window.BikoFeedback.show(msg)
+      } else {
+        console.info('%c 鸭喵屋 %c ' + msg, 'color:#fff;background:#0f766e;padding:1px 6px;border-radius:3px', 'color:#0f766e')
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'F12') { notify(); return }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C'].indexOf(String(e.key).toUpperCase()) >= 0) notify()
+      if ((e.ctrlKey || e.metaKey) && String(e.key).toUpperCase() === 'U') notify()
+    })
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', devtoolsJoke, { once: true })
+  else devtoolsJoke()
 
   function report(note) {
     if (state.reported) return
