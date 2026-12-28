@@ -29,7 +29,7 @@
  * ------------------------------------------------ */
 html[data-theme='dark'] #aside-content .card-info-social-icons .social-icon i,
 html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon i {
-  color: #e6edf3 !important;   /* 深色卡片上的高对比前景色 */
+  color:var(--rdx-slate-9) !important;   /* 深色卡片上的高对比前景色 */
 }
 /* hover 时回落到各自的品牌色，兼顾辨识度 */
 html[data-theme='dark'] #aside-content .card-info-social-icons .social-icon:hover i,
@@ -49,18 +49,18 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background-color: rgba(126, 150, 184, 0.18);
+  background-color: var(--rdx-blue-a3);
   border-radius: 2em;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #7e96b8;
+  background-color: var(--rdx-slate-9);
   background-image: -webkit-linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.35) 25%,
+    var(--rdx-slate-a2) 25%,
     transparent 25%,
     transparent 50%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0.35) 75%,
+    var(--rdx-slate-a2) 50%,
+    var(--rdx-slate-a2) 75%,
     transparent 75%,
     transparent
   );
@@ -70,12 +70,12 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
   background-color: transparent;
 }
 ::-moz-selection {
-  color: #fff;
-  background-color: #7e96b8;
+  color: var(--rdx-slate-1);
+  background-color: var(--rdx-slate-9);
 }
 ::selection {
-  color: #fff;
-  background-color: #7e96b8;
+  color: var(--rdx-slate-1);
+  background-color: var(--rdx-slate-9);
 }
 
 /* ---------- 2. 全局背景（同一张鲸鱼星空，深浅靠遮罩调节） ---------- */
@@ -86,17 +86,16 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
   inset: 0;
   z-index: -100;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+    linear-gradient(var(--rdx-slate-a2), var(--rdx-slate-a2)),
     url(https://s2.loli.net/2022/04/11/oDZPBRxHn59rbYO.jpg) no-repeat center center;
   background-size: cover !important;
   filter: blur(12px);
   transform: scale(1.05);
-  transition: opacity 1.5s ease;
+  transition: opacity 250ms ease-out;
 }
 [data-theme="dark"] #web_bg {
   /* 深色：鲸鱼图 + 30% 深色遮罩 */
-  background:
-    linear-gradient(rgba(15, 23, 42, 0.30), rgba(15, 23, 42, 0.30)),
+  background:linear-gradient(var(--rdx-blue-a12), var(--rdx-blue-a12)),
     url(https://s2.loli.net/2022/04/11/oDZPBRxHn59rbYO.jpg) no-repeat center center fixed !important;
   background-size: cover !important;
 }
@@ -108,7 +107,7 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
 .layout_page > div:first-child:not(.recent-posts),
 .layout_post > #page,
 .read-mode .layout_post > #post {
-  background: rgba(236, 240, 246, 0.86);
+  background: var(--rdx-slate-a2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -117,7 +116,7 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
 [data-theme="dark"] #recent-posts > .recent-post-item,
 [data-theme="dark"] .layout_page > div:first-child:not(.recent-posts),
 [data-theme="dark"] .layout_post > #page {
-  background: rgba(18, 24, 36, 0.82);
+  background:var(--rdx-slate-a12);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -144,11 +143,11 @@ html[data-theme='dark'] #aside_content .card-info-social-icons .social-icon:hove
 
 /* ---------- 6. 首页文章卡片 hover 上浮 ---------- */
 #recent-posts > .recent-post-item {
-  transition: all 0.3s ease;
+  transition: all 250ms ease-out;
 }
 #recent-posts > .recent-post-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 /* ---------- 7. 页脚装饰 ------------- */
@@ -167,16 +166,16 @@ span#inline-purple {
   font-size: 80%;
   font-weight: bold;
   line-height: 1;
-  color: #fff;
+  color: var(--rdx-slate-1);
   text-align: center;
   white-space: nowrap;
   vertical-align: baseline;
   border-radius: .3em;
 }
-span#inline-yellow { background-color: #f0ad4e; }
-span#inline-green  { background-color: #5cb85c; }
-span#inline-blue   { background-color: #2780e3; }
-span#inline-purple { background-color: #9954bb; }
+span#inline-yellow { background-color: var(--rdx-amber-8); }
+span#inline-green  { background-color: var(--rdx-green-8); }
+span#inline-blue   { background-color: var(--rdx-blue-10); }
+span#inline-purple { background-color: var(--rdx-slate-10); }
 
 /* ---------- 9. 下载按钮样式（美化篇 §12.2） ---------- */
 a#download {
@@ -184,21 +183,21 @@ a#download {
   padding: 0 10px;
   color: var(--font-color);
   background: transparent;
-  border: 2px solid var(--font-color);
-  border-radius: 2px;
-  transition: all .5s ease;
+  border:.5px solid var(--font-color);
+  border-radius: 0;
+  transition: all 250ms ease-out;
   font-weight: bold;
   text-decoration: none;
 }
 a#download:hover {
   background: var(--font-color);
-  color: #fff;
+  color: var(--rdx-slate-1);
 }
 
 /* ---------- 10. 启动加载动画（精修：蓝灰） ---------- */
 #loading-box .loading-img,
 #loading-box .loader {
-  border-top-color: #7e96b8;
+  border-top-color: var(--rdx-slate-9);
 }
 
 @media (max-width: 768px) {
@@ -207,13 +206,13 @@ a#download:hover {
 
 /* ---------- 11. 导航栏标题栏在深色模式下的过渡 ---------- */
 #nav {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 250ms ease-out, box-shadow 250ms ease-out;
 }
 
 /* ---------- 12. 右下角工具栏按钮 hover 动效 ---------- */
 #rightside button,
 #rightside a {
-  transition: all 0.3s ease;
+  transition: all 250ms ease-out;
 }
 #rightside button:hover,
 #rightside a:hover {
@@ -290,8 +289,8 @@ div#fixedcard-dashboard {
     width: fit-content;
     height: 40px;
     opacity: 0.3;
-    transition: all 0.5s;
-    background: rgba(255, 255, 255, 0.9);
+    transition: all 250ms;
+    background: var(--rdx-slate-a2);
     padding: 5px 10px;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
@@ -311,17 +310,17 @@ div#fixedcard-dashboard {
     display: flex !important;
     opacity: 1 !important;
     pointer-events: all !important;
-    color: #757273;
+    color: var(--rdx-slate-11);
     background: transparent;
-    border: none;
+    border:none;
     align-items: center;
     justify-content: center;
   }
   [data-theme="dark"] div#fixedcard-dashboard {
-    background: rgba(55, 55, 55, 0.9);
+    background:var(--rdx-slate-a12);
   }
   [data-theme="dark"] div#fixedcard-dashboard button {
-    color: #bcbdbd;
+    color:var(--rdx-gray-8);
   }
 }
 
@@ -340,10 +339,10 @@ div#quit-box {
   width: 100vw;
   height: 100vh;
   z-index: var(--z-overlay, 100);
-  background: rgba(25, 25, 25, 0.3);
+  background: var(--rdx-slate-a8);
 }
 [data-theme="dark"] div#quit-box {
-  background: rgba(147, 146, 128, 0.3);
+  background:var(--rdx-slate-a8);
 }
 
 /* ======================================================
@@ -355,18 +354,18 @@ div#quit-box {
   padding: 1.5rem 1.2rem !important;
   background: var(--card-bg) !important;
   border-radius: 12px !important;
-  box-shadow: var(--card-box-shadow) !important;
-  transition: box-shadow 0.3s ease;
+  box-shadow: none;
+  transition: box-shadow 250ms ease-out;
 }
 .relatedPosts:hover {
-  box-shadow: var(--card-hover-box-shadow) !important;
+  box-shadow: none;
 }
 .relatedPosts > .headline {
   display: flex;
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--light-grey);
+  border-bottom:.5px solid var(--light-grey);
   font-size: 1.1em;
   font-weight: bold;
 }
@@ -387,11 +386,11 @@ div#quit-box {
   margin: 0 !important;
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out;
 }
 .relatedPosts .relatedPosts-list > a.pagination-related:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  box-shadow: none;
 }
 /* 封面铺满整个卡片，保持主题默认的背景图效果 */
 .relatedPosts .relatedPosts-list .cover {
@@ -423,7 +422,7 @@ div#quit-box {
 [data-theme="dark"] #page-header #site-info,
 [data-theme="dark"] #page-header #site-title,
 [data-theme="dark"] #page-header #site-subtitle {
-  color: #fff;
+  color:var(--rdx-slate-12);
 }
 
 /* ======================================================
@@ -441,14 +440,14 @@ a#site-name:hover:before {
   left: 0;
   right: 0;
   top: 12%;
-  border-radius: 10px;
+  border-radius: 12px;
   text-align: center;
   z-index: var(--z-dropdown, 50);
   content: attr(data-title);
-  font-size: 18px;
-  color: #fff;
+  font-size: var(--ui-text-section);
+  color: var(--rdx-slate-1);
   padding: 12px 20px;
-  background-color: rgba(0, 0, 0, 0.75);
+  background-color: var(--rdx-slate-a12);
   backdrop-filter: blur(8px);
   max-width: 600px;
 }
@@ -470,11 +469,11 @@ a#site-name:hover:before {
   position: fixed;
   inset: 0;
   z-index: var(--z-loader, 100);
-  background: #fff;
+  background: var(--rdx-slate-1);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 250ms ease-out, visibility 250ms ease-out;
 }
 #ironheart-loader.hidden {
   opacity: 0;
@@ -489,24 +488,24 @@ a#site-name:hover:before {
 .ironheart-ring {
   position: absolute;
   inset: 0;
-  border: 3px solid transparent;
+  border:.5px solid transparent;
   border-radius: 50%;
 }
 .ironheart-ring.r1 {
-  border-top-color: #49b1f5;
-  border-right-color: #49b1f5;
+  border-top-color: var(--rdx-blue-8);
+  border-right-color: var(--rdx-blue-8);
   animation: ironheart-spin 1.2s linear infinite;
 }
 .ironheart-ring.r2 {
   inset: 15px;
-  border-bottom-color: #ff7242;
-  border-left-color: #ff7242;
+  border-bottom-color: var(--rdx-red-9);
+  border-left-color: var(--rdx-red-9);
   animation: ironheart-spin-rev 1.8s linear infinite;
 }
 .ironheart-core {
   position: absolute;
   inset: 40px;
-  background: linear-gradient(135deg, #49b1f5, #ff7242);
+  background: linear-gradient(135deg, var(--rdx-blue-8), var(--rdx-red-9));
   border-radius: 50%;
   animation: ironheart-pulse 1.5s ease-in-out infinite;
 }
@@ -515,12 +514,12 @@ a#site-name:hover:before {
   bottom: -40px;
   width: 100%;
   text-align: center;
-  font-size: 14px;
-  color: #999;
+  font-size: var(--ui-text-body);
+  color: var(--rdx-slate-9);
   letter-spacing: 2px;
 }
 [data-theme="dark"] #ironheart-loader {
-  background: #1a1a2e;
+  background:var(--rdx-slate-1);
 }
 @keyframes ironheart-spin {
   from { transform: rotate(0deg); }
@@ -539,7 +538,7 @@ a#site-name:hover:before {
  * Banner 鼠标视差效果（参考 akilar.top/posts/780a2cea/）
  * ====================================================== */
 #page-header {
-  transition: background-position 0.3s ease-out;
+  transition: background-position 250ms ease-out;
 }
 @media (max-width: 768px) {
   #page-header { transition: none !important; }
@@ -577,18 +576,18 @@ a#site-name:hover:before {
 .blog-slider__pagination .swiper-pagination-bullet {
   width: 11px !important;
   height: 11px !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   margin: 8px 0 !important;
-  background: rgba(133, 133, 133, 0.35) !important;
+  background: var(--rdx-slate-a8) !important;
   opacity: 1 !important;
-  transition: height 0.3s ease, background 0.3s ease !important;
+  transition: height 250ms ease-out, background 250ms ease-out !important;
 }
 .blog-slider__pagination .swiper-pagination-bullet-active {
   height: 30px !important;
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: var(--rdx-slate-a2) !important;
 }
 [data-theme="dark"] .blog-slider__pagination .swiper-pagination-bullet-active {
-  background: rgba(255, 255, 255, 0.9) !important;
+  background:var(--rdx-slate-a2) !important;
 }
 
 /* ======================================================
@@ -618,11 +617,11 @@ body::after {
   z-index: -9;
   pointer-events: none;
   /* 浅色模式：淡蓝白 36% */
-  background: rgba(180, 200, 240, 0.36);
+  background: var(--rdx-blue-a4);
 }
 /* 深色模式：深蓝黑 36% */
 [data-theme="dark"] body::after {
-  background: rgba(15, 20, 40, 0.36);
+  background:var(--rdx-slate-a8);
 }
 
 /* 首页 dash-veil 已存在，伪元素不重复 */
@@ -644,11 +643,11 @@ body.page-books::after {
   background: transparent !important;
 }
 #aside-content .card-widget {
-  background: rgba(18, 24, 36, 0.82) !important;
+  background: var(--rdx-slate-a12) !important;
   backdrop-filter: blur(12px);
 }
 [data-theme]:not([data-theme="dark"]) #aside-content .card-widget {
-  background: rgba(236, 240, 246, 0.88) !important;
+  background:var(--rdx-slate-a2) !important;
 }
 
 /* 公告栏样式 */
@@ -661,13 +660,13 @@ body.page-books::after {
   display: none !important;
 }
 #aside-content .card-announcement .item-headline {
-  font-size: 18px;
+  font-size: var(--ui-text-section);
   font-weight: bold;
   padding-bottom: 8px;
   margin-bottom: 12px;
 }
 #aside-content .card-announcement .item-headline i {
-  color: #ff4757;
+  color: var(--rdx-red-9);
 }
 #aside-content .card-announcement .announcement_content {
   line-height: 2;
@@ -694,8 +693,8 @@ body.page-books::after {
      这里把行高收回到 1.2，只压紧跑马灯这一行，其余 4 行的行距维持不变。 */
   line-height: 1.2;
   /* 两侧渐隐遮罩，滚出/滚入更自然（不支持 mask 的浏览器自动降级为硬边） */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--rdx-slate-12) 12px, var(--rdx-slate-12) calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, var(--rdx-slate-12) 12px, var(--rdx-slate-12) calc(100% - 12px), transparent 100%);
 }
 #aside-content .card-announcement .announcement_content .biko-marquee__track {
   display: inline-flex;
@@ -710,7 +709,7 @@ body.page-books::after {
   /* 复制份与正文之间留出可见的循环间隔 */
   padding-right: 56px;
   /* 流动彩色文字：原先写在 HTML 内联样式里，两处重复且难维护，现统一到此处 */
-  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b);
+  background: linear-gradient(90deg, var(--rdx-red-9), var(--rdx-amber-9), var(--rdx-blue-8), var(--rdx-red-6), var(--rdx-red-9));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -724,7 +723,7 @@ body.page-books::after {
   #aside-content .card-announcement .announcement_content .biko-marquee__item {
     background: none;
     -webkit-text-fill-color: currentColor;
-    color: #ff6b6b;
+    color: var(--rdx-red-9);
     animation: none;
   }
 }
@@ -778,8 +777,8 @@ body.page-books::after {
   width: 2px;
   height: 12px;
   margin-left: -1px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #4c6b96, #2f4566);
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--rdx-slate-11), var(--rdx-blue-12));
 }
 
 /* 触角 */
@@ -791,10 +790,10 @@ body.page-books::after {
   width: 10px;
   height: 6px;
   margin-left: -5px;
-  border-top: 1.5px solid #4c6b96;
+  border-top:.5px solid var(--rdx-slate-11);
   border-radius: 50%;
-  border-left: 1.5px solid transparent;
-  border-right: 1.5px solid transparent;
+  border-left:.5px solid transparent;
+  border-right:.5px solid transparent;
   box-sizing: border-box;
 }
 
@@ -804,7 +803,7 @@ body.page-books::after {
   top: 2px;
   width: 10px;
   height: 14px;
-  background: linear-gradient(135deg, #6fa9d8, #4c6b96);
+  background: linear-gradient(135deg, var(--rdx-blue-8), var(--rdx-slate-11));
   transform-origin: right center;
   animation: butterfly-flap-l 0.5s ease-in-out infinite alternate;
 }
@@ -827,7 +826,7 @@ body.page-books::after {
   right: 0;
   left: auto;
   transform-origin: left center;
-  background: linear-gradient(225deg, #6fa9d8, #4c6b96);
+  background: linear-gradient(225deg, var(--rdx-blue-8), var(--rdx-slate-11));
   border-radius: 40% 60% 55% 45% / 60% 55% 45% 40%;
   animation-name: butterfly-flap-r;
 }
@@ -839,7 +838,7 @@ body.page-books::after {
   height: 8px;
   opacity: 0.85;
   transform-origin: left center;
-  background: linear-gradient(225deg, #6fa9d8, #4c6b96);
+  background: linear-gradient(225deg, var(--rdx-blue-8), var(--rdx-slate-11));
   border-radius: 45% 55% 50% 50% / 55% 50% 50% 45%;
   animation-name: butterfly-flap-r;
   animation-delay: -0.12s;
@@ -862,17 +861,17 @@ body.page-books::after {
 }
 
 [data-theme="dark"] .footer-butterfly > i {
-  background: linear-gradient(135deg, #7fb0e0, #5a6fa0);
+  background:linear-gradient(135deg, var(--rdx-blue-8), var(--rdx-slate-3));
 }
 [data-theme="dark"] .footer-butterfly::before {
-  background: linear-gradient(180deg, #7fb0e0, #4a5f8a);
+  background:linear-gradient(180deg, var(--rdx-blue-8), var(--rdx-slate-2));
 }
 
 /* 右下角齿轮面板：模式切换按钮图标由 nav.js 统一用 SVG（#modeicon）控制，
    此处只做尺寸规整，不再用 ::before 注入字体图标（避免与顶栏图标不一致） */
 #rightside-config-show button[title*="dark"],
 #rightside-config-show button[title*="night"] {
-  font-size: 18px !important;
+  font-size: var(--ui-text-section);
 }
 #rightside-config-show button[title*="dark"]::before,
 #rightside-config-show button[title*="night"]::before {
@@ -881,7 +880,7 @@ body.page-books::after {
 }
 #rightside-config-show button[title*="dark"] i,
 #rightside-config-show button[title*="night"] i {
-  font-size: 16px !important;
+  font-size: var(--ui-text-section);
 }
 
 @keyframes shine {
@@ -901,11 +900,11 @@ body.page-books::after {
   position: relative !important;
   margin-top: 16px !important;
   padding: 20px 24px !important;
-  border: 0 !important;
+  border:0 !important;
   border-radius: var(--r-card) !important;
   font-family: var(--font-ui) !important;
   background: var(--card-bg) !important;
-  box-shadow: rgba(7, 17, 27, .05) 0 3px 8px 6px !important;
+  box-shadow: none;
   overflow: hidden;
 }
 /* 清除卡片伪元素背景 */
@@ -933,10 +932,10 @@ body.page-books::after {
   margin: 0 0 12px !important;
   padding: 0 0 8px !important;
   background: transparent !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--light-grey, #e3e8f7) !important;
+  border:0 !important;
+  border-bottom:.5px solid var(--light-grey, var(--rdx-slate-4)) !important;
   font-family: inherit !important;
-  font-size: 16px !important;
+  font-size: var(--ui-text-section);
   font-weight: 700 !important;
   color: var(--font-color) !important;
 }
@@ -944,14 +943,16 @@ body.page-books::after {
 #aside-content .card-categories .item-headline i,
 #aside-content .card-tags .item-headline i,
 #aside-content .card-archives .item-headline i,
-#aside-content .card-webinfo .item-headline i { color: #7e96b8 !important; }
+#aside-content .card-webinfo .item-headline i { color: var(--rdx-slate-9) !important; }
+/* 深色卡片标题：--rdx-slate-a2 在深色主题是 3.5% 透明玻璃高光令牌，
+   误当文字色会几乎不可见；改为 --font-color，分隔线用 --rdx-slate-a5 */
 [data-theme="dark"] #aside-content .card-announcement .item-headline,
 [data-theme="dark"] #aside-content .card-categories .item-headline,
 [data-theme="dark"] #aside-content .card-tags .item-headline,
 [data-theme="dark"] #aside-content .card-archives .item-headline,
 [data-theme="dark"] #aside-content .card-webinfo .item-headline {
-  color: rgba(255, 255, 255, .85) !important;
-  border-bottom-color: rgba(255, 255, 255, .12) !important;
+  color:var(--font-color) !important;
+  border-bottom-color:var(--rdx-slate-a5) !important;
 }
 #aside-content .card-announcement .item-headline::before,
 #aside-content .card-categories .item-headline::before,
@@ -985,15 +986,15 @@ body.page-books::after {
   margin-bottom: 4px;
 }
 #history-card-widget .bh-year {
-  color: #858;
+  color: var(--rdx-slate-11);
   font-style: italic;
   font-weight: lighter;
-  font-size: 12px;
+  font-size: var(--ui-text-sm);
   margin: 0;
   padding: 0;
 }
 #history-card-widget .bh-title {
-  font-size: 13px;
+  font-size: var(--ui-text-body);
   line-height: 1.35;
   margin: 0;
   padding: 0;
@@ -1002,8 +1003,8 @@ body.page-books::after {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-[data-theme="dark"] #history-card-widget .bh-year { color: #b9a7c4; }
-[data-theme="dark"] #history-card-widget .bh-title { color: rgba(255, 255, 255, .82); }
+[data-theme="dark"] #history-card-widget .bh-year { color:var(--rdx-slate-8); }
+[data-theme="dark"] #history-card-widget .bh-title { color:var(--rdx-slate-11); }
 
 /* ======================================================
  * 侧栏电子钟卡片（_config.butterfly.yml: electric_clock → /clock/*）
@@ -1046,10 +1047,10 @@ body.page-books::after {
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
+  border:0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  box-shadow: none !important;
+  box-shadow: none;
   overflow: visible !important;
 }
 #aside-content .card-clock .card-content {
@@ -1094,8 +1095,8 @@ body.page-books::after {
 /* 上/下信息行的小字：次级色，避免和大号时间抢视线 */
 #aside-content .card-clock .clock-row:first-child,
 #aside-content .card-clock .clock-row:last-child {
-  font-size: 12px !important;
-  color: var(--second-font-color, #67748c) !important;
+  font-size: var(--ui-text-sm);
+  color: var(--second-font-color, var(--rdx-slate-10)) !important;
   letter-spacing: .2px;
 }
 
@@ -1131,7 +1132,7 @@ body.page-books::after {
   flex: 1 1 auto !important;
   text-align: center !important;
   font-family: var(--font-ui) !important;
-  font-size: 34px !important;
+  font-size: var(--ui-text-display);
   font-weight: 300 !important;
   line-height: 1.15 !important;
   letter-spacing: 2px;
@@ -1146,7 +1147,7 @@ body.page-books::after {
 /* 天气图标与文字：图标固定宽度，保证文案基线对齐不抖 */
 #aside-content .card-clock .card-clock-weather i {
   margin-right: 3px;
-  color: #7e96b8;
+  color: var(--rdx-slate-9);
 }
 
 /* 湿度：上游是 emoji 💧，彩色字形与低饱和界面冲突，降饱和处理 */
@@ -1157,7 +1158,7 @@ body.page-books::after {
 
 /* 地点行左侧的 IP：属于诊断信息，弱化到最低一档 */
 #aside-content .card-clock .card-clock-ip {
-  font-size: 11px !important;
+  font-size: var(--ui-text-sm);
   opacity: .55;
   letter-spacing: 0;
 }
@@ -1165,15 +1166,16 @@ body.page-books::after {
 /* 窄屏（手机端悬浮卡）进一步收紧字号，防止数字顶破卡片 */
 @media (max-width: 768px) {
   #aside-content .card-clock .card-clock-time {
-    font-size: 30px !important;
+    font-size: var(--ui-text-display);
     letter-spacing: 1px;
   }
 }
 
-/* 深色模式：上游写死的 #212121 已去除，这里只把次级文字提亮一档 */
+/* 深色模式：上游写死的 #212121 已去除，次级文字用 --rdx-slate-11（#b0b4ba），
+   不用 3.5% 透明的 --rdx-slate-a2（那是玻璃高光令牌，当文字会不可见） */
 [data-theme="dark"] #aside-content .card-clock .clock-row:first-child,
 [data-theme="dark"] #aside-content .card-clock .clock-row:last-child {
-  color: rgba(255, 255, 255, .55) !important;
+  color:var(--rdx-slate-11) !important;
 }
 
 /* ======================================================
@@ -1189,10 +1191,10 @@ body.page-books::after {
   gap: 10px;
   height: 54px;
   padding: 0 max(14px, env(safe-area-inset-left, 0px)) 0 max(14px, env(safe-area-inset-right, 0px));
-  background: color-mix(in srgb, var(--card-bg, #ffffff) 82%, transparent);
+  background: color-mix(in srgb, var(--card-bg, var(--rdx-slate-1)) 82%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid rgba(126, 150, 184, .2);
+  border-bottom:.5px solid var(--rdx-blue-a3);
 }
 .topback-mp {
   display: inline-flex;
@@ -1201,18 +1203,18 @@ body.page-books::after {
   min-height: 40px;
   padding: 0 12px;
   border-radius: 999px;
-  color: var(--card-meta, #6b7888);
+  color: var(--card-meta, var(--rdx-slate-10));
   text-decoration: none;
-  font-size: .86rem;
+  font-size: var(--ui-text-body);
 }
 .topback-mp:hover {
-  background: rgba(126, 150, 184, .14);
-  color: var(--card-meta, #6b7888);
+  background: var(--rdx-blue-a3);
+  color: var(--card-meta, var(--rdx-slate-10));
 }
 .brand-mp {
   margin-left: auto;
-  color: #7e96b8;
-  font-size: .78rem;
+  color: var(--rdx-slate-9);
+  font-size: var(--ui-text-sm);
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -1220,14 +1222,14 @@ body.page-books::after {
 /* 视觉隐藏但保留给读屏 */
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width:.5px;
+  height:.5px;
   padding: 0;
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border: 0;
+  border:0;
 }
 
 /* ======================================================
@@ -1243,8 +1245,8 @@ body.page-books::after {
 .biko-firefly {
   position: absolute;
   border-radius: 50%;
-  background: rgba(200, 255, 200, 0.9);
-  box-shadow: 0 0 6px 2px rgba(200, 255, 200, 0.6);
+  background: var(--rdx-green-a9);
+  box-shadow: none;
   animation: fireflyBreath 4s ease-in-out infinite;
 }
 @keyframes fireflyBreath {

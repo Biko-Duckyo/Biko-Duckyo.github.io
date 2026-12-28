@@ -373,7 +373,7 @@
     var card = qs('.dash-weather');
     if (card) {
       card.style.display = '';
-      showNotice(card, '<i class="fas fa-triangle-exclamation"></i> 天气数据加载失败，<a href="javascript:void(0)" data-wx-retry>点击重试</a>。');
+      showNotice(card, '<i class="fas fa-triangle-exclamation"></i> 天气数据加载失败，<button type="button" class="bn-wx-retry" data-wx-retry>点击重试</button>。');
     }
     // 失败但已有缓存城市时，保留最后一次数据不被清空
     if (loc && lastPayload && lastPayload.loc && loc.name === lastPayload.loc.name) {

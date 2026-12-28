@@ -14,20 +14,20 @@
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body) :is(
   .ui-button,.fin-btn,.btn-secondary,.btn-home,.btn-refresh) {
-  background:var(--ui-raised);color:var(--ui-ink);border:1px solid var(--ui-border);box-shadow:none;
+  background:var(--ui-raised);color:var(--ui-ink);border:.5px solid var(--ui-border);box-shadow:none;
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body) :is(
   .ui-button,.fin-btn,.btn-secondary,.btn-home,.btn-refresh):hover:not(:disabled) {
   background:var(--ui-hover);color:var(--ui-ink);transform:none;box-shadow:none;
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body) :is(.btn-primary,.fin-btn-primary,.ui-button--primary) {
-  background:var(--ui-action);color:var(--ui-on-action);border:1px solid transparent;box-shadow:none;
+  background:var(--ui-action);color:var(--ui-on-action);border:.5px solid transparent;box-shadow:none;
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body) :is(.btn-primary,.fin-btn-primary,.ui-button--primary):hover:not(:disabled) {
   background:var(--ui-action-hover);color:var(--ui-on-action);opacity:1;transform:none;box-shadow:none;
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body,body.bk-shell) :is(button,summary,a,input,select,textarea):focus-visible {
-  outline:2px solid var(--ui-focus);outline-offset:3px;
+  outline:.5px solid var(--ui-focus);outline-offset:3px;
 }
 :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body,body.bk-shell) :is(button,input,select,textarea):disabled {
   opacity:.5;cursor:not-allowed;
@@ -35,7 +35,7 @@
 body.bss-scholar .theme-toggle {
   width:var(--ui-control-height);height:var(--ui-control-height);padding:8px;
   border-radius:var(--ui-radius-control);background:var(--ui-raised);color:var(--ui-ink);
-  border:1px solid var(--ui-border);box-shadow:none;
+  border:.5px solid var(--ui-border);box-shadow:none;
 }
 body.bss-scholar .theme-toggle:hover {background:var(--ui-hover)}
 :is(body.fin-page-body,body.bss-scholar) :is(.fin-btn,.btn-home,.btn-refresh,.theme-toggle) svg {width:16px;height:16px;flex:none}
@@ -44,11 +44,11 @@ body.bss-scholar .theme-toggle:hover {background:var(--ui-hover)}
 #ar-root .ar-density button.is-active,
 body.fin-page-body :is(.fin-domain-nav,.fin-worknav) button[aria-pressed=true],
 body.fin-page-body .fin-worknav button.active {
-  background:var(--ui-selection);color:var(--ui-action);border-color:var(--ui-action);box-shadow:inset 0 0 0 1px var(--ui-action);
+  background:var(--ui-selection);color:var(--ui-action);border-color:var(--ui-action);box-shadow:none;
 }
 #ar-root :is(.ar-tabs button,.ar-density button):hover:not([aria-selected=true]):not(.is-active) {background:var(--ui-hover);color:var(--ui-ink)}
 :is(#ar-root,body.fin-page-body,body.bss-scholar) :is(.ui-input,.ar-search input,.ar-select,.fin-search-label input,.todo-input) {
-  min-height:var(--ui-control-height);padding:8px 12px;border:1px solid var(--ui-border);
+  min-height:var(--ui-control-height);padding:8px 12px;border:.5px solid var(--ui-border);
   border-radius:var(--ui-radius-control);background:var(--ui-raised);color:var(--ui-ink);
   font:400 var(--ui-text-control)/1.5 var(--ui-font);box-sizing:border-box;max-width:100%;
 }
@@ -59,27 +59,30 @@ body.fin-page-body .fin-worknav button.active {
   :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body) :is(
     .ui-button,.ar-tabs button,.ar-density button,.ar-filters>summary,#ar-more,#ar-reset,
     .fin-btn,.fin-worknav button,.fin-lab-tab,.btn-primary,.btn-secondary,.btn-home,.btn-refresh) {min-height:var(--ui-touch-height)}
-  :is(#ar-root,body.fin-page-body,body.bss-scholar) :is(.ui-input,.ar-search input,.ar-select,.fin-search-label input,.todo-input) {font-size:16px;min-height:var(--ui-touch-height)}
+  :is(#ar-root,body.fin-page-body,body.bss-scholar) :is(.ui-input,.ar-search input,.ar-select,.fin-search-label input,.todo-input) {font-size:var(--ui-text-section);min-height:var(--ui-touch-height)}
 }
 @media(prefers-reduced-motion:reduce) {
   :is(#ar-root,body.fin-page-body,body.bss-scholar,body.bk-page-body,body.bk-shell) :is(button,summary) {transition:none}
 }
 
-/* The Electron shell uses the same type, action and focus language as its web modules. */
-body.bk-shell{min-height:100vh;background:var(--ui-canvas);color:var(--ui-ink);font:var(--ui-text-body)/var(--ui-leading) var(--ui-font)}
-body.bk-shell header{border-color:var(--ui-border);background:var(--ui-canvas)}
-body.bk-shell nav{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:999px;padding:4px;box-shadow:var(--ui-shadow)}
-body.bk-shell nav button,body.bk-shell #reader-menu,body.bk-shell #retry,body.bk-shell #website{box-sizing:border-box;min-height:var(--ui-control-height);padding:8px 14px;border:1px solid transparent;border-radius:var(--ui-radius-control);background:transparent;color:var(--ui-ink);font:var(--ui-weight-label) var(--ui-text-control)/1.45 var(--ui-font);transition:background-color var(--ui-duration) var(--ui-ease),border-color var(--ui-duration) var(--ui-ease),color var(--ui-duration) var(--ui-ease)}
-body.bk-shell nav button[aria-pressed=true]{background:var(--ui-selection);color:var(--ui-action);border-color:var(--ui-action);box-shadow:inset 0 0 0 1px var(--ui-action)}
-body.bk-shell nav button:hover:not([aria-pressed=true]),body.bk-shell #reader-menu:hover:not([aria-pressed=true]){background:var(--ui-hover);color:var(--ui-ink)}
-body.bk-shell #reader-menu{width:var(--ui-control-height);height:var(--ui-control-height);padding:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-raised);border-color:var(--ui-border)}
+/* The Electron shell shares the modules' type, action and focus language.
+   Geometry lives in workbench.html; this block owns the chrome skin so the
+   three modules and the shell cannot drift apart. */
+body.bk-shell{min-height:100vh;background:var(--ui-canvas);color:var(--ui-ink);font:var(--ui-text-body)/var(--ui-leading) var(--ui-font);-webkit-font-smoothing:antialiased}
+body.bk-shell header{background:var(--ui-surface);border-bottom:.5px solid var(--ui-hairline);box-shadow:none}
+body.bk-shell nav{background:var(--ui-inset);border:.5px solid var(--ui-hairline);border-radius:var(--ui-radius-pill);padding:var(--ui-space-1);box-shadow:none}
+body.bk-shell nav button,body.bk-shell #reader-menu,body.bk-shell #retry,body.bk-shell #website{box-sizing:border-box;min-height:36px;padding:0 var(--ui-space-5);border:.5px solid transparent;border-radius:var(--ui-radius-pill);background:transparent;color:var(--ui-muted);font:var(--ui-weight-label) var(--ui-text-control)/1.45 var(--ui-font);transition:background-color var(--ui-duration) var(--ui-ease),border-color var(--ui-duration) var(--ui-ease),color var(--ui-duration) var(--ui-ease),box-shadow var(--ui-duration) var(--ui-ease)}
+body.bk-shell nav button[aria-pressed=true]{background:var(--ui-selection);color:var(--ui-action);border-color:transparent;box-shadow:none}
+body.bk-shell nav button:hover:not([aria-pressed=true]){background:var(--ui-hover);color:var(--ui-ink)}
+body.bk-shell #reader-menu{width:36px;height:36px;padding:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-raised);border:.5px solid var(--ui-border-strong);border-radius:var(--ui-radius-control);color:var(--ui-muted)}
+body.bk-shell #reader-menu:hover:not([aria-pressed=true]):not([aria-expanded=true]){background:var(--ui-hover);color:var(--ui-ink);border-color:var(--ui-border-strong)}
 body.bk-shell #reader-menu[aria-expanded=true],body.bk-shell #reader-menu[aria-pressed=true]{background:var(--ui-selection);color:var(--ui-action);border-color:var(--ui-action)}
-body.bk-shell #reader-menu svg{width:20px;height:20px;flex:none}
-body.bk-shell #website,body.bk-shell #retry{background:var(--ui-raised);border-color:var(--ui-border);text-decoration:none}
+body.bk-shell #reader-menu svg{width:18px;height:18px;flex:none}
+body.bk-shell #website,body.bk-shell #retry{background:var(--ui-raised);border-color:var(--ui-border-strong);color:var(--ui-ink);text-decoration:none;border-radius:var(--ui-radius-control);padding:0 var(--ui-space-4);font-size:var(--ui-text-sm)}
 body.bk-shell #website:hover,body.bk-shell #retry:hover:not(:disabled){background:var(--ui-hover);border-color:var(--ui-action)}
-body.bk-shell .theme-control{color:var(--ui-muted);font:var(--ui-weight-label) var(--ui-text-sm)/1.45 var(--ui-font)}
-body.bk-shell .theme-control select{box-sizing:border-box;min-height:var(--ui-control-height);padding:8px 30px 8px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-control);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text-control)/1.45 var(--ui-font)}
+body.bk-shell .theme-control{color:var(--ui-muted);font:var(--ui-weight-body) var(--ui-text-sm)/1.45 var(--ui-font)}
+body.bk-shell .theme-control select{box-sizing:border-box;min-height:36px;padding:6px 30px 6px 12px;border:.5px solid var(--ui-border-strong);border-radius:var(--ui-radius-control);background:var(--ui-raised);color:var(--ui-ink);font:var(--ui-weight-body) var(--ui-text-control)/1.45 var(--ui-font);cursor:pointer}
+body.bk-shell .theme-control select:hover{border-color:var(--ui-action)}
 body.bk-shell #status,body.bk-shell #message{color:var(--ui-muted)}
-body.bk-shell #message{max-width:min(680px,calc(100vw - 40px));margin:auto;padding:20px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-panel);background:var(--ui-surface);box-shadow:var(--ui-shadow)}
-body.bk-shell #error{color:var(--ui-danger);overflow-wrap:anywhere;line-height:var(--ui-leading)}
-@media(max-width:1000px){body.bk-shell .theme-control select,body.bk-shell nav button,body.bk-shell #reader-menu,body.bk-shell #retry,body.bk-shell #website{min-height:var(--ui-touch-height)}}
+body.bk-shell #error{color:var(--ui-ink);overflow-wrap:anywhere;line-height:var(--ui-leading)}
+@media(max-width:640px){body.bk-shell .theme-control select,body.bk-shell nav button,body.bk-shell #reader-menu,body.bk-shell #retry,body.bk-shell #website{min-height:var(--ui-touch-height)}}

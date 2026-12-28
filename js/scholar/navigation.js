@@ -47,7 +47,9 @@
   document.addEventListener('click', event => {
     if (!isOpen() || trigger.contains(event.target)) return
     if (sidebar.contains(event.target)) {
-      if (event.target.closest('.nav-item[data-panel], .nav-item[data-view]')) {
+      // 点击侧栏内跳转项后保持展开，直到指针移开侧栏区（由 pointerleave 的 deferClose 收起）。
+      // 窄屏为触控无悬停语义，仍需在跳完后立即收起让出内容区。
+      if (compact.matches && event.target.closest('.nav-item[data-panel], .nav-item[data-view]')) {
         setOpen(false, event.detail === 0)
       }
     } else {

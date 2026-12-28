@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="520" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="17" font-weight="700" fill="#0f172a">ddPCR 的分区逻辑：野生型与突变型一起被分进微滴</text>
+  <text x="30" y="58" font-size="12" fill="#64748b">一管反应 → 数万个纳升级微滴 → 终点只回答“阳性 / 阴性” → 泊松公式还原浓度</text>
+
+  <!-- Card 1 -->
+  <rect x="30" y="80" width="290" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="50" y="110" font-size="14" font-weight="700" fill="#0f172a">① 一管反应体系</text>
+  <rect x="147" y="132" width="56" height="112" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="143" y="126" width="64" height="10" rx="4" fill="#94a3b8"/>
+  <circle cx="160" cy="168" r="3.2" fill="#ef4444"/>
+  <circle cx="180" cy="160" r="3.2" fill="#ef4444"/>
+  <circle cx="192" cy="178" r="3.2" fill="#ef4444"/>
+  <circle cx="165" cy="190" r="3.2" fill="#ef4444"/>
+  <circle cx="186" cy="198" r="3.2" fill="#ef4444"/>
+  <circle cx="158" cy="214" r="3.2" fill="#ef4444"/>
+  <circle cx="178" cy="222" r="3.2" fill="#ef4444"/>
+  <circle cx="194" cy="230" r="3.2" fill="#ef4444"/>
+  <circle cx="166" cy="236" r="3.2" fill="#ef4444"/>
+  <circle cx="184" cy="172" r="4.4" fill="#2563eb"/>
+  <circle cx="170" cy="204" r="4.4" fill="#2563eb"/>
+  <circle cx="190" cy="210" r="4.4" fill="#2563eb"/>
+  <circle cx="214" cy="200" r="3.4" fill="#ef4444" fill-opacity="0.0"/>
+  <text x="50" y="272" font-size="12" fill="#475569">管内：野生型 / 背景 DNA 极多（10⁴–10⁵ 拷贝）</text>
+  <text x="50" y="294" font-size="12" fill="#475569">稀有突变可能只有几个分子</text>
+  <text x="50" y="330" font-size="12" font-weight="700" fill="#b91c1c">● 野生型背景</text>
+  <text x="50" y="354" font-size="12" font-weight="700" fill="#1d4ed8">● 稀有突变</text>
+  <text x="170" y="354" font-size="11.5" fill="#64748b">两者在同一管中</text>
+
+  <!-- arrow 1 -->
+  <path d="M322,220 L342,220" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#475569"/></marker></defs>
+
+  <!-- Card 2 -->
+  <rect x="345" y="80" width="290" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="365" y="110" font-size="14" font-weight="700" fill="#0f172a">② 分到数万个微滴</text>
+
+  <!-- 8 x 5 grid of droplets, cx = 380 + c*32, cy = 160 + r*34 -->
+  <g fill="#ffffff" stroke="#0f766e" stroke-width="1.4">
+    <circle cx="380" cy="160" r="13"/><circle cx="412" cy="160" r="13"/><circle cx="444" cy="160" r="13"/><circle cx="476" cy="160" r="13"/>
+    <circle cx="508" cy="160" r="13"/><circle cx="540" cy="160" r="13"/><circle cx="572" cy="160" r="13"/><circle cx="604" cy="160" r="13"/>
+    <circle cx="380" cy="194" r="13"/><circle cx="412" cy="194" r="13"/><circle cx="444" cy="194" r="13"/><circle cx="476" cy="194" r="13"/>
+    <circle cx="508" cy="194" r="13"/><circle cx="540" cy="194" r="13"/><circle cx="572" cy="194" r="13"/><circle cx="604" cy="194" r="13"/>
+    <circle cx="380" cy="228" r="13"/><circle cx="412" cy="228" r="13"/><circle cx="444" cy="228" r="13"/><circle cx="476" cy="228" r="13"/>
+    <circle cx="508" cy="228" r="13"/><circle cx="540" cy="228" r="13"/><circle cx="572" cy="228" r="13"/><circle cx="604" cy="228" r="13"/>
+    <circle cx="380" cy="262" r="13"/><circle cx="412" cy="262" r="13"/><circle cx="444" cy="262" r="13"/><circle cx="476" cy="262" r="13"/>
+    <circle cx="508" cy="262" r="13"/><circle cx="540" cy="262" r="13"/><circle cx="572" cy="262" r="13"/><circle cx="604" cy="262" r="13"/>
+    <circle cx="380" cy="296" r="13"/><circle cx="412" cy="296" r="13"/><circle cx="444" cy="296" r="13"/><circle cx="476" cy="296" r="13"/>
+    <circle cx="508" cy="296" r="13"/><circle cx="540" cy="296" r="13"/><circle cx="572" cy="296" r="13"/><circle cx="604" cy="296" r="13"/>
+  </g>
+
+  <!-- red (WT) dots inside droplets -->
+  <g fill="#ef4444">
+    <circle cx="376" cy="160" r="2.4"/><circle cx="570" cy="156" r="2.4"/><circle cx="416" cy="192" r="2.4"/>
+    <circle cx="440" cy="228" r="2.4"/><circle cx="544" cy="224" r="2.4"/><circle cx="600" cy="232" r="2.4"/>
+    <circle cx="384" cy="264" r="2.4"/><circle cx="508" cy="258" r="2.4"/><circle cx="412" cy="298" r="2.4"/>
+    <circle cx="576" cy="294" r="2.4"/>
+  </g>
+  <!-- droplets with several WT molecules (multi-hit) -->
+  <g fill="#ef4444">
+    <circle cx="540" cy="192" r="2.4"/><circle cx="535" cy="197" r="2.4"/><circle cx="545" cy="198" r="2.4"/>
+    <circle cx="384" cy="294" r="2.4"/><circle cx="378" cy="300" r="2.4"/><circle cx="388" cy="301" r="2.4"/>
+  </g>
+  <!-- mutant-containing droplet: blue + WT red -->
+  <circle cx="448" cy="192" r="3.8" fill="#2563eb"/>
+  <circle cx="441" cy="196" r="2.2" fill="#ef4444"/>
+  <circle cx="455" cy="197" r="2.2" fill="#ef4444"/>
+  <circle cx="448" cy="186" r="2.2" fill="#ef4444"/>
+
+  <text x="365" y="336" font-size="12" fill="#475569">λ≪1：多数微滴是空的，或只含 1 个分子</text>
+  <text x="365" y="358" font-size="12" fill="#b45309">含突变的微滴里，通常也同时有大量野生型</text>
+
+  <!-- arrow 2 -->
+  <path d="M637,220 L657,220" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- Card 3 -->
+  <rect x="660" y="80" width="290" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="680" y="110" font-size="14" font-weight="700" fill="#0f172a">③ 终点荧光与泊松计数</text>
+
+  <!-- axes -->
+  <line x1="690" y1="272" x2="932" y2="272" stroke="#334155" stroke-width="1.2"/>
+  <line x1="690" y1="272" x2="690" y2="140" stroke="#334155" stroke-width="1.2"/>
+  <text x="932" y="288" font-size="11" fill="#64748b" text-anchor="end">荧光强度（逐滴）</text>
+
+  <!-- threshold -->
+  <line x1="690" y1="206" x2="932" y2="206" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="928" y="200" font-size="11" fill="#dc2626" text-anchor="end">阈值线</text>
+
+  <!-- positive dots -->
+  <g fill="#f59e0b">
+    <circle cx="700" cy="166" r="2.3"/><circle cx="710" cy="170" r="2.3"/><circle cx="720" cy="163" r="2.3"/><circle cx="730" cy="171" r="2.3"/>
+    <circle cx="740" cy="165" r="2.3"/><circle cx="750" cy="168" r="2.3"/><circle cx="760" cy="162" r="2.3"/><circle cx="770" cy="171" r="2.3"/>
+    <circle cx="780" cy="166" r="2.3"/><circle cx="790" cy="169" r="2.3"/><circle cx="800" cy="163" r="2.3"/><circle cx="810" cy="170" r="2.3"/>
+    <circle cx="820" cy="165" r="2.3"/><circle cx="830" cy="168" r="2.3"/><circle cx="840" cy="162" r="2.3"/><circle cx="850" cy="171" r="2.3"/>
+    <circle cx="860" cy="166" r="2.3"/><circle cx="870" cy="169" r="2.3"/><circle cx="880" cy="164" r="2.3"/><circle cx="890" cy="170" r="2.3"/>
+    <circle cx="900" cy="166" r="2.3"/><circle cx="910" cy="168" r="2.3"/><circle cx="920" cy="164" r="2.3"/>
+  </g>
+  <text x="700" y="150" font-size="12" font-weight="700" fill="#b45309">阳性（+）</text>
+
+  <!-- negative dots -->
+  <g fill="#94a3b8">
+    <circle cx="700" cy="246" r="2.3"/><circle cx="710" cy="250" r="2.3"/><circle cx="720" cy="243" r="2.3"/><circle cx="730" cy="251" r="2.3"/>
+    <circle cx="740" cy="245" r="2.3"/><circle cx="750" cy="248" r="2.3"/><circle cx="760" cy="242" r="2.3"/><circle cx="770" cy="251" r="2.3"/>
+    <circle cx="780" cy="246" r="2.3"/><circle cx="790" cy="249" r="2.3"/><circle cx="800" cy="243" r="2.3"/><circle cx="810" cy="250" r="2.3"/>
+    <circle cx="820" cy="245" r="2.3"/><circle cx="830" cy="248" r="2.3"/><circle cx="840" cy="242" r="2.3"/><circle cx="850" cy="251" r="2.3"/>
+    <circle cx="860" cy="246" r="2.3"/><circle cx="870" cy="249" r="2.3"/><circle cx="880" cy="244" r="2.3"/><circle cx="890" cy="250" r="2.3"/>
+    <circle cx="900" cy="246" r="2.3"/><circle cx="910" cy="248" r="2.3"/><circle cx="920" cy="244" r="2.3"/>
+  </g>
+  <text x="700" y="264" font-size="12" font-weight="700" fill="#64748b">阴性（−）</text>
+
+  <!-- rain dots -->
+  <g fill="#8b5cf6">
+    <circle cx="716" cy="198" r="2.1"/><circle cx="752" cy="214" r="2.1"/><circle cx="788" cy="196" r="2.1"/>
+    <circle cx="826" cy="215" r="2.1"/><circle cx="862" cy="199" r="2.1"/><circle cx="904" cy="212" r="2.1"/>
+  </g>
+  <text x="790" y="232" font-size="11" fill="#6d28d9">雨滴（near-threshold）</text>
+
+  <!-- formulas -->
+  <text x="680" y="318" font-size="14" font-weight="700" fill="#0f172a">λ = −ln(1 − k / N)　　C = λ / V</text>
+  <text x="680" y="342" font-size="12" fill="#475569">N = 20,000，k = 1,000 → λ = 0.051</text>
+  <text x="680" y="362" font-size="12" fill="#475569">V = 1 nL → C ≈ 51 拷贝/μL</text>
+
+  <!-- Bottom band -->
+  <rect x="30" y="400" width="920" height="98" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="52" y="428" font-size="13.5" font-weight="700" fill="#0c4a6e">三个关键数字</text>
+  <text x="52" y="456" font-size="12.5" fill="#1e293b">N · 每孔有效微滴数：常规 2 万（Bio-Rad QX200）/ 3 万（Stilla naica）；RainDance 5 pL × 1000 万滴</text>
+  <text x="52" y="478" font-size="12.5" fill="#1e293b">V · 单滴体积约 1 nL；λ · 每滴平均拷贝数，λ ≲ 5 时泊松线性最好，超过后阳性率趋近 100%，无法分辨</text>
+</svg>

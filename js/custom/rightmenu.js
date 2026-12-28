@@ -193,6 +193,9 @@
       case 'menu-radompage':
         goRandomPost()
         break
+      case 'menu-copyurl':
+        copyCurrentUrl()
+        break
       default:
         break
     }
@@ -234,10 +237,44 @@
    *  - 原版硬编码 href='/random.html'，本站没有该页面
    *  - 本站 search.xml 曾是全站加密的（旧 scripts/noimpty-lockdown.js，已移除），不能直接读
    *  - 因此这里优先读一个不加密的轻量清单 /json/random-posts.json：
-   *      { "posts": ["/2026/10/14/xxx/", "/2026/10/13/yyy/"] }
+   *      { "posts": ["/nmr/01/", "/lect/18/"] }
    *    该文件可用一个很小的 Hexo 生成器在构建期产出
    *  - 清单不可用时，退化为跳「时间轴」页
    */
+  // 复制当前页面地址（含 query/hash），复用全站 Toast 反馈
+  function copyCurrentUrl () {
+    var url = window.location.href
+    var done = function () {
+      if (window.BikoFeedback && window.BikoFeedback.show) {
+        window.BikoFeedback.show('已复制本文地址')
+      }
+    }
+    var fail = function () {
+      if (window.BikoFeedback && window.BikoFeedback.show) {
+        window.BikoFeedback.show('复制失败，请手动复制地址栏', { kind: 'error' })
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { legacyCopy(url) ? done() : fail() })
+      return
+    }
+    legacyCopy(url) ? done() : fail()
+  }
+
+  function legacyCopy (text) {
+    try {
+      var ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;'
+      document.body.appendChild(ta)
+      ta.select()
+      var ok = document.execCommand('copy')
+      ta.parentNode.removeChild(ta)
+      return ok
+    } catch (e) { return false }
+  }
+
   function goRandomPost () {
     var fallback = '/archives/'
 

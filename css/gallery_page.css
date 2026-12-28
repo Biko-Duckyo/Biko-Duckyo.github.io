@@ -1,5 +1,5 @@
 /* ============================================================
- * Biko · 照片墙（/galleryGroup/ 的「墙」这一幕）
+ * Biko 照片墙（/galleryGroup/ 的「墙」这一幕）
  * ------------------------------------------------------------
  * 只画墙：相纸叠放观感（参考 xinghuisama /photowall）。
  * 门的样式在 gallery_gate.css —— 两个文件互不引用，改门绝不牵动墙。
@@ -30,19 +30,19 @@
   font-size: 140%;
 
   /* 相纸：明处是米白泛暖，暗处是石墨灰 —— 纯白在深色背景上会刺眼 */
-  --gal-sheet: #fbf7f0;
-  --gal-photo: #dfe5ec;
+  --gal-sheet: var(--rdx-red-2);
+  --gal-photo: var(--rdx-slate-5);
   /* 相册说明文字的次级色 */
-  --gal-ink-soft: rgba(34, 48, 63, 0.62);
+  --gal-ink-soft: var(--rdx-blue-a12);
   /* 照片墙桌面：比页面底色再沉一点，相纸才「浮」得起来 */
-  --gal-desk: rgba(126, 150, 184, 0.10);
+  --gal-desk: var(--rdx-blue-a3);
 }
 
 html[data-theme='dark'] .gal {
-  --gal-sheet: #2a3141;
-  --gal-photo: #1b2130;
-  --gal-ink-soft: rgba(233, 237, 243, 0.62);
-  --gal-desk: rgba(157, 180, 211, 0.06);
+  --gal-sheet: var(--rdx-green-12);
+  --gal-photo: var(--rdx-slate-12);
+  --gal-ink-soft:var(--rdx-slate-a2);
+  --gal-desk: var(--rdx-blue-a3);
 }
 
 /* 门在时，墙的一切都不该出现：
@@ -64,7 +64,7 @@ body.is-open #gal-root { display: block; }
   --gal-gap-x: clamp(20px, 3vw, 38px);
   --gal-gap-y: clamp(36px, 4.6vw, 58px);
   padding: clamp(22px, 3.4vw, 34px) clamp(12px, 2.6vw, 30px) clamp(24px, 3.6vw, 36px);
-  border: 1px solid var(--line);
+  border:.5px solid var(--line);
   border-radius: var(--r-panel);
   background:
     radial-gradient(120% 90% at 12% 0%, var(--gal-desk), transparent 62%),
@@ -89,7 +89,7 @@ body.is-open #gal-root { display: block; }
 .gal-wall-title p {
   margin: 0 0 8px;
   letter-spacing: 0.22em;
-  font-size: 0.72rem;
+  font-size: var(--ui-text-sm);
   font-weight: 750;
   color: var(--accent);
   text-transform: uppercase;
@@ -98,7 +98,7 @@ body.is-open #gal-root { display: block; }
 .gal-wall-title h2 {
   margin: 0;
   color: var(--fg-strong);
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: var(--ui-text-display);
   font-weight: 900;
   letter-spacing: 0.12em;
   line-height: 1.25;
@@ -108,7 +108,7 @@ body.is-open #gal-root { display: block; }
   display: block;
   margin-top: 8px;
   color: var(--fg-dim);
-  font-size: 0.9rem;
+  font-size: var(--ui-text-body);
   letter-spacing: 0.04em;
 }
 
@@ -125,27 +125,27 @@ body.is-open #gal-root { display: block; }
   top: 50%;
   transform: translateY(-50%);
   color: var(--fg-mute);
-  font-size: 0.88rem;
+  font-size: var(--ui-text-body);
   pointer-events: none;
-  transition: color 0.2s ease;
+  transition: color 250ms ease-out;
 }
 
 .gal-search input {
   width: 100%;
   height: 46px;
   padding: 0 42px;
-  border: 1px solid var(--line);
+  border:.5px solid var(--line);
   border-radius: var(--r-pill);
   outline: none;
   background: var(--card);
   color: var(--fg-strong);
   font: inherit;
-  font-size: 0.9rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: var(--ui-text-body);
+  transition: border-color 250ms ease-out, box-shadow 250ms ease-out;
 }
 
 .gal-search input::placeholder { color: var(--fg-mute); }
-.gal-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--card-hover); }
+.gal-search input:focus { border-color: var(--accent); box-shadow: none; }
 .gal-search:focus-within > i { color: var(--accent); }
 
 .gal-search-clear {
@@ -156,11 +156,11 @@ body.is-open #gal-root { display: block; }
   display: none;
   width: 30px;
   height: 30px;
-  border: 0;
+  border:0;
   border-radius: 50%;
   background: var(--card-3);
   color: var(--fg-dim);
-  font-size: 0.76rem;
+  font-size: var(--ui-text-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -204,7 +204,7 @@ body.is-open #gal-root { display: block; }
   align-items: center;
   min-width: 0;
   padding: 0;
-  border: 0;
+  border:0;
   background: none;
   color: inherit;
   font: inherit;
@@ -225,14 +225,11 @@ body.is-open #gal-root { display: block; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 6px solid var(--gal-sheet);
+  border:.5px solid var(--gal-sheet);
   border-radius: 4px;
   background: var(--gal-photo);
-  box-shadow: 0 10px 24px rgba(24, 34, 52, 0.18);
-  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1),
-              opacity 0.4s ease,
-              filter 0.4s ease,
-              box-shadow 0.4s ease;
+  box-shadow: none;
+  transition: transform 250ms ease-out, opacity 250ms ease-out, filter 250ms ease-out;
 }
 
 .gal-sheet img {
@@ -240,7 +237,7 @@ body.is-open #gal-root { display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s ease;
+  transition: transform 250ms ease-out;
 }
 
 /* 背面两张：错开方向不同（一张往左上、一张往右下），
@@ -263,7 +260,7 @@ body.is-open #gal-root { display: block; }
 /* 正面 */
 .gal-sheet--front {
   z-index: 3;
-  box-shadow: 0 18px 38px rgba(24, 34, 52, 0.26);
+  box-shadow: none;
 }
 
 /* 没有照片可当背面时：留一张「空白相纸」。
@@ -273,12 +270,12 @@ body.is-open #gal-root { display: block; }
    不加描边背面两张会糊成"灰色方块"，看不出是纸。 */
 .gal-sheet--blank {
   background:
-    radial-gradient(120% 90% at 30% 20%, rgba(126, 150, 184, 0.18), transparent 68%),
-    radial-gradient(90% 80% at 78% 88%, rgba(126, 150, 184, 0.12), transparent 62%),
+    radial-gradient(120% 90% at 30% 20%, var(--rdx-blue-a3), transparent 68%),
+    radial-gradient(90% 80% at 78% 88%, var(--rdx-blue-a3), transparent 62%),
     var(--gal-sheet);
   box-shadow:
-    inset 0 0 0 1px rgba(126, 150, 184, 0.22),
-    0 10px 24px rgba(24, 34, 52, 0.18);
+    none
+    0 10px 24px var(--rdx-blue-a12);
 }
 
 /* 整本都是空的（没照片）：相纸上放一个淡图标，比三张白纸直白 */
@@ -291,7 +288,7 @@ body.is-open #gal-root { display: block; }
   content: '\f083';           /* fa-camera-retro 的码位，字体由主题引入 */
   font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', sans-serif;
   font-weight: 900;
-  font-size: 1.5rem;
+  font-size: var(--ui-text-display);
   color: var(--fg-mute);
   opacity: 0.5;
 }
@@ -306,22 +303,22 @@ body.is-open #gal-root { display: block; }
   justify-content: flex-end;
   gap: 2px;
   padding: 34px 14px 12px;
-  background: linear-gradient(to top, rgba(10, 14, 22, 0.82), rgba(10, 14, 22, 0));
-  color: #fff;
+  background: linear-gradient(to top, var(--rdx-slate-a12), var(--rdx-slate-a3));
+  color: var(--rdx-slate-1);
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.45s ease;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
   pointer-events: none;
 }
 
-.gal-sheet-cap b { font-size: 0.95rem; font-weight: 800; }
-.gal-sheet-cap span { font-size: 0.7rem; color: var(--accent-2); letter-spacing: 0.06em; }
+.gal-sheet-cap b { font-size: var(--ui-text-body); font-weight: 800; }
+.gal-sheet-cap span { font-size: var(--ui-text-sm); color: var(--accent-2); letter-spacing: 0.06em; }
 
 /* 键盘聚焦：外圈光晕，不依赖 hover */
 .gal-card:focus-visible { outline: none; }
 .gal-card:focus-visible .gal-stack {
   border-radius: var(--r-panel-sm);
-  box-shadow: 0 0 0 3px var(--accent-2);
+  box-shadow: none;
 }
 
 @media (hover: hover) {
@@ -337,7 +334,7 @@ body.is-open #gal-root { display: block; }
   }
   .gal-card:hover .gal-sheet--front {
     transform: translateY(-8px) scale(1.025) rotate(-0.6deg);
-    box-shadow: 0 26px 52px rgba(24, 34, 52, 0.34);
+    box-shadow: none;
   }
   .gal-card:hover .gal-sheet--front img { transform: scale(1.05); }
   .gal-card:hover .gal-sheet-cap { opacity: 1; transform: translateY(0); }
@@ -375,10 +372,10 @@ body.is-open #gal-root { display: block; }
 
 .gal-name {
   color: var(--fg-strong);
-  font-size: 1.05rem;
+  font-size: var(--ui-text-section);
   font-weight: 800;
   line-height: 1.4;
-  transition: color 0.3s ease;
+  transition: color 250ms ease-out;
   overflow-wrap: anywhere;
 }
 
@@ -388,7 +385,7 @@ body.is-open #gal-root { display: block; }
   border-radius: 4px;
   background: var(--card-3);
   color: var(--fg-dim);
-  font-size: 0.64rem;
+  font-size: var(--ui-text-sm);
   font-weight: 800;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
@@ -402,7 +399,7 @@ body.is-open #gal-root { display: block; }
   overflow: hidden;
   margin: 0;
   color: var(--gal-ink-soft);
-  font-size: 0.86rem;
+  font-size: var(--ui-text-body);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -413,13 +410,13 @@ body.is-open #gal-root { display: block; }
   padding: 56px 16px;
   text-align: center;
   color: var(--fg-dim);
-  font-size: 0.9rem;
+  font-size: var(--ui-text-body);
 }
 
 .gal-empty i {
   display: block;
   margin-bottom: 12px;
-  font-size: 1.8rem;
+  font-size: var(--ui-text-display);
   color: var(--fg-mute);
 }
 
@@ -456,13 +453,13 @@ body.is-open #gal-root { display: block; }
   z-index: var(--z-gallery);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background: rgba(8, 11, 18, 0.93);
+  background: var(--rdx-slate-a12);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity 250ms ease-out, visibility 250ms ease-out;
 }
 
 .gal-lb.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -473,7 +470,7 @@ body.is-open #gal-root { display: block; }
   align-items: center;
   gap: 12px;
   padding: 14px clamp(14px, 3vw, 28px);
-  color: #eef2f8;
+  color: var(--rdx-slate-3);
 }
 
 .gal-lb-top { justify-content: space-between; }
@@ -481,7 +478,7 @@ body.is-open #gal-root { display: block; }
 
 .gal-lb-title {
   min-width: 0;
-  font-size: 0.95rem;
+  font-size: var(--ui-text-body);
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -490,8 +487,8 @@ body.is-open #gal-root { display: block; }
 
 .gal-lb-count {
   flex: none;
-  color: rgba(238, 242, 248, 0.66);
-  font-size: 0.8rem;
+  color: var(--rdx-slate-a2);
+  font-size: var(--ui-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -501,16 +498,16 @@ body.is-open #gal-root { display: block; }
   flex: none;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(238, 242, 248, 0.22);
+  border:.5px solid var(--rdx-slate-a2);
   border-radius: 50%;
-  background: rgba(238, 242, 248, 0.08);
-  color: #eef2f8;
-  font-size: 0.94rem;
+  background: var(--rdx-slate-a2);
+  color: var(--rdx-slate-3);
+  font-size: var(--ui-text-body);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 250ms ease-out;
 }
 
-.gal-lb-btn:hover { background: rgba(238, 242, 248, 0.2); }
+.gal-lb-btn:hover { background: var(--rdx-slate-a2); }
 
 .gal-lb-stage {
   position: relative;
@@ -536,7 +533,7 @@ body.is-open #gal-root { display: block; }
   object-fit: contain;
   border-radius: 6px;
   background: transparent;
-  transition: opacity 0.25s ease;
+  transition: opacity 250ms ease-out;
 }
 
 /* 加载下一张时先淡一点，避免旧图残影 */
@@ -548,16 +545,16 @@ body.is-open #gal-root { display: block; }
   transform: translateY(-50%);
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(238, 242, 248, 0.22);
+  border:.5px solid var(--rdx-slate-a2);
   border-radius: 50%;
-  background: rgba(238, 242, 248, 0.1);
-  color: #eef2f8;
-  font-size: 1rem;
+  background: var(--rdx-slate-a2);
+  color: var(--rdx-slate-3);
+  font-size: var(--ui-text-section);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 250ms ease-out;
 }
 
-.gal-lb-nav:hover { background: rgba(238, 242, 248, 0.24); }
+.gal-lb-nav:hover { background: var(--rdx-slate-a2); }
 .gal-lb-nav--prev { left: clamp(4px, 1.4vw, 16px); }
 .gal-lb-nav--next { right: clamp(4px, 1.4vw, 16px); }
 .gal-lb-nav[disabled] { opacity: 0.25; cursor: default; }
@@ -565,8 +562,8 @@ body.is-open #gal-root { display: block; }
 .gal-lb-caption {
   max-width: 62%;
   margin: 0;
-  color: rgba(238, 242, 248, 0.76);
-  font-size: 0.82rem;
+  color: var(--rdx-slate-a2);
+  font-size: var(--ui-text-body);
   line-height: 1.6;
   white-space: nowrap;
   overflow: hidden;
@@ -576,15 +573,15 @@ body.is-open #gal-root { display: block; }
 .gal-lb-open {
   flex: none;
   padding: 8px 16px;
-  border: 1px solid rgba(238, 242, 248, 0.24);
+  border:.5px solid var(--rdx-slate-a2);
   border-radius: var(--r-pill);
-  color: #eef2f8;
-  font-size: 0.78rem;
+  color: var(--rdx-slate-3);
+  font-size: var(--ui-text-sm);
   text-decoration: none;
-  transition: background 0.2s ease;
+  transition: background 250ms ease-out;
 }
 
-.gal-lb-open:hover { background: rgba(238, 242, 248, 0.16); }
+.gal-lb-open:hover { background: var(--rdx-slate-a2); }
 
 /* 打开灯箱时锁滚动（body 由 JS 加类，见 gallery_page.js） */
 body.gal-lb-lock { overflow: hidden; }
@@ -618,7 +615,7 @@ body.gal-lb-lock { overflow: hidden; }
    于是 .not-home-page 的 400px #page-header 照样带图渲染。
        index.css:4516  #page-header.not-home-page { height: 400px }
        index.css:4563  #page-header.not-top-img  { height: 60px; margin-bottom: 10px }
-       index.css:4431  #page-header { background-color: #7e96b8 } */
+       index.css:4431  #page-header { background-color: var(--rdx-slate-9) } */
 .page.type-gallery #page-header {
   height: 0;
   min-height: 0;
@@ -626,8 +623,8 @@ body.gal-lb-lock { overflow: hidden; }
   padding: 0 !important;
   background-color: transparent !important;
   background-image: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
+  box-shadow: none;
+  border:0 !important;
   transition: none !important;
 }
 
@@ -726,15 +723,15 @@ body.gal-lb-lock { overflow: hidden; }
   align-items: flex-end;
   padding: 0 clamp(14px, 3vw, 28px) 40px;
   margin: -12px clamp(14px, 3vw, 28px) 24px;
-  border-radius: 0 0 24px 24px;
+  border-radius: 0 0 999px 999px;
 }
 
 .gal-hero__content {
-  color: #fff;
+  color: var(--rdx-slate-1);
 }
 
 .gal-hero__eyebrow {
-  font-size: 12px;
+  font-size: var(--ui-text-sm);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.8;
@@ -742,17 +739,17 @@ body.gal-lb-lock { overflow: hidden; }
 }
 
 .gal-hero__title {
-  font-size: 48px;
+  font-size: var(--ui-text-display);
   font-weight: 700;
   margin: 0 0 12px 0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 12px var(--rdx-slate-a8);
 }
 
 .gal-hero__subtitle {
-  font-size: 16px;
+  font-size: var(--ui-text-section);
   opacity: 0.9;
   margin: 0;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 8px var(--rdx-slate-a8);
 }
 
 /* 统计卡片 */
@@ -766,7 +763,7 @@ body.gal-lb-lock { overflow: hidden; }
 .gal-sync-status {
   margin: 0 0 12px;
   color: var(--fg-mute);
-  font-size: 13px;
+  font-size: var(--ui-text-body);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -780,7 +777,7 @@ body.gal-lb-lock { overflow: hidden; }
 }
 
 .gal-stats-title {
-  font-size: 24px;
+  font-size: var(--ui-text-display);
   font-weight: 600;
   margin: 0;
   color: var(--fg);
@@ -792,27 +789,27 @@ body.gal-lb-lock { overflow: hidden; }
   gap: 8px;
   padding: 8px 16px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line);
+  border:.5px solid var(--line);
   background: transparent;
   color: var(--fg-mute);
   cursor: pointer;
-  font-size: 14px;
-  transition: all 0.2s;
+  font-size: var(--ui-text-body);
+  transition: all 250ms;
 }
 
 .gal-layout-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--rdx-slate-a2);
   color: var(--fg);
 }
 
 .gal-stats-info {
-  font-size: 14px;
+  font-size: var(--ui-text-body);
   color: var(--fg-mute);
   margin: 0 0 16px 0;
 }
 
 .gal-stats-divider {
-  height: 1px;
+  height:.5px;
   background: var(--line);
 }
 
@@ -830,23 +827,23 @@ body.gal-lb-lock { overflow: hidden; }
 }
 
 .gal-grid--film::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--rdx-slate-a2);
   border-radius: 4px;
 }
 
 .gal-grid--film::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--rdx-slate-a2);
   border-radius: 4px;
 }
 
 .gal-film-card {
   flex: 0 0 220px;
   scroll-snap-align: start;
-  background: #1a1a1a;
+  background: var(--rdx-gray-12);
   border-radius: var(--r-card);
   padding: 12px 12px 16px;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 250ms;
 }
 
 .gal-film-card:hover {
@@ -862,8 +859,8 @@ body.gal-lb-lock { overflow: hidden; }
 
 .gal-film-card__hole {
   height: 12px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 2px;
+  background: var(--rdx-slate-a2);
+  border-radius: 0;
 }
 
 .gal-film-card__cover {
@@ -872,7 +869,7 @@ body.gal-lb-lock { overflow: hidden; }
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 12px;
-  background: #333;
+  background: var(--rdx-green-12);
 }
 
 .gal-film-card__cover img {
@@ -882,15 +879,15 @@ body.gal-lb-lock { overflow: hidden; }
 }
 
 .gal-film-card__name {
-  font-size: 14px;
-  color: #fff;
+  font-size: var(--ui-text-body);
+  color: var(--rdx-slate-1);
   margin: 0 0 4px 0;
   text-align: center;
 }
 
 .gal-film-card__count {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--ui-text-sm);
+  color: var(--rdx-slate-a2);
   margin: 0;
   text-align: center;
 }
@@ -901,7 +898,7 @@ body.gal-lb-lock { overflow: hidden; }
     height: 300px;
   }
   .gal-hero__title {
-    font-size: 36px;
+    font-size: var(--ui-text-display);
   }
   .gal-stats-head {
     flex-direction: column;
@@ -914,19 +911,19 @@ body.gal-lb-lock { overflow: hidden; }
 /* 照片优先：紧凑页头、无装饰嵌套、所有相册直接可见。 */
 #gal-root .gal-stats-card { padding: 20px 24px; margin-bottom: 20px; }
 #gal-root .gal-stats-head { gap: 16px 24px; margin: 0; }
-#gal-root .gal-stats-info { margin: 4px 0 0; font-size: 13px; }
+#gal-root .gal-stats-info { margin: 4px 0 0; font-size: var(--ui-text-body); }
 #gal-root .gal-search { min-width: 0; width: 100%; max-width: 320px; }
-#gal-root .gal-search input { height: 42px; font-size: 14px; }
+#gal-root .gal-search input { height: 42px; font-size: var(--ui-text-body); }
 #gal-root .gal-sync-status { margin: 12px 0 0; }
-#gal-root .gal-wall { padding: 0; border: 0; background: none; backdrop-filter: none; }
+#gal-root .gal-wall { padding: 0; border:0; background: none; backdrop-filter: none; }
 #gal-root .gal-grid--film { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; overflow: visible; padding: 0; }
-#gal-root .gal-film-card { min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; }
-#gal-root .gal-film-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+#gal-root .gal-film-card { min-width: 0; padding: 0; overflow: hidden; border:.5px solid var(--line); border-radius: var(--r-card); background: var(--card-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; }
+#gal-root .gal-film-card:focus-visible { outline:.5px solid var(--accent); outline-offset: 4px; }
 #gal-root .gal-film-card__cover { grid-column: 1 / -1; aspect-ratio: 4 / 3; margin: 0; border-radius: 0; background: var(--gal-photo); }
 #gal-root .gal-film-card__cover img { display: block; object-fit: contain; }
-#gal-root .gal-film-card__cover.is-empty { display: grid; place-items: center; color: var(--fg-mute); font-size: 14px; }
-#gal-root .gal-film-card__name { min-width: 0; padding: 14px 0 14px 16px; margin: 0; text-align: left; font-size: 15px; font-weight: 650; color: var(--fg-strong); overflow-wrap: anywhere; }
-#gal-root .gal-film-card__count { padding: 16px; margin: 0; font-size: 12px; color: var(--fg-mute); white-space: nowrap; }
+#gal-root .gal-film-card__cover.is-empty { display: grid; place-items: center; color: var(--fg-mute); font-size: var(--ui-text-body); }
+#gal-root .gal-film-card__name { min-width: 0; padding: 14px 0 14px 16px; margin: 0; text-align: left; font-size: var(--ui-text-body); font-weight: 650; color: var(--fg-strong); overflow-wrap: anywhere; }
+#gal-root .gal-film-card__count { padding: 16px; margin: 0; font-size: var(--ui-text-sm); color: var(--fg-mute); white-space: nowrap; }
 @media (max-width: 640px) {
   #gal-root .gal-stats-card { padding: 16px; margin-bottom: 16px; }
   #gal-root .gal-stats-head { align-items: stretch; gap: 12px; }
@@ -934,7 +931,7 @@ body.gal-lb-lock { overflow: hidden; }
   #gal-root .gal-grid--film { gap: 16px; }
 }
 #gal-root .gal-grid--film { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-#gal-root .gal-album-title { margin: 0 0 12px; padding: 0; border: 0; color: var(--fg-strong); font-size: 16px; line-height: 1.5; }
+#gal-root .gal-album-title { margin: 0 0 12px; padding: 0; border:0; color: var(--fg-strong); font-size: var(--ui-text-section); line-height: 1.5; }
 #gal-root .gal-album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
 #gal-root .gal-film-card__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
 @media (max-width: 640px) { #gal-root .gal-album-grid { gap: 16px; } }

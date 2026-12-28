@@ -1,11 +1,11 @@
 /* Decoration is a sibling of the clipped window, never a filter on its iframe. */
 body.home-dashboard .home-tool-electric {
   position:absolute;overflow:visible;pointer-events:none;z-index:1;
-  --qr-electric:#6ba4bf;--qr-electric-bright:#83bfd8;
+  --qr-electric:var(--rdx-blue-8);--qr-electric-bright:var(--rdx-blue-7);
 }
 body.home-dashboard .home-tool-electric[hidden] { display:none }
 html[data-theme="dark"] body.home-dashboard .home-tool-electric {
-  --qr-electric:#72afca;--qr-electric-bright:#91c9de;
+  --qr-electric:var(--rdx-blue-8);--qr-electric-bright:var(--rdx-blue-7);
 }
 body.home-dashboard .home-tool-electric rect { fill:none;stroke-linejoin:round }
 body.home-dashboard .home-tool-electric .electric-rest {

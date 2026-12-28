@@ -764,7 +764,8 @@
       '  <select class="dash-calendar__month"></select>' +
       '  <button class="dash-calendar__btn dash-calendar__btn--next"><i class="fas fa-chevron-right"></i></button>' +
       '</div>' +
-      '<div class="dash-calendar__grid"></div>'
+      '<div class="dash-calendar__grid"></div>' +
+      '<div class="dash-calendar__holiday"></div>'
 
     // 初始化日历逻辑
     initCalendar(card)
@@ -1021,6 +1022,35 @@
       hideTip()
       render()
     })
+
+    // 方案 A：日历卡底部「距下一个法定假日」倒计时 + 细进度条
+    // 复用 BikoMood.nextHoliday（本地放假表，零新卡零请求）；订阅其变化自动刷新。
+    var holidayBox = card.querySelector('.dash-calendar__holiday')
+    function renderHoliday (s) {
+      var bm = window.BikoMood
+      if (!holidayBox || !bm || typeof bm.nextHoliday !== 'function') return
+      var h = s && s.holiday ? s.holiday : bm.nextHoliday()
+      if (!h.name) { holidayBox.innerHTML = ''; return }
+      var label = h.inHoliday ? h.name + ' · 假期中' : h.name + ' · 还有 ' + h.days + ' 天'
+      var pct = Math.round(Math.max(0, Math.min(1, h.progress)) * 100)
+      holidayBox.innerHTML =
+        '<div class="dash-calendar__holiday-row">' +
+        '  <span>距下一个法定假日</span><span class="dash-calendar__holiday-name">' + label + '</span>' +
+        '</div>' +
+        '<div class="dash-calendar__holiday-bar"><i style="width:' + pct + '%"></i></div>'
+    }
+    if (window.BikoMood && typeof window.BikoMood.subscribe === 'function') {
+      window.BikoMood.subscribe(renderHoliday)
+    } else {
+      // 核心脚本尚未就绪时轮询一次
+      var wait = setInterval(function () {
+        if (window.BikoMood && typeof window.BikoMood.subscribe === 'function') {
+          clearInterval(wait)
+          window.BikoMood.subscribe(renderHoliday)
+        }
+      }, 100)
+      setTimeout(function () { clearInterval(wait) }, 5000)
+    }
 
     // 初始渲染
     render()
@@ -2750,9 +2780,17 @@
     return card
   }
 
-  /* 建站时长：从主题 footer 里已有的「已运行」节点取不到就自己算。
-     起始日期写在 #dash-siteinfo-rows 的 data-since 上（由布局脚本给），
-     缺省回落到 2024-01-01，保证永远有东西显示。 */
+  /* 数字紧凑格式：与参考站小站资讯卡一致（34.4w / 6.3k） */
+  function compactNum (n) {
+    if (!isFinite(n) || n <= 0) return '0'
+    if (n >= 10000) return (n / 10000).toFixed(1) + 'w'
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'k'
+    return String(Math.round(n))
+  }
+
+  /* 网站信息卡：并入「小站资讯」KPI（总字数 / 篇均字 / 发表数）+ 键值行。
+     统计值来自构建期 /json/post-index.json 的 stats（零运行时请求），
+     取不到时静默降级，仅显示键值行。重建时保留 biko-mood-slots 注入的「当前状态」行。 */
   function fillSiteInfo() {
     var rows = $('#dash-siteinfo-rows')
     if (!rows) return
@@ -2762,25 +2800,78 @@
     var days = Math.floor((Date.now() - start.getTime()) / 86400000)
     if (!isFinite(days) || days < 0) days = 0
 
+    // 保留状态插槽行（biko-mood-slots.js 注入），避免 innerHTML 清空后丢失
+    var moodRow = rows.querySelector('[data-biko-mood-slot="siteinfo"]')
+    if (moodRow && moodRow.parentNode) moodRow.parentNode.removeChild(moodRow)
+
     var items = [
       ['已运行', days + ' 天'],
-      ['最后更新', new Date().toISOString().slice(0, 10)],
-      ['当前页面', '首页']
+      ['距上次发文', '—'],
+      ['最后更新', new Date().toISOString().slice(0, 10)]
     ]
-
-    // 有 footer 里的更新时间就用真实的
     var fDate = $('#footer .footer-copyright time, #footer time')
     if (fDate && fDate.textContent.trim()) {
-      items[1] = ['最后更新', fDate.textContent.trim().slice(0, 10)]
+      items[2] = ['最后更新', fDate.textContent.trim().slice(0, 10)]
     }
 
     rows.innerHTML = ''
+    paintSiteInfoRows(rows, items, null)
+    if (moodRow) rows.appendChild(moodRow)
+
+    // 构建期数据异步注入 KPI 行、「距上次发文」与真实部署更新时间（零运行时外部请求）
+    function getJSON (url) {
+      return fetch(url).then(function (r) { return r.ok ? r.json() : null }).catch(function () { return null })
+    }
+    Promise.all([getJSON('/json/post-index.json'), getJSON('/json/deploy.json')])
+      .then(function (res) {
+        var st = res[0] && res[0].stats
+        var deploy = res[1]
+        var kpi = null
+        if (st) {
+          kpi = [
+            [compactNum(st.totalWords), '总字数'],
+            [compactNum(st.avgWords), '篇均字'],
+            [st.posts, '发表']
+          ]
+          if (st.lastPostDate) {
+            var d = Math.floor((Date.now() - st.lastPostDate) / 86400000)
+            if (isFinite(d) && d >= 0) items[1] = ['距上次发文', d + ' 天']
+          }
+        }
+        // deploy.json 的 at 每次构建更新；显示「更新 X 天前 / 今天更新」，取不到时保留原「最后更新」日期
+        if (deploy && deploy.at) {
+          var t = Date.parse(deploy.at)
+          if (isFinite(t)) {
+            var dd = Math.floor((Date.now() - t) / 86400000)
+            items[2] = ['更新', dd <= 0 ? '今天' : dd + ' 天前']
+          }
+        }
+        paintSiteInfoRows(rows, items, kpi)
+        if (moodRow && moodRow.parentNode !== rows) rows.appendChild(moodRow)
+      })
+  }
+
+  function paintSiteInfoRows (rows, items, kpi) {
+    var moodRow = rows.querySelector('[data-biko-mood-slot="siteinfo"]')
+    if (moodRow && moodRow.parentNode) moodRow.parentNode.removeChild(moodRow)
+    rows.innerHTML = ''
+    if (kpi) {
+      var kpiBox = el('div', 'dash-siteinfo__kpi')
+      kpi.forEach(function (pair) {
+        var cell = el('div', 'dash-siteinfo__kpi-item')
+        cell.appendChild(el('span', 'dash-siteinfo__kpi-num', String(pair[0])))
+        cell.appendChild(el('span', 'dash-siteinfo__kpi-label', pair[1]))
+        kpiBox.appendChild(cell)
+      })
+      rows.appendChild(kpiBox)
+    }
     items.forEach(function (pair) {
       var row = el('div', 'dash-siteinfo__row')
       row.appendChild(el('span', 'dash-siteinfo__key', pair[0]))
       row.appendChild(el('span', 'dash-siteinfo__val', pair[1]))
       rows.appendChild(row)
     })
+    if (moodRow) rows.appendChild(moodRow)
   }
 
   /* ---------------- ⑤ AI 日报 ---------------- */
@@ -2820,9 +2911,9 @@
     toggle.setAttribute('aria-controls', 'dash-ai-grid')
     toggle.setAttribute('aria-expanded', AI_OPEN_BY_DEFAULT ? 'true' : 'false')
 
-    // 背景图（先外链参考站，后期用户换本地化）
+    // 背景图（本地横幅）
     var bg = el('img', 'dash-ai__poster-bg')
-    bg.src = 'https://www.xinghuisama.top/images/daily-gpt-girl-banner.png'
+    bg.src = '/img/daily-report-banner.png'
     bg.alt = '每日拾光海报'
     bg.loading = 'lazy'
     poster.appendChild(bg)

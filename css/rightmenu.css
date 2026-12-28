@@ -27,19 +27,19 @@
 
 /* 本站中间层变量：指向主题既有变量，深浅色自动跟随 */
 #rightMenu {
-  --rm-bg: var(--card-bg, #fff);
-  --rm-bg-op: rgba(255, 255, 255, 0.72);
-  --rm-fg: var(--font-color, #363636);
-  --rm-gray: var(--meta-color, #999);
-  --rm-line: var(--card-border, #e3e8f7);
-  --rm-main: var(--main-color, #7E96B8);
-  --rm-main-op: rgba(126, 150, 184, 0.2);
-  --rm-mask: rgba(0, 0, 0, 0.15);
+  --rm-bg: var(--card-bg, var(--rdx-slate-1));
+  --rm-bg-op: var(--rdx-slate-a2);
+  --rm-fg: var(--font-color, var(--rdx-green-12));
+  --rm-gray: var(--meta-color, var(--rdx-slate-9));
+  --rm-line: var(--card-border, var(--rdx-slate-4));
+  --rm-main: var(--main-color, var(--rdx-slate-9));
+  --rm-main-op: var(--rdx-blue-a3);
+  --rm-mask: var(--rdx-slate-a6);
 }
 
 [data-theme="dark"] #rightMenu {
-  --rm-bg-op: rgba(29, 30, 34, 0.72);
-  --rm-mask: rgba(0, 0, 0, 0.45);
+  --rm-bg-op:var(--rdx-slate-a11);
+  --rm-mask: var(--rdx-slate-a9);
 }
 
 /* ------------------------------------------------------
@@ -55,14 +55,14 @@
   padding: 0 0.25rem;
   z-index: var(--z-rightmenu);
   background: var(--rm-bg-op);
-  border: 1px solid var(--rm-line);
+  border:.5px solid var(--rm-line);
   border-radius: 12px;
   color: var(--rm-fg);
-  box-shadow: 0 8px 16px -4px rgba(44, 45, 48, 0.12);
+  box-shadow: none;
   /* Acrylic 毛玻璃 */
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
-  transition: border-color 0.3s, box-shadow 0.3s, opacity 0.2s;
+  transition: border-color 250ms, box-shadow 250ms, opacity 250ms;
   animation: rightMenuFadeIn 0.18s ease-out;
 }
 
@@ -79,7 +79,7 @@
 
 #rightMenu:hover {
   border-color: var(--rm-main);
-  box-shadow: 0 8px 16px -4px var(--rm-main-op);
+  box-shadow: none;
 }
 
 @keyframes rightMenuFadeIn {
@@ -95,7 +95,7 @@
 }
 
 #rightMenu .rightMenu-group:not(:nth-last-child(1)) {
-  border-bottom: 1px dashed var(--rm-line);
+  border-bottom:.5px dashed var(--rm-line);
 }
 
 #rightMenu .rightMenu-group.rightMenu-small {
@@ -105,7 +105,7 @@
 
 #rightMenu .rightMenu-group .rightMenu-item {
   border-radius: 8px;
-  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  transition: background-color 250ms, color 250ms, box-shadow 250ms;
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
@@ -129,8 +129,8 @@
 
 #rightMenu .rightMenu-group .rightMenu-item:hover {
   background-color: var(--rm-main);
-  color: #fff;
-  box-shadow: 0 8px 12px -3px var(--rm-main-op);
+  color: var(--rdx-slate-1);
+  box-shadow: none;
 }
 
 #rightMenu .rightMenu-group .rightMenu-item i {

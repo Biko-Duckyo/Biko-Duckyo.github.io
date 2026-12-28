@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="500" fill="#ffffff"/>
+
+  <text x="30" y="38" font-size="17" font-weight="700" fill="#0f172a">取向决定占地：三种投影面积与随机平均</text>
+  <text x="30" y="60" font-size="12" fill="#64748b">IgG 14 × 10 × 4 nm；同一球面上，分子的投影面积越大，能装下的数量越少</text>
+
+  <!-- Card 1: end-on -->
+  <rect x="30" y="82" width="296" height="196" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="50" y="110" font-size="14" font-weight="700" fill="#9a3412">端立 end-on · W × T</text>
+  <rect x="70" y="130" width="40" height="16" rx="3" fill="#fb923c" stroke="#c2410c"/>
+  <text x="126" y="142" font-size="12" fill="#7c2d12">10 nm × 4 nm</text>
+  <text x="50" y="178" font-size="22" font-weight="700" fill="#0f172a">40 nm²</text>
+  <text x="50" y="204" font-size="12" fill="#475569">占地最小，每颗珠装得最多</text>
+  <text x="50" y="224" font-size="12" fill="#475569">但只有 Fc 朝下时两个 Fab 才都朝外</text>
+  <text x="50" y="244" font-size="12" fill="#9a3412">Fc 朝外（head-on）投影相同却无效</text>
+  <text x="50" y="264" font-size="11.5" fill="#94a3b8">有效取向：Fc 朝下、Fab 朝外</text>
+
+  <!-- Card 2: side-on -->
+  <rect x="342" y="82" width="296" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="362" y="110" font-size="14" font-weight="700" fill="#0f172a">侧立 side-on · L × T</text>
+  <rect x="382" y="127" width="56" height="16" rx="3" fill="#94a3b8" stroke="#475569"/>
+  <text x="450" y="140" font-size="12" fill="#334155">14 nm × 4 nm</text>
+  <text x="362" y="178" font-size="22" font-weight="700" fill="#0f172a">56 nm²</text>
+  <text x="362" y="204" font-size="12" fill="#475569">一侧 Fab 可能贴面，抗原结合能力</text>
+  <text x="362" y="224" font-size="12" fill="#475569">下降；随机偶联的常见产物之一</text>
+
+  <!-- Card 3: flat-on -->
+  <rect x="654" y="82" width="296" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="674" y="110" font-size="14" font-weight="700" fill="#0f172a">平躺 flat-on / lying-on · L × W</text>
+  <rect x="694" y="124" width="56" height="40" rx="4" fill="#94a3b8" stroke="#475569"/>
+  <text x="762" y="150" font-size="12" fill="#334155">14 nm × 10 nm</text>
+  <text x="674" y="192" font-size="22" font-weight="700" fill="#0f172a">140 nm²</text>
+  <text x="674" y="218" font-size="12" fill="#475569">占地最大，两面都有 Fab 贴面，</text>
+  <text x="674" y="238" font-size="12" fill="#475569">通常完全失去结合活性</text>
+
+  <!-- Bottom band -->
+  <rect x="30" y="300" width="920" height="176" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="52" y="332" font-size="14" font-weight="700" fill="#0c4a6e">随机 NHS 偶联：取向等概率混合时，几何上限是多少？</text>
+
+  <text x="52" y="366" font-size="13" fill="#1e293b">平均投影面积 = (40 + 56 + 140) ÷ 3 = 78.7 nm²</text>
+
+  <line x1="52" y1="380" x2="470" y2="380" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <text x="52" y="408" font-size="13" fill="#1e293b">1 μm 珠每颗最多 ≈ 3.14×10⁶ ÷ 78.7 ≈ 4.0×10⁴ 个</text>
+  <text x="52" y="434" font-size="13" fill="#1e293b">载量上限 ≈ 12.7 μg/mg = 端立上限（24.9）的 50.8%</text>
+  <text x="52" y="460" font-size="12" fill="#1d4ed8">→ 文献里“实测为端立理论值的 30–60%”，上限一半来自取向几何本身</text>
+
+  <rect x="600" y="336" width="330" height="112" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="620" y="364" font-size="13" font-weight="700" fill="#1e3a8a">为什么 50% 不是偶联效率问题</text>
+  <text x="620" y="390" font-size="12" fill="#334155">· 随机 NHS：赖氨酸无处不在，取向不可控</text>
+  <text x="620" y="412" font-size="12" fill="#334155">· 一旦有分子 head-on 或平躺，就白占面积</text>
+  <text x="620" y="434" font-size="12" fill="#334155">· 想超过 51%，只能靠取向偏好或层间交错</text>
+</svg>

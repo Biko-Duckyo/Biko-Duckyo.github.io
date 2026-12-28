@@ -161,6 +161,21 @@
         event.preventDefault()
         event.target.click()
       }
+      // Esc 清二级菜单的 :focus-within 残留焦点与手机抽屉，避免返回后子菜单常开。
+      if (event.key === 'Escape') {
+        var active = document.activeElement
+        if (active && active.closest && active.closest('.bn-menu .menu-item-main.has-child, .bn-right [role="button"]')) active.blur()
+        closeMobileNav()
+      }
+    })
+    // BFCache 恢复时清掉可能残留的抽屉状态与滚动锁（Pjax 不触发 pageshow）。
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return
+      closeMobileNav()
+      document.body.classList.remove('biko-menu-open')
+      var trigger = document.querySelector('.bn-burger')
+      if (trigger) trigger.setAttribute('aria-expanded', 'false')
+      clearStaleSky()
     })
   }
 
@@ -189,6 +204,13 @@
     for (var i = 0; i < gearIcons.length; i++) {
       gearIcons[i].className = nowDark ? 'fas fa-sun' : 'fas fa-moon'
     }
+  }
+
+  function clearStaleSky() {
+    document.querySelectorAll('.Cuteen_DarkSky').forEach(function (sky) {
+      if (sky.parentNode) sky.parentNode.removeChild(sky)
+    })
+    window.__bikoSkyPlaying = false
   }
 
   // 统一明暗切换：星球动画 → 触发原生 #darkmode → 同步图标
@@ -289,7 +311,7 @@
   if (document.readyState !== 'loading') init()
   else document.addEventListener('DOMContentLoaded', init)
   document.addEventListener('pjax:complete', function () {
-    window.__bikoSkyPlaying = false
+    clearStaleSky()
     window.__bikoSwitching = false
     setTimeout(init, 200)
   })

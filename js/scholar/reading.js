@@ -10,7 +10,13 @@
   let cursor = ''
   let busy = false
   const synced = new Map()
-  const archive = window.SCHOLAR_ARCHIVE
+  // 生产环境未注入旧译文归档对象时，使用与单测 mock 一致的安全 no-op，
+  // 避免 token 校验成功后 archive.load()/list() 抛 TypeError（旧译文功能静默不可用）。
+  const archive = window.SCHOLAR_ARCHIVE || {
+    list: () => [],
+    load: async () => {},
+    open: () => {}
+  }
   const add = (parent, tag, text) => {
     const element = document.createElement(tag)
     element.textContent = text

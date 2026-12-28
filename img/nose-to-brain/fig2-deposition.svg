@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 570" width="980" height="570" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="570" fill="#ffffff"/>
+
+  <!-- legend -->
+  <rect x="560" y="18" width="13" height="13" fill="#38bdf8"/>
+  <text x="579" y="29" font-size="11.5" fill="#334155">上鼻道（UNS）口径</text>
+  <rect x="706" y="18" width="13" height="13" fill="#fb923c"/>
+  <text x="725" y="29" font-size="11.5" fill="#334155">嗅区 / 嗅裂口径</text>
+  <rect x="850" y="18" width="13" height="13" fill="#94a3b8"/>
+  <text x="869" y="29" font-size="11.5" fill="#334155">计算机模拟</text>
+
+  <!-- gridlines: 0.1 -> x=300, 1 -> 513.3, 10 -> 726.7, 100 -> 940 -->
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="300" y1="46" x2="300" y2="420"/>
+    <line x1="513.3" y1="46" x2="513.3" y2="420"/>
+    <line x1="726.7" y1="46" x2="726.7" y2="420"/>
+    <line x1="940" y1="46" x2="940" y2="420"/>
+  </g>
+  <line x1="300" y1="420" x2="940" y2="420" stroke="#374151" stroke-width="1.5"/>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="300" y="440">0.1</text>
+    <text x="513.3" y="440">1</text>
+    <text x="726.7" y="440">10</text>
+    <text x="940" y="440">100</text>
+  </g>
+  <text x="940" y="462" text-anchor="end" font-size="11.5" fill="#475569">沉积率（%，对数刻度）</text>
+
+  <!-- row 1: 常规鼻喷 4款 -> 嗅裂 0.7-4.6 -->
+  <text x="288" y="92" text-anchor="end" font-size="12.5" fill="#334155">常规鼻喷（4 款，鼻铸型）→ 嗅裂</text>
+  <rect x="480.2" y="76" width="174.5" height="24" rx="3" fill="#fed7aa"/>
+  <text x="662" y="93" font-size="12" fill="#334155">0.7–4.6%</text>
+
+  <!-- row 2: 传统鼻喷 -> UNS <5 -->
+  <text x="288" y="150" text-anchor="end" font-size="12.5" fill="#334155">传统鼻喷 → 上鼻道 UNS</text>
+  <rect x="300" y="134" width="362.5" height="24" rx="3" fill="#bae6fd"/>
+  <text x="670" y="151" font-size="12" fill="#334155">&lt; 5%</text>
+
+  <!-- row 3: 优化单向干粉 -> 嗅区 22 -> 44 -->
+  <text x="288" y="208" text-anchor="end" font-size="12.5" fill="#334155">优化单向干粉（鼻铸型）→ 嗅区</text>
+  <rect x="300" y="192" width="499.6" height="24" rx="3" fill="#fb923c"/>
+  <rect x="799.6" y="192" width="64.2" height="24" rx="3" fill="#fed7aa"/>
+  <text x="872" y="209" font-size="12" fill="#334155">22% → 44%</text>
+
+  <!-- row 4: 高推力 pMDI -> 嗅裂 42 -->
+  <text x="288" y="266" text-anchor="end" font-size="12.5" fill="#334155">高推力 pMDI（鼻铸型）→ 嗅裂</text>
+  <rect x="300" y="250" width="559.5" height="24" rx="3" fill="#fb923c"/>
+  <text x="868" y="267" font-size="12" fill="#334155">42%</text>
+
+  <!-- row 5: 磁导航 -> 嗅区 CFD 45 -->
+  <text x="288" y="324" text-anchor="end" font-size="12.5" fill="#334155">磁导航（CFD 模拟）→ 嗅区</text>
+  <rect x="300" y="308" width="565.9" height="24" rx="3" fill="#cbd5e1"/>
+  <text x="874" y="325" font-size="12" fill="#334155">45%</text>
+
+  <!-- row 6: POD -> UNS 50 -->
+  <text x="288" y="382" text-anchor="end" font-size="12.5" fill="#334155">POD（人体 SPECT）→ 上鼻道 UNS</text>
+  <rect x="300" y="366" width="575.6" height="24" rx="3" fill="#38bdf8"/>
+  <text x="884" y="383" font-size="12" fill="#334155">≈ 50%</text>
+
+  <!-- footnote -->
+  <text x="30" y="502" font-size="11.5" fill="#b91c1c">注意：口径不同，不可直接横比。</text>
+  <text x="30" y="524" font-size="11.5" fill="#475569">· 蓝色是“上鼻道 UNS”沉积（含上鼻甲呼吸上皮），不等于嗅上皮；橙色才是嗅区/嗅裂。</text>
+  <text x="30" y="546" font-size="11.5" fill="#475569">· 鼻铸型数据依赖朝向、单/双侧、是否吸气、有无鼻中隔穿孔；磁导航是模拟，尚无实测装置。</text>
+</svg>

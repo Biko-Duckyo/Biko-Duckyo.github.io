@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>纳米颗粒的分散、团聚与熟化：基础笔记 | Biko的个人小站</title><meta name="author" content="Biko"><meta name="copyright" content="Biko"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d1018"><meta name="description" content="从 DLVO 势能曲线到 Gibbs–Thomson 与 LSW，梳理纳米颗粒分散、团聚、奥斯特瓦尔德熟化、聚并与烧结的判据、表征和调控变量。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="纳米颗粒的分散、团聚与熟化：基础笔记">
+<meta property="og:url" content="https://biko-duckyo.pages.dev/exp/02/index.html">
+<meta property="og:site_name" content="Biko的个人小站">
+<meta property="og:description" content="从 DLVO 势能曲线到 Gibbs–Thomson 与 LSW，梳理纳米颗粒分散、团聚、奥斯特瓦尔德熟化、聚并与烧结的判据、表征和调控变量。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://biko-duckyo.pages.dev/img/banner.jpg">
+<meta property="article:published_time" content="2026-12-18T07:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:author" content="Biko">
+<meta property="article:tag" content="DLVO">
+<meta property="article:tag" content="LSW">
+<meta property="article:tag" content="团聚">
+<meta property="article:tag" content="奥斯特瓦尔德熟化">
+<meta property="article:tag" content="烧结">
+<meta property="article:tag" content="空间位阻">
+<meta property="article:tag" content="纳米颗粒">
+<meta property="article:tag" content="胶体稳定">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://biko-duckyo.pages.dev/img/banner.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "纳米颗粒的分散、团聚与熟化：基础笔记",
+  "url": "https://biko-duckyo.pages.dev/exp/02/",
+  "image": "https://biko-duckyo.pages.dev/img/banner.jpg",
+  "datePublished": "2026-12-18T07:30:00.000Z",
+  "dateModified": "2026-12-17T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Biko",
+      "url": "https://biko-duckyo.pages.dev"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://biko-duckyo.pages.dev/exp/02/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="manifest" href="/manifest.json"><meta name="msapplication-TileColor" content="#0d1018"><link rel="apple-touch-icon" sizes="180x180" href="/img/pwa/apple-touch-icon-180.png"><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/css/vendor/fontawesome.min.css?v=188eaf469afe"><link rel="stylesheet" href="/css/vendor/snackbar.min.css?v=a9fb1d56a55e" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/fancybox.min.css?v=0384c834d6c6" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d1018')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'f2f5fa')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#7E96B8","bgDark":"#1a2030","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '纳米颗粒的分散、团聚与熟化：基础笔记',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script src="/js/custom/home-entry.js?v=e8c73227429d"></script><script src="/js/custom/chrome-glass.js?v=5c2fbc17cb59"></script><link rel="stylesheet" href="/css/access-gates.css?v=40d580b839a6"><script src="/js/custom/access-gates.js?v=7ee1fae5be52"></script><link rel="stylesheet" href="/css/vendor/katex/katex.min.css?v=9c9b59e92449"><link rel="stylesheet" href="/css/math-katex.css?v=74a541e30683"><link rel="stylesheet" href="/css/self-host-fonts.css?v=70074069b6cb"><link rel="stylesheet" href="/css/bili-embed.css?v=e619d883f11b"><link rel="stylesheet" href="/css/dock-read-progress.css?v=c65db3fc6099"><script src="/js/custom/beauty-boot.js?v=90f4c8a723f4"></script><script src="/js/custom/auto-daynight.js?v=78ce9792f8cb"></script><link rel="stylesheet" href="/css/beauty-panel.css?v=5b01a8d80c25"><link rel="stylesheet" href="/css/home-footer-fun.css?v=e7ca2c7fa9a8"><script>(function(){try{var p=location.pathname.replace(/\/?$/,"/");var s=new URLSearchParams(location.search).get("shell");if(s==="classic"||/^\/(image-editor|books|nanaly)\//.test(p))return;var d=document.documentElement;d.classList.add("bss-early");setTimeout(function(){if(!window.__bikoShellSample)d.classList.remove("bss-early")},3000)}catch(e){}})()</script><link rel="stylesheet" href="/css/common_layout.css?v=d6d7cc6f432f"><link rel="stylesheet" href="/css/custom.css?v=ef6a08304a91"><link rel="stylesheet" href="/css/custom_nav.css?v=8c6fcdf573e3"><link rel="stylesheet" href="/css/custom_article.css?v=01c5d7c78043"><link rel="stylesheet" href="/css/workspace-hierarchy.css?v=ba53c11e05a2"><link rel="stylesheet" href="/css/interaction-feedback.css?v=ec0ef29f5aaa"><script src="/js/custom/interaction-feedback.js?v=7360cdf2c1d3"></script><link rel="stylesheet" href="/css/home_dashboard.css?v=97041dd0c51c"><link rel="stylesheet" href="/css/biko-mood.css?v=ce12686412fc"><link rel="stylesheet" href="/css/home_hub.css?v=3054d6bae8fb"><link rel="stylesheet" href="/css/music_panel.css?v=33f1530cb6fc"><link rel="stylesheet" href="/css/music_page.css?v=3cc3c6572edf"><link rel="stylesheet" href="/css/biko_subpage.css?v=c1f65bc256bf"><link rel="stylesheet" href="/css/biko_theme_toggle.css?v=eabdb4cd8f5d"><link rel="stylesheet" href="/css/worklog_calendar.css?v=087364865b50"><link rel="stylesheet" href="/css/anime.css?v=0791264ca312"><link rel="stylesheet" href="/css/resources.css?v=51d90617cd9a"><link rel="stylesheet" href="/css/gallery_page.css?v=078a32155511"><link rel="stylesheet" href="/css/gallery_gate.css?v=3d6601a28f3a"><link rel="stylesheet" href="/css/tag-link.css?v=439c98786823"><link rel="stylesheet" href="/css/og-card.css?v=c51a9ddc09fa"><link rel="stylesheet" href="/css/rightmenu.css?v=3beb15117bfe"><link rel="stylesheet" href="/css/share-card.css?v=fa3b190888bd"><link rel="stylesheet" href="https://at.alicdn.com/t/c/font_3764468_7jp6rqh1vde.css"><script src="/js/custom/fontawesome-guard.js?v=1ecbbf4ccfe6"></script><link rel="stylesheet" href="/css/error404.css?v=f8aad872a46b"><script defer="" src="/js/error404.js?v=38276536fb44"></script><link rel="stylesheet" href="/css/site-search.css?v=53b955818e90"><link rel="stylesheet" href="/css/loading-rolling.css?v=98b8d497f74f"><meta name="apple-mobile-web-app-title" content="鸭喵屋"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-double-row-display@1.00/cardlistpost.min.css">
+<style>#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags:before {content:"\A";
+  white-space: pre;}#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags > .article-meta__separator{display:none}</style>
+<link rel="stylesheet" href="/clock/clock.css?v=da21df19eae8"><link rel="stylesheet" href="/footer-beautify/runtime.min.css?v=a2c75d72ca5b" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiper.min.css?v=8087679cf0f7" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiperstyle.css?v=312c2f99bbbe" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/font-awesome-animation.min.css?v=10fa38d6f20b" media="defer" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/tag_plugins.css?v=4657dc7b7cbc" media="defer" onload="this.media='all'"><script src="/js/vendor/carousel-touch.js?v=92a0dea503b2"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/animate.min.css" media="print" onload="this.media='screen'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Biko的个人小站" type="application/atom+xml">
+<link rel="stylesheet" href="/css/adaptive-tools.css?v=1cdc4dfe135d"><script defer="" src="/js/custom/adaptive-tools.js?v=ed3e1b84047e"></script></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="eager"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Biko的个人小站</span></a><a class="nav-page-title" href="/"><span class="site-name">纳米颗粒的分散、团聚与熟化：基础笔记</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title is-layered" data-full-title="纳米颗粒的分散、团聚与熟化：基础笔记" aria-label="纳米颗粒的分散、团聚与熟化：基础笔记"><span class="post-topic">纳米颗粒的分散、团聚与熟化</span><span class="post-subtitle">基础笔记</span></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T07:30:00.000Z" title="发表于 2026-12-18 15:30:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-17T16:00:00.000Z" title="更新于 2026-12-18 00:00:00">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%B3%95%E7%AC%94%E8%AE%B0/">实验方法笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>13分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="note info flat"><p>这篇是基础版笔记：先把“分散—团聚—熟化—聚并—烧结”分开，再给出常用公式、判据和容易混淆的边界。推导和具体体系参数后续再补。</p>
+</div>
+
+<h2 id="一、先分清五个概念"><a href="#一、先分清五个概念" class="headerlink" title="一、先分清五个概念"></a>一、先分清五个概念</h2><p>纳米颗粒“变大”不一定走同一条路。至少要把下面几件事分开：</p>
+<table>
+<thead>
+<tr>
+<th>过程</th>
+<th>发生了什么</th>
+<th>一次颗粒尺寸</th>
+<th>典型信号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>团聚 / 聚集（agglomeration / aggregation）</td>
+<td>颗粒靠近并黏在一起，界面可能仍存在</td>
+<td>通常不变</td>
+<td>DLS 直径增大、团簇增多、TEM 可见接触但轮廓仍在</td>
+</tr>
+<tr>
+<td>奥斯特瓦尔德熟化（Ostwald ripening）</td>
+<td>小颗粒溶解，物质经连续相迁移到大颗粒上沉积</td>
+<td>增大</td>
+<td>小颗粒消失、大颗粒长大、颗粒数下降、尺寸分布变化</td>
+</tr>
+<tr>
+<td>聚并（coalescence）</td>
+<td>两个颗粒整体合并，界面消失</td>
+<td>增大</td>
+<td>两个颗粒变成一个更大的颗粒，接触颈部消失</td>
+</tr>
+<tr>
+<td>烧结（sintering）</td>
+<td>固体颗粒接触处形成并加粗烧结颈</td>
+<td>可能不变，也可能合并</td>
+<td>颈部、晶界、致密化；表面扩散只改形貌，晶界/体扩散才收缩</td>
+</tr>
+<tr>
+<td>烧结颈粗化但不致密</td>
+<td>接触点长大，颗粒中心不一定靠近</td>
+<td>通常不变</td>
+<td>颈部变粗、孔隙仍在、坯体不收缩</td>
+</tr>
+</tbody></table>
+<p>两个关键口径：</p>
+<ul>
+<li><strong>团聚</strong>主要改变空间位置和表观尺寸；DLS、沉降、离心测到的“变大”往往是流体力学直径或团簇尺寸，不等于一次颗粒变大。</li>
+<li><strong>熟化</strong>主要改变物质量分配；它可以让平均一次粒径增大，也可以让颗粒数下降、尺寸分布变窄或变宽。</li>
+</ul>
+<blockquote>
+<p>只看到“平均粒径增大”，不能直接判断是团聚、熟化还是烧结。至少要同时看：颗粒是否接触、颗粒总数是否下降、小粒径端是否消失、接触点是否有颈部、金属—金属配位是否增加。</p>
+</blockquote>
+<h2 id="二、分散与团聚：DLVO-势能曲线"><a href="#二、分散与团聚：DLVO-势能曲线" class="headerlink" title="二、分散与团聚：DLVO 势能曲线"></a>二、分散与团聚：DLVO 势能曲线</h2><h3 id="1-总相互作用能"><a href="#1-总相互作用能" class="headerlink" title="1. 总相互作用能"></a>1. 总相互作用能</h3><p>经典 DLVO 只包含两项：</p>
+<blockquote>
+<p><strong>U_total(h) = U_vdW(h) + U_EDL(h)</strong></p>
+</blockquote>
+<ul>
+<li><strong>U_vdW</strong>：范德华吸引，总是吸引；强度与材料 Hamaker 常数、颗粒形状和间距有关，越近越强。</li>
+<li><strong>U_EDL</strong>：双电层静电斥力；颗粒表面带电，吸附反离子形成双电层，两颗粒靠近时双电层重叠产生排斥。</li>
+</ul>
+<p>实际体系往往还要加第三项或更多项，所以常称扩展 DLVO（xDLVO）：</p>
+<blockquote>
+<p><strong>U_total = U_vdW + U_EDL + U_steric + U_solvation + U_hydrophobic + …</strong></p>
+</blockquote>
+<p>因此，DLVO 不是“所有胶体的完整理论”，而是“范德华 + 双电层”的最低配模型。空间位阻、溶剂化层、疏水作用、磁偶极作用要单独加进去。</p>
+<h3 id="2-曲线怎么看"><a href="#2-曲线怎么看" class="headerlink" title="2. 曲线怎么看"></a>2. 曲线怎么看</h3><p>总势能曲线通常有三种关键特征：</p>
+<ul>
+<li><strong>排斥势垒 U_max</strong>：颗粒靠近时要翻过的能垒。势垒远大于热运动能量（约 kT）时，碰撞后弹回，体系倾向分散。</li>
+<li><strong>初级势阱（近距离）</strong>：落进去是硬团聚，颗粒几乎贴死，通常不可逆。</li>
+<li><strong>次级势阱（较远距离）</strong>：较浅，对应松散的软团聚；摇一摇、超声一下可能重新分散。</li>
+</ul>
+<p>判断软硬，不只看“团簇大不大”，而看它能否被重新分开、接触点是否形成颈部或晶格连续区。</p>
+<h3 id="3-静电稳定：zeta-电位与双电层"><a href="#3-静电稳定：zeta-电位与双电层" class="headerlink" title="3. 静电稳定：zeta 电位与双电层"></a>3. 静电稳定：zeta 电位与双电层</h3><p>表面电荷强弱常用 <strong>zeta 电位</strong> 表示。它是剪切面处的电位，不是颗粒表面真实电位。</p>
+<ul>
+<li>|zeta| 越大，双电层斥力通常越强，分散越稳定；</li>
+<li>常用经验阈值：|zeta| 大于约 30 mV 可认为静电稳定较好；</li>
+<li>但 30 mV 不是普适标准：还要看粒径、浓度、盐度、pH、价态和溶剂；多价反离子压缩双电层更强。</li>
+</ul>
+<p>双电层厚度用 Debye 长度表示。25 °C、1:1 电解质、稀溶液近似下：</p>
+<blockquote>
+<p><strong>κ⁻¹ ≈ 0.304 / √I  nm</strong>（I 为 mol/L）</p>
+</blockquote>
+<p>盐浓度越高，κ⁻¹ 越小，斥力作用范围越短，势垒越低。</p>
+<h3 id="4-pH-与等电点"><a href="#4-pH-与等电点" class="headerlink" title="4. pH 与等电点"></a>4. pH 与等电点</h3><p>pH 通过改变表面质子化/去质子化状态调节表面电荷：</p>
+<ul>
+<li>远离等电点（IEP / PZC）时，表面净电荷多，|zeta| 较大，较稳定；</li>
+<li>接近等电点时，净电荷接近零，静电斥力消失，最容易团聚沉降；</li>
+<li>不同材料的等电点不同：SiO₂ 约 pH 2–3，Al₂O₃ 约 pH 8–9，ZnO 约 pH 9–10；具体值随晶型、掺杂、表面修饰和测量条件变化。</li>
+</ul>
+<p>pH 不是孤立的：pH 改变表面电荷，盐度改变双电层厚度，配体改变空间位阻，三者要一起看。</p>
+<h3 id="5-空间位阻与电空间稳定"><a href="#5-空间位阻与电空间稳定" class="headerlink" title="5. 空间位阻与电空间稳定"></a>5. 空间位阻与电空间稳定</h3><p>高盐条件下静电斥力会被压缩，这时要靠空间位阻：</p>
+<ul>
+<li>在颗粒表面接枝或吸附聚合物、表面活性剂，形成伸展的分子刷；</li>
+<li>两颗粒靠近时，分子刷被压缩、相互穿插，产生渗透压和熵排斥，把颗粒推开；</li>
+<li>带电聚合物同时提供空间位阻和静电排斥，称<strong>电空间稳定</strong>；</li>
+<li>表面结合溶剂化层也提供短程排斥，但通常作用距离较短。</li>
+</ul>
+<p>位阻稳定不是“接枝层越厚越密越好”。链太长、太密可能架桥絮凝、增加黏度，或者在高剪切/干燥时被破坏；关键是聚合物与溶剂匹配、覆盖度合适、吸附牢靠。</p>
+<h3 id="6-什么时候会团聚"><a href="#6-什么时候会团聚" class="headerlink" title="6. 什么时候会团聚"></a>6. 什么时候会团聚</h3><ul>
+<li>盐浓度升高，压缩双电层，势垒下降；</li>
+<li>pH 接近等电点，表面净电荷减少；</li>
+<li>配体脱附、配体链在劣溶剂中塌缩；</li>
+<li>干燥、冷冻干燥产生毛细力，把颗粒拉在一起；</li>
+<li>浓度高、碰撞频率高，且缺少足够排斥。</li>
+</ul>
+<p>“高盐里几乎瞬间聚沉”只在势垒接近零或扩散控制时成立；如果仍有较高空间位阻或势垒，聚沉会慢得多。</p>
+<h2 id="三、奥斯特瓦尔德熟化：小颗粒为什么会消失"><a href="#三、奥斯特瓦尔德熟化：小颗粒为什么会消失" class="headerlink" title="三、奥斯特瓦尔德熟化：小颗粒为什么会消失"></a>三、奥斯特瓦尔德熟化：小颗粒为什么会消失</h2><h3 id="1-驱动力：曲率改变化学势"><a href="#1-驱动力：曲率改变化学势" class="headerlink" title="1. 驱动力：曲率改变化学势"></a>1. 驱动力：曲率改变化学势</h3><p>熟化不需要颗粒相互接触。它的驱动力是曲率导致的化学势差：</p>
+<blockquote>
+<p><strong>Δμ = 2γV_m / r</strong></p>
+</blockquote>
+<p>其中 γ 是颗粒与连续相之间的有效界面能，V_m 是摩尔体积，r 是颗粒半径。颗粒越小，曲率越大，化学势越高，平衡溶解度越高。</p>
+<p>Gibbs–Thomson / Ostwald–Freundlich 关系可写成：</p>
+<blockquote>
+<p><strong>C(r) = C∞ · exp(2γV_m / (rRT))</strong></p>
+</blockquote>
+<ul>
+<li>液相体系：C 是平衡溶解度；</li>
+<li>气相体系：对应的是平衡蒸气压，用 Kelvin 关系描述，不是“溶解浓度”；</li>
+<li>固—液体系用有效界面能 γ_sl，不宜直接拿真空表面能代替。</li>
+</ul>
+<h3 id="2-临界半径"><a href="#2-临界半径" class="headerlink" title="2. 临界半径"></a>2. 临界半径</h3><p>设远离颗粒的体相浓度为 C_bulk，则临界半径为：</p>
+<blockquote>
+<p><em><em>r</em> = 2γV_m / [RT · ln(C_bulk / C∞)]</em>*</p>
+</blockquote>
+<ul>
+<li>r &lt; r*：颗粒周围平衡浓度高于体相，倾向溶解；</li>
+<li>r &gt; r*：颗粒倾向吸收物质长大；</li>
+<li>r ≈ r*：可能暂时稳定。</li>
+</ul>
+<p>随着熟化进行，C_bulk 下降，r* 和平均粒径增大，小颗粒不断被筛除。</p>
+<h3 id="3-熟化路径"><a href="#3-熟化路径" class="headerlink" title="3. 熟化路径"></a>3. 熟化路径</h3><p>典型步骤：</p>
+<ol>
+<li>小颗粒表面原子/离子/分子脱离；</li>
+<li>通过液相、气相、固相基体、表面、晶界或位错通道迁移；</li>
+<li>到大颗粒表面重新沉积。</li>
+</ol>
+<p>在固相中，晶界、位错和三叉晶界（triple junction）可能成为快速扩散通道；注意“三叉晶界”不是“三相界面”。</p>
+<p>在催化剂和纳米晶合成中，熟化不一定只是物理溶解：</p>
+<ul>
+<li>例如 Pd/HCHO 体系：HCHO 同时具有氧化和还原能力，小颗粒先被氧化刻蚀为 Pd²⁺，再被还原并沉积到大种子上；</li>
+<li>这是<strong>氧化还原介导的熟化</strong>，不是单纯的“溶解—扩散—再沉积”；</li>
+<li>该体系给出的约 5.7 nm 是具体 Pd/HCHO 条件的经验临界尺寸，不是普适常数，也不等于经典 LSW 中随时间变化的 r*(t)。</li>
+</ul>
+<h3 id="4-动力学：LSW-标度律"><a href="#4-动力学：LSW-标度律" class="headerlink" title="4. 动力学：LSW 标度律"></a>4. 动力学：LSW 标度律</h3><p>经典 LSW 理论假设稀分散、近球形、无聚并、扩散控制。最常用的两条结果是：</p>
+<ul>
+<li>扩散控制：</li>
+</ul>
+<blockquote>
+<p><strong>r̄³ − r̄₀³ = K_d · t</strong></p>
+</blockquote>
+<ul>
+<li>界面反应控制：</li>
+</ul>
+<blockquote>
+<p><strong>r̄² − r̄₀² = K_r · t</strong></p>
+</blockquote>
+<p>实际体系受体积分数、颗粒形貌、扩散场重叠、配体和界面结构影响，指数可能偏离 1/3 或 1/2。</p>
+<p>尺寸分布也不是“无限分化”：</p>
+<ul>
+<li>初期可能变宽；</li>
+<li>扩散控制下逐渐趋于右偏的自相似分布；</li>
+<li>界面反应控制时分布可能更窄；</li>
+<li>在双峰体系或受控条件下，熟化可以实现尺寸聚焦，让分布变窄。</li>
+</ul>
+<h3 id="5-哪些因素影响熟化"><a href="#5-哪些因素影响熟化" class="headerlink" title="5. 哪些因素影响熟化"></a>5. 哪些因素影响熟化</h3><ul>
+<li><strong>温度</strong>：溶解、扩散、界面反应速率通常随温度升高而增加；但曲率导致的相对溶解度差异 exp(2γV_m/(rRT)) 随 T 升高而减弱。总速率在常规动力学控制下通常加快，复杂体系还要考虑溶解度变化、相变和挥发。</li>
+<li><strong>溶剂与黏度</strong>：溶剂极性影响溶解能力；黏度影响扩散系数；良溶剂/劣溶剂影响配体伸展。</li>
+<li><strong>pH 与盐</strong>：改变表面电荷、双电层、界面能和溶解度。</li>
+<li><strong>配体</strong>：强吸附配体钝化表面、降低溶解；络合剂可能带走表面原子、加快熟化。</li>
+<li><strong>固相通道</strong>：晶界、位错、三叉晶界附近扩散更快。</li>
+<li><strong>颗粒形貌与缺陷</strong>：高曲率边缘、高能晶面、台阶、缺陷和高应变区优先溶解；棒状、片状、核壳、中空颗粒可能出现各向异性熟化。</li>
+<li><strong>载体与锚定</strong>：载体缺陷位、羟基、强金属—载体相互作用（SMSI）可抑制迁移和熟化；但 SMSI 也可能包覆或遮挡活性位，需要权衡。</li>
+</ul>
+<h3 id="6-熟化与团聚不是互斥"><a href="#6-熟化与团聚不是互斥" class="headerlink" title="6. 熟化与团聚不是互斥"></a>6. 熟化与团聚不是互斥</h3><p>颗粒先团聚，熟化仍可在团簇内部或通过连续相发生。在负载型金属催化剂中，常见两条并列失活通道：</p>
+<ul>
+<li><strong>Ostwald ripening</strong>：单体/原子迁移；</li>
+<li><strong>particle migration and coalescence（PMC）</strong>：整个颗粒迁移后聚并。</li>
+</ul>
+<p>实际样品中两者可以同时存在，不能只凭“平均粒径变大”选一个。</p>
+<h2 id="四、团聚-vs-熟化：一张表分开"><a href="#四、团聚-vs-熟化：一张表分开" class="headerlink" title="四、团聚 vs 熟化：一张表分开"></a>四、团聚 vs 熟化：一张表分开</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>团聚</th>
+<th>熟化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主要变化</td>
+<td>空间接触关系、团簇尺寸</td>
+<td>物质量分配、一次粒径</td>
+</tr>
+<tr>
+<td>驱动力</td>
+<td>范德华吸引、静电屏蔽、毛细力、配体塌缩等</td>
+<td>曲率化学势差（Gibbs–Thomson）</td>
+</tr>
+<tr>
+<td>是否需要接触</td>
+<td>需要颗粒靠近并接触</td>
+<td>不需要颗粒接触，可经连续相迁移</td>
+</tr>
+<tr>
+<td>一次粒径</td>
+<td>通常不变</td>
+<td>增大</td>
+</tr>
+<tr>
+<td>颗粒数</td>
+<td>团簇数增加，一次颗粒数未必下降</td>
+<td>总颗粒数下降</td>
+</tr>
+<tr>
+<td>尺寸分布</td>
+<td>表观分布变宽、多峰</td>
+<td>可变宽、可聚焦，取决于控速步骤</td>
+</tr>
+<tr>
+<td>可逆性</td>
+<td>软团聚可逆，硬团聚/烧结不可逆</td>
+<td>通常不可逆</td>
+</tr>
+<tr>
+<td>典型电镜信号</td>
+<td>接触、链状/块状堆积、颈部</td>
+<td>小颗粒缩小消失、大颗粒长大、无接触也可发生</td>
+</tr>
+<tr>
+<td>典型谱学信号</td>
+<td>DLS 团簇峰、沉降速度</td>
+<td>XRD 晶粒长大、XAS 配位数增加、BET 比表面积下降</td>
+</tr>
+</tbody></table>
+<p>注意：<strong>XRD 峰宽</strong>用 Scherrer 得到的是晶粒尺寸，不是团簇尺寸；峰宽还含应变和仪器展宽。<strong>DLS</strong> 是光强加权分布，对少量大团簇非常敏感，不能直接当作一次粒径。<strong>XAS/EXAFS</strong> 给出平均配位数，能反映金属—金属近邻增加，但不是直接成像。</p>
+<h2 id="五、显微和谱学怎样区分"><a href="#五、显微和谱学怎样区分" class="headerlink" title="五、显微和谱学怎样区分"></a>五、显微和谱学怎样区分</h2><h3 id="1-TEM-原位-TEM"><a href="#1-TEM-原位-TEM" class="headerlink" title="1. TEM / 原位 TEM"></a>1. TEM / 原位 TEM</h3><ul>
+<li>团聚：看到颗粒接触、链状或块状堆积；软团聚保留颗粒轮廓，硬团聚/烧结出现颈部或晶格连续区。</li>
+<li>熟化：颗粒之间没有接触，小颗粒却逐渐缩小、变淡并消失，大颗粒长大。</li>
+<li>常规 TEM 质量—厚度衬度下，小颗粒变薄应逐渐变淡/变浅，不是“变暗”；若观察到的确是变暗，要检查衍射衬度、厚度变化、污染或电子束效应。</li>
+<li>液相原位 TEM 有电子束辐照效应；例如 Pb 纳米颗粒就是电子束还原 Pb²⁺ 后成核的，不能当作完全自发的化学过程。</li>
+<li>干燥制样可能引入毛细团聚；液相 DLS 与冷冻 TEM 不一致时，要先排除制样假象。</li>
+</ul>
+<h3 id="2-DLS、沉降与-BET"><a href="#2-DLS、沉降与-BET" class="headerlink" title="2. DLS、沉降与 BET"></a>2. DLS、沉降与 BET</h3><ul>
+<li>DLS：测流体力学直径，光强加权；适合看团簇，不适合直接推一次粒径。</li>
+<li>离心沉降：记录等效沉降粒径，浓度和密度会影响结果。</li>
+<li>BET：测总表面积（含可及孔道）；团聚但内部颗粒仍分开时，BET 可能变化不大，而外几何面积已经明显下降。</li>
+<li>电化学面积：更接近可接触的活性面积，但受润湿、孔隙、传质和催化剂层结构影响。</li>
+</ul>
+<h3 id="3-催化中的失活"><a href="#3-催化中的失活" class="headerlink" title="3. 催化中的失活"></a>3. 催化中的失活</h3><ul>
+<li>团聚：活性位被遮挡，接触面变成内部界面；大团簇周围传质变慢，气泡脱附受阻。</li>
+<li>熟化：小颗粒消失，大颗粒曲率降低，边位、台阶位和低配位位点比例下降；金属分散度下降，金属—载体界面面积/周长减少。</li>
+<li>结构敏感反应对位点类型变化很敏感，不能只用“金属质量活性”一个数字概括。</li>
+</ul>
+<h2 id="六、工程上怎样调"><a href="#六、工程上怎样调" class="headerlink" title="六、工程上怎样调"></a>六、工程上怎样调</h2><h3 id="1-先判断是团聚还是熟化"><a href="#1-先判断是团聚还是熟化" class="headerlink" title="1. 先判断是团聚还是熟化"></a>1. 先判断是团聚还是熟化</h3><table>
+<thead>
+<tr>
+<th>先看什么</th>
+<th>倾向团聚</th>
+<th>倾向熟化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>颗粒接触</td>
+<td>明显接触、链状、颈部</td>
+<td>可以没有接触</td>
+</tr>
+<tr>
+<td>颗粒总数</td>
+<td>一次颗粒数未必下降</td>
+<td>下降</td>
+</tr>
+<tr>
+<td>小粒径端</td>
+<td>仍在，只是被包进团簇</td>
+<td>逐渐消失</td>
+</tr>
+<tr>
+<td>时间/温度依赖</td>
+<td>剪切、稀释、配体可回调</td>
+<td>加热、放置后不可逆</td>
+</tr>
+<tr>
+<td>谱学</td>
+<td>DLS 团簇峰</td>
+<td>XRD 晶粒、EXAFS 配位数</td>
+</tr>
+</tbody></table>
+<h3 id="2-调控手段"><a href="#2-调控手段" class="headerlink" title="2. 调控手段"></a>2. 调控手段</h3><ul>
+<li><strong>调 pH</strong>：远离等电点，提高 |zeta|。</li>
+<li><strong>控盐</strong>：降低离子强度，避免双电层被压缩。</li>
+<li><strong>加分散剂</strong>：聚合物/表面活性剂提供空间位阻或电空间稳定；选良溶剂，保证链伸展。</li>
+<li><strong>机械分散</strong>：超声、搅拌主要打散软团聚；停止后若斥力不足仍会再聚集。</li>
+<li><strong>干燥/热处理</strong>：毛细力、烧结颈会把软团聚变成硬团聚；干燥方式、冻干保护剂和升温制度要一起优化。</li>
+<li><strong>催化剂设计</strong>：载体锚定位、缺陷位、SMSI 可抑制熟化，但要注意活性位可及性。</li>
+</ul>
+<p>超声不是万能的。以氧化石墨烯分散液为例，文献中 GO1、GO2 的主峰明显向小尺寸移动，GO3 变化有限，GO4 有效数据受限；而且超声后 GO1 的 |zeta| 从 −38.72 mV 降到 −27.51 mV。机械分散把团簇打小，不等于体系变得更电稳定。</p>
+<h2 id="七、公式与术语速查"><a href="#七、公式与术语速查" class="headerlink" title="七、公式与术语速查"></a>七、公式与术语速查</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>表达式 / 含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DLVO 总势能</td>
+<td>U_total = U_vdW + U_EDL</td>
+</tr>
+<tr>
+<td>Debye 长度（25 °C，1:1）</td>
+<td>κ⁻¹ ≈ 0.304 / √I nm</td>
+</tr>
+<tr>
+<td>曲率化学势</td>
+<td>Δμ = 2γV_m / r</td>
+</tr>
+<tr>
+<td>Gibbs–Thomson / Ostwald–Freundlich</td>
+<td>C(r) = C∞ · exp(2γV_m / (rRT))</td>
+</tr>
+<tr>
+<td>临界半径</td>
+<td>r* = 2γV_m / [RT ln(C_bulk / C∞)]</td>
+</tr>
+<tr>
+<td>LSW，扩散控制</td>
+<td>r̄³ − r̄₀³ = K_d · t</td>
+</tr>
+<tr>
+<td>LSW，界面反应控制</td>
+<td>r̄² − r̄₀² = K_r · t</td>
+</tr>
+<tr>
+<td>等电点 / PZC</td>
+<td>表面净电荷为零的 pH；不同材料差异很大</td>
+</tr>
+<tr>
+<td>三叉晶界</td>
+<td>triple junction，三个晶粒相交的线/点，不是“三相界面”</td>
+</tr>
+</tbody></table>
+<div class="note warning simple"><p>DLVO 只含范德华与双电层；空间位阻、溶剂化、疏水、磁偶极要另加。|zeta| &gt; 30 mV 只是经验阈值；zeta 是剪切面电位，不是表面真实电位。熟化的 5.7 nm 这类“临界尺寸”是具体体系的经验值，不能直接外推到其他材料。</p>
+</div>
+
+<h2 id="参考与延伸"><a href="#参考与延伸" class="headerlink" title="参考与延伸"></a>参考与延伸</h2><ul>
+<li>Verwey, E. J. W.; Overbeek, J. Th. G. <em>Theory of the Stability of Lyophobic Colloids</em>. Elsevier, 1948.</li>
+<li>Derjaguin, B.; Landau, L. Theory of the stability of strongly charged lyophobic sols. <em>Acta Physicochim. URSS</em> 1941, 14, 633–662.</li>
+<li>Anantha, P.; Cheng, T.; Tay, Y. Y.; Wong, C. C.; Ramanujan, R. V. Facile production of monodisperse nanoparticles on a liquid surface. <em>Nanoscale</em> 2015, 7, 16812–16822. DOI: 10.1039/C5NR05904F.</li>
+<li>Wu, Z.; Yang, S.; Wu, W. Shape control of inorganic nanoparticles from solution. <em>Nanoscale</em> 2016, 8, 1237–1259. DOI: 10.1039/C5NR07681A.</li>
+<li>Delach, D. L.; Dukes, M. J.; Varano, A. C.; Kelly, D. F.; Dukes, A. D. III. Real-time imaging of lead nanoparticles in solution — determination of the growth mechanism. <em>RSC Adv.</em> 2015, 5, 104193–104197. DOI: 10.1039/C5RA18054F.</li>
+<li>Zhang, Z.; Wang, Z.; He, S.; Wang, C.; Jin, M.; Yin, Y. Redox reaction induced Ostwald ripening for size- and shape-focusing of palladium nanocrystals. <em>Chem. Sci.</em> 2015, 6, 5197–5203. DOI: 10.1039/C5SC01787D.</li>
+<li>Toxics 2022, 10(6), 332. DOI: 10.3390/toxics10060332.</li>
+<li>Pharmaceutics 2023, 15, 2495. DOI: 10.3390/pharmaceutics15102495.</li>
+<li>Lifshitz, I. M.; Slyozov, V. V. The kinetics of precipitation from supersaturated solid solutions. <em>J. Phys. Chem. Solids</em> 1961, 19, 35–50.</li>
+<li>Wagner, C. Theorie der Alterung von Niederschlägen durch Umlösen. <em>Z. Elektrochem.</em> 1961, 65, 581–591.</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev">Biko</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev/exp/02/">https://biko-duckyo.pages.dev/exp/02/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://biko-duckyo.pages.dev" target="_blank">Biko的个人小站</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BA%B3%E7%B1%B3%E9%A2%97%E7%B2%92/">纳米颗粒</a><a class="post-meta__tags" href="/tags/%E8%83%B6%E4%BD%93%E7%A8%B3%E5%AE%9A/">胶体稳定</a><a class="post-meta__tags" href="/tags/DLVO/">DLVO</a><a class="post-meta__tags" href="/tags/%E7%A9%BA%E9%97%B4%E4%BD%8D%E9%98%BB/">空间位阻</a><a class="post-meta__tags" href="/tags/%E5%A5%A5%E6%96%AF%E7%89%B9%E7%93%A6%E5%B0%94%E5%BE%B7%E7%86%9F%E5%8C%96/">奥斯特瓦尔德熟化</a><a class="post-meta__tags" href="/tags/LSW/">LSW</a><a class="post-meta__tags" href="/tags/%E5%9B%A2%E8%81%9A/">团聚</a><a class="post-meta__tags" href="/tags/%E7%83%A7%E7%BB%93/">烧结</a></div><div class="post-share"><div class="social-share" data-image="/img/banner.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer=""></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/lect/19/" title="前沿讲义 19 · 磁共振铁基自旋态探针：一次生物正交催化，把沉默的 Fe(II) 点亮"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" decoding="async" loading="lazy"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">前沿讲义 19 · 磁共振铁基自旋态探针：一次生物正交催化，把沉默的 Fe(II) 点亮</div></div><div class="info-2"><div class="info-item-1">2026 年 JACS 的一项工作把“自旋态”当作 MRI 对比度的开关：低自旋 Fe(II) 配合物 r₁ 只有 0.01 mM⁻¹s⁻¹，在肿瘤部位遇到预置的钌催化剂后转为高自旋态并自氧化为 Fe(III)，r₁ 跃升百倍以上，转换数超过 200。本讲核对原始出处与硬数字，补上“自旋态—电子弛豫—弛豫率”的物理，并把“首次点亮”“3 小时”“自旋开关”这几个口号逐条放回证据里。</div></div></div></a><a class="pagination-related" href="/lect/18/" title="前沿讲义 18 · 一个晶体管加一块磁体：MTJ 脉冲神经元与模拟在片学习"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" decoding="async" loading="lazy"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">前沿讲义 18 · 一个晶体管加一块磁体：MTJ 脉冲神经元与模拟在片学习</div></div><div class="info-2"><div class="info-item-1">从一个 NMOS 加一个磁隧道结（MTJ）的 1T-1MTJ 单元讲起：磁化进动如何自然给出阈值、延迟、积分、不应期与频率调制；单脉冲时序可微又怎样让模拟电路在片完成梯度下降并学会 XOR；再把这项工作放回 MTJ 神经元的文献坐标，算清能耗账与五个工程风险。</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="lazy"></div><div class="author-info-name">Biko</div><div class="author-info-description">一只努力学习的菜鸟甜甜圈～</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Biko-Duckyo"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Biko-Duckyo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:1078857679@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=50&amp;fromSubId=1&amp;subcmd=all&amp;uin=1078857679" target="_blank" title="QQ"><i class="iconfont icon-qq" style="color: #12b7f5;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/qin-chao-10-90" target="_blank" title="Zhihu"><i class="iconfont icon-zhihu" style="color: #0084ff;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">Biko的个人小站！
+一只全面发展的菜鸟甜甜圈~
+<span class="biko-marquee" role="marquee" aria-label="双手合十成为自己的神，自己所信念的即是信仰"><span class="biko-marquee__track"><span class="biko-marquee__item">双手合十成为自己的神，自己所信念的即是信仰</span><span class="biko-marquee__item" aria-hidden="true">双手合十成为自己的神，自己所信念的即是信仰</span></span></span>微信号：15651005256
+QQ号：1078857679</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%88%86%E6%B8%85%E4%BA%94%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-text">一、先分清五个概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%88%86%E6%95%A3%E4%B8%8E%E5%9B%A2%E8%81%9A%EF%BC%9ADLVO-%E5%8A%BF%E8%83%BD%E6%9B%B2%E7%BA%BF"><span class="toc-text">二、分散与团聚：DLVO 势能曲线</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%80%BB%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E8%83%BD"><span class="toc-text">1. 总相互作用能</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%9B%B2%E7%BA%BF%E6%80%8E%E4%B9%88%E7%9C%8B"><span class="toc-text">2. 曲线怎么看</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%9D%99%E7%94%B5%E7%A8%B3%E5%AE%9A%EF%BC%9Azeta-%E7%94%B5%E4%BD%8D%E4%B8%8E%E5%8F%8C%E7%94%B5%E5%B1%82"><span class="toc-text">3. 静电稳定：zeta 电位与双电层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-pH-%E4%B8%8E%E7%AD%89%E7%94%B5%E7%82%B9"><span class="toc-text">4. pH 与等电点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E7%A9%BA%E9%97%B4%E4%BD%8D%E9%98%BB%E4%B8%8E%E7%94%B5%E7%A9%BA%E9%97%B4%E7%A8%B3%E5%AE%9A"><span class="toc-text">5. 空间位阻与电空间稳定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%BC%9A%E5%9B%A2%E8%81%9A"><span class="toc-text">6. 什么时候会团聚</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%A5%A5%E6%96%AF%E7%89%B9%E7%93%A6%E5%B0%94%E5%BE%B7%E7%86%9F%E5%8C%96%EF%BC%9A%E5%B0%8F%E9%A2%97%E7%B2%92%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%B6%88%E5%A4%B1"><span class="toc-text">三、奥斯特瓦尔德熟化：小颗粒为什么会消失</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%A9%B1%E5%8A%A8%E5%8A%9B%EF%BC%9A%E6%9B%B2%E7%8E%87%E6%94%B9%E5%8F%98%E5%8C%96%E5%AD%A6%E5%8A%BF"><span class="toc-text">1. 驱动力：曲率改变化学势</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%B4%E7%95%8C%E5%8D%8A%E5%BE%84"><span class="toc-text">2. 临界半径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%86%9F%E5%8C%96%E8%B7%AF%E5%BE%84"><span class="toc-text">3. 熟化路径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%8A%A8%E5%8A%9B%E5%AD%A6%EF%BC%9ALSW-%E6%A0%87%E5%BA%A6%E5%BE%8B"><span class="toc-text">4. 动力学：LSW 标度律</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%93%AA%E4%BA%9B%E5%9B%A0%E7%B4%A0%E5%BD%B1%E5%93%8D%E7%86%9F%E5%8C%96"><span class="toc-text">5. 哪些因素影响熟化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E7%86%9F%E5%8C%96%E4%B8%8E%E5%9B%A2%E8%81%9A%E4%B8%8D%E6%98%AF%E4%BA%92%E6%96%A5"><span class="toc-text">6. 熟化与团聚不是互斥</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%9B%A2%E8%81%9A-vs-%E7%86%9F%E5%8C%96%EF%BC%9A%E4%B8%80%E5%BC%A0%E8%A1%A8%E5%88%86%E5%BC%80"><span class="toc-text">四、团聚 vs 熟化：一张表分开</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%98%BE%E5%BE%AE%E5%92%8C%E8%B0%B1%E5%AD%A6%E6%80%8E%E6%A0%B7%E5%8C%BA%E5%88%86"><span class="toc-text">五、显微和谱学怎样区分</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-TEM-%E5%8E%9F%E4%BD%8D-TEM"><span class="toc-text">1. TEM / 原位 TEM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-DLS%E3%80%81%E6%B2%89%E9%99%8D%E4%B8%8E-BET"><span class="toc-text">2. DLS、沉降与 BET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%82%AC%E5%8C%96%E4%B8%AD%E7%9A%84%E5%A4%B1%E6%B4%BB"><span class="toc-text">3. 催化中的失活</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%B7%A5%E7%A8%8B%E4%B8%8A%E6%80%8E%E6%A0%B7%E8%B0%83"><span class="toc-text">六、工程上怎样调</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%88%E5%88%A4%E6%96%AD%E6%98%AF%E5%9B%A2%E8%81%9A%E8%BF%98%E6%98%AF%E7%86%9F%E5%8C%96"><span class="toc-text">1. 先判断是团聚还是熟化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%B0%83%E6%8E%A7%E6%89%8B%E6%AE%B5"><span class="toc-text">2. 调控手段</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%85%AC%E5%BC%8F%E4%B8%8E%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5"><span class="toc-text">七、公式与术语速查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E4%B8%8E%E5%BB%B6%E4%BC%B8"><span class="toc-text">参考与延伸</span></a></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/img/banner.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2022 - 2026 By Biko</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">Welcome to <a href="/">YaMiaoWu</a>!<span class="footer-welcome-heart" aria-hidden="true">♥</span><p><a target="_blank" href="https://hexo.io/"><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" title="博客框架为Hexo" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://butterfly.js.org/"><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" title="主题采用butterfly" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://www.jsdelivr.com/"><img src="https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&amp;logo=jsDelivr" title="本站使用JsDelivr为静态资源提供CDN加速" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://github.com/"><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" title="本站项目由Gtihub托管" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可" decoding="async" loading="lazy"></a></p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/js/tw_cn.js?v=5.7.0"></script><script src="/js/vendor/fancybox.umd.min.js?v=d4a6e2d6f476"></script><script src="/js/vendor/instantpage.min.js?v=8e4c6f7c8015" type="module"></script><script src="/js/vendor/snackbar.min.js?v=34eaac416486"></script><div class="js-pjax"></div><script defer="" data-pjax="">(function(){function rm(){var n=document.getElementById('nav');if(n&&n.parentNode)n.parentNode.removeChild(n)}if(document.readyState!=='loading')rm();else document.addEventListener('DOMContentLoaded',rm);document.addEventListener('pjax:complete',rm)})()</script><script defer="" data-pjax="" src="/js/custom/footer_butterfly.js?v=efac2e01dd43"></script><script defer="" data-pjax="" src="/js/custom/fireflies.js?v=ffb55c2208cc"></script><div id="menu-container" class="menu-container"><div class="biko-nav"><button class="bn-burger" type="button" onclick="Navvisible()" aria-label="打开菜单" aria-controls="bn-mobile-nav" aria-expanded="false"><i class="fas fa-bars"></i></button><span class="bn-page-title">纳米颗粒的分散、团聚与熟化：基础笔记</span><div class="bn-left"><span class="bn-weather" id="he-plugin-simple"></span><span class="bn-clock" id="message-date-box"></span></div><ul class="bn-menu"><li class="menu-item-main"><a class="site-page" href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a></li><li class="menu-item-main"><a class="site-page" href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a></li><li class="menu-item-main"><a class="site-page" href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a></li><li class="menu-item-main has-child"><span class="menu-item-parent"><button type="button" class="site-page" role="button" aria-expanded="false"><i class="fas fa-heartbeat fa-fw"></i><span>闲趣</span></button></span><a class="site-page menu-item-child" href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a class="site-page menu-item-child" href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a class="site-page menu-item-child" href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a></li><li class="menu-item-main"><a class="site-page" href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a></li><li class="menu-item-main"><a class="site-page" href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a></li><li class="menu-item-main"><a class="site-page" href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></li></ul><div class="bn-right"><div id="search-button"><a class="bn-icon social-icon search" title="搜索" role="button" tabindex="0" aria-label="搜索" data-bn-label="搜索"><i class="fas fa-search"></i></a></div><a class="bn-icon icon-V" data-bn-no-label="true" onclick="switchNightMode()" title="浅色/深色模式切换" role="button" tabindex="0" aria-label="明暗切换" data-bn-label="明暗"><svg width="23" height="23" viewBox="0 0 1024 1024" aria-hidden="true"><use id="modeicon" xlink:href="#icon-sun"></use></svg><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 1024 1024"><path d="M960 512l-128 128v192h-192l-128 128-128-128H192v-192l-128-128 128-128V192h192l128-128 128 128h192v192z" fill="#FFD878"></path><path d="M736 512a224 224 0 1 0-448 0 224 224 0 1 0 448 0z" fill="#FFE4A9"></path><path d="M512 320c105.888 0 192 86.112 192 192s-86.112 192-192 192-192-86.112-192-192 86.112-192 192-192m0-32a224 224 0 1 0 0 448 224 224 0 0 0 0-448z" fill="#4D5152"></path></symbol><symbol id="icon-moon" viewBox="0 0 1024 1024"><path d="M611.37 167.08a445.01 445.01 0 0 1-38.4 161.83 477.82 477.82 0 0 1-244.74 244.4 445.14 445.14 0 0 1-161.1 38.06 85.08 85.08 0 0 0-65.07 135.72A462.08 462.08 0 1 0 747.09 102.06 85.08 85.08 0 0 0 611.37 167.08z" fill="#FFB531"></path></symbol></defs></svg></a></div></div></div><dialog id="bn-mobile-nav" aria-labelledby="bn-mobile-nav-title"><header class="bn-drawer-head"><h2 id="bn-mobile-nav-title">网站导航</h2><button type="button" data-nav-close="" aria-label="关闭菜单"><i class="fas fa-times" aria-hidden="true"></i></button></header><nav class="bn-drawer-links" aria-label="全站导航"><a href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a><a href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a><a href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a><a href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a><a href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a><a href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a><a href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></nav><section class="bn-drawer-tools" aria-label="页面工具"><h3>页面工具</h3><div id="bn-page-tools"></div></section></dialog><script defer="" data-pjax="" src="/js/custom/nav.js?v=c3e4f7a08c2d"></script><link rel="stylesheet" href="/css/desktop-shell-sample.css?v=08507df9a0df"><link rel="stylesheet" href="/css/desktop-shell-pages.css?v=945201570e3b"><link rel="stylesheet" href="/css/desktop-shell-media.css?v=78eb766ca75c"><link rel="stylesheet" href="/css/desktop-shell-workspaces.css?v=2607aa27ee45"><link rel="stylesheet" href="/css/visual-foundations.css?v=17ef00efcd9f"><link rel="stylesheet" href="/css/chrome-glass.css?v=03d7a841a9d1"><link rel="stylesheet" href="/css/qrcode-electric.css?v=a2dd3cb2f0bb"><script defer="" data-pjax="" src="/js/custom/tool-electric.js?v=2e882b6277aa"></script><link rel="stylesheet" href="/css/private-workspaces.css?v=cd5530ce7529"><link rel="stylesheet" href="/css/ui-controls.css?v=4370dc749ed2"><script defer="" data-pjax="" src="/js/custom/desktop-shell-sample.js?v=a4507d81e256"></script><script defer="" data-pjax="" src="/js/custom/site-search.js?v=9e5231775ae5"></script><link rel="stylesheet" href="/css/code-image.css?v=a6b79d12778c"><script defer="" data-pjax="" src="/js/custom/code-image.js?v=15172ee558ae"></script><script defer="" data-pjax="" src="/js/custom/article-reading.js?v=e35c8cdbb5da"></script><script defer="" data-pjax="" src="/js/custom/music_button.js?v=a0478c111163"></script><script defer="" data-pjax="" src="/js/custom/page_footer.js?v=3f1476b66eef"></script><script defer="" data-pjax="" src="/js/custom/music_page.js?v=2fcce2f6668c"></script><script defer="" data-pjax="" src="/js/custom/worklog_calendar.js?v=467bc6d05227"></script><script defer="" data-pjax="" src="/js/custom/gallery_seal.js?v=60c724a36cfb"></script><script defer="" data-pjax="" src="/js/custom/gallery_page.js?v=bd3f225f51d6"></script><script defer="" data-pjax="" src="/js/custom/home_hub.js?v=eedc35c702a5"></script><script defer="" data-pjax="" src="/js/custom/banner_parallax.js?v=72e7f2c0aac0"></script><script>function endStalledPreloader(){var lb=document.querySelector('#loading-box:not(.loaded)');if(lb){lb.classList.add('loaded');document.body.style.overflow='';}}setTimeout(endStalledPreloader,3000);document.addEventListener('pjax:complete',function(){setTimeout(endStalledPreloader,1500);});</script><script defer="" data-pjax="" src="/js/custom/loading_rolling.js?v=725eea86c5d9"></script><script data-pjax="" defer="" src="/js/custom/fixed_card_widget.js?v=05efec571ba4"></script><script data-pjax="" defer="" src="/js/custom/title_hover.js?v=779ec4e8c707"></script><script>function injectWechatCapsule(){var icons=document.getElementById('site_social_icons');if(icons&&!document.getElementById('wechat-capsule')){var w=document.createElement('div');w.id='wechat-capsule';w.innerHTML='<i class=\"fab fa-weixin\"></i><span>微信：15651005256</span>';icons.parentNode.insertBefore(w,icons.nextSibling);}}if(document.readyState!=='loading'){injectWechatCapsule();}else{document.addEventListener('DOMContentLoaded',injectWechatCapsule);}document.addEventListener('pjax:complete',function(){setTimeout(injectWechatCapsule,300);});</script><script data-pjax="" defer="" src="/js/custom/runtime_fallback.js?v=d4020843a29c"></script><link rel="stylesheet" href="/css/vendor/qweather-icons.css?v=2e83ca49dc74"><script defer="" src="/js/vendor/katex/copy-tex.min.js?v=c571c49b520c"></script><script defer="" data-pjax="" src="/js/custom/weather.js?v=128dc2b1c743"></script><script defer="" data-pjax="" src="/js/custom/article_title_move.js?v=7d80c2438748"></script><script defer="" data-pjax="" src="/js/custom/auto_cover.js?v=b5169e86f8b1"></script><script defer="" data-pjax="" src="/js/custom/zh-history.js?v=1d9353be537b"></script><script defer="" data-pjax="" src="/js/custom/history.js?v=6d9f6baa7f8c"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script defer="" src="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.js"></script><script defer="" src="/js/custom/aplayer_wrap.js?v=9a2442d869c8"></script><script>window.meting_api='https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><script defer="" src="https://cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script><div class="aplayer no-destroy" data-id="2120966270" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-autoplay="false" data-preload="none" data-listfolded="true"> </div><script src="/nanaly/js/nanaly-backup-entry.js?v=6425a2fdf4c2"></script><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward" title="后退"><i class="fas fa-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward" title="前进"><i class="fas fa-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh" title="刷新"><i class="fas fa-arrow-rotate-right"></i></div><div class="rightMenu-item" id="menu-home" title="回首页"><i class="fas fa-house"></i></div></div><div class="rightMenu-group rightMenu-line"><div class="rightMenu-item" id="menu-radompage"><i class="fas fa-shoe-prints"></i><span>随便逛逛</span></div><div class="rightMenu-item" id="menu-copyurl"><i class="fas fa-link"></i><span>复制本文地址</span></div><div class="rightMenu-item" id="menu-darkmode"><i class="fas fa-moon"></i><span>切换模式</span></div><div class="rightMenu-item" id="menu-translate"><i class="fas fa-earth-asia"></i><span>繁简切换</span></div></div></div><div id="rightmenu-mask"></div><script defer="" src="/js/custom/rightmenu.js?v=7f414d8b3eff"></script><script defer="" src="/js/custom/share-card.js?v=7d159ffb16c6"></script><script defer="" src="/js/custom/dock-read-progress.js?v=c53de381488c"></script><script defer="" src="/js/custom/beauty-panel.js?v=0fda692bc5a1"></script><script defer="" src="/js/custom/home-footer-fun.js?v=0794aa9576d2"></script><script defer="" src="/js/custom/biko-mood-slots.js?v=254fb65b5c20"></script><script defer="" src="/js/custom/runtime-check.js?v=92156460d26a"></script><script defer="" src="/js/home_dashboard.js?v=3d062627fac0"></script><script src="/js/vendor/pjax.min.js?v=c9819844d18c" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/scholar/"]):not([href="/books/"]):not([href="/admin/"]):not([href="/finance/"]):not([href="/image-editor/"]):not([href="/tools/qrcode/"]):not([href="/tools/images/"]):not([href="/tools/knowledge/"]):not([href="/tools/math/"]):not([href="/tools/periodic/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async="" data-pjax="" src="/js/vendor/busuanzi-local.js?v=d55de7ff7338"></script></div><!-- hexo injector body_end start --><script data-pjax="">
+  function butterfly_clock_injector_config(){/*biko-guard*/if(!document.getElementsByClassName('sticky_layout').length)return;
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = '/posts/'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_injector_config();
+  }
+  </script><script src="/js/vendor/noop.js?v=89ad880bb506"></script><script data-pjax="" src="/clock/clock.js?v=dbe65add9be4"></script><script data-pjax="">
+  function butterfly_footer_beautify_injector_config(){/*biko-guard*/if(!document.getElementById('footer-wrap'))return;
+    var parent_div_git = document.getElementById('footer-wrap');
+    var item_html = '<div id="workboard"></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为 Hexo" title=""><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" alt=""/></a><a class="github-badge" target="_blank" href="https://butterfly.js.org/" style="margin-inline:5px" data-title="主题 Butterfly" title=""><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" alt=""/></a><a class="github-badge" target="_blank" href="https://pages.github.com/" style="margin-inline:5px" data-title="本站托管于 GitHub Pages" title=""><img src="https://img.shields.io/badge/Hosted-GitHub_Pages-181717?style=flat&amp;logo=github" alt=""/></a><a class="github-badge" target="_blank" href="https://github.com/Biko-Duckyo/Biko-Duckyo.github.io" style="margin-inline:5px" data-title="本站项目由 GitHub 托管" title=""><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" alt=""/></a><a class="github-badge" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用 CC BY-NC-SA 4.0 协议" title=""><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=creativecommons" alt=""/></a></p>';
+    console.log('已挂载butterfly_footer_beautify')
+    parent_div_git.insertAdjacentHTML("beforeend",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_footer_beautify_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_footer_beautify_injector_config();
+  }
+  </script><script async="" src="/footer-beautify/runtime.js?v=65c2bad2478d"></script><script data-pjax="">
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/start/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-03</span><a class="blog-slider__title" href="/hexo/start/" alt="">这个站怎么用：一览、功能与全部指令</a><div class="blog-slider__text">鸭喵屋的页面入口与常用操作：网页和本地工作台分工、文献与追番同步、文章写作、统一预览及候选包发布流程。</div><a class="blog-slider__button" href="/hexo/start/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/github/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-06</span><a class="blog-slider__title" href="/hexo/github/" alt="">Hexo + GitHub 搭建个人博客完整指南</a><div class="blog-slider__text">区分源码管理、静态托管与本站 Cloudflare 发布流程，给出新建和维护两条路径及常见排查。</div><a class="blog-slider__button" href="/hexo/github/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/mods/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-25</span><a class="blog-slider__title" href="/hexo/mods/" alt="">博客魔改总览：所有定制功能一览</a><div class="blog-slider__text">基于 Butterfly 的鸭喵屋组件美化与功能定制导航：魔改效果、设计原则、源码位置与教程跳转入口。</div><a class="blog-slider__button" href="/hexo/mods/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/phd/conf-trip/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/phd/conf-trip/" alt="">东南大学 · 境外参加国际会议办理清单</a><div class="blog-slider__text">境外参会的会前审批、行前准备和归国报销清单；附官方来源与核验边界，未出境费用须单独确认。</div><a class="blog-slider__button" href="/phd/conf-trip/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/res/vpn/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/res/vpn/" alt="">VPN &amp; 机场笔记（资料备份）</a><div class="blog-slider__text">网络连接排查与资料归档：区分网络、TLS、Git 认证和本地服务，不再保留过时的套餐与服务商排名。</div><a class="blog-slider__button" href="/res/vpn/" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer="" src="/swiper/swiper.min.js?v=f2ce7eb089bb"></script><script defer="" data-pjax="" src="/swiper/swiper_init.js?v=9f0814c4ab99"></script><script async="" src="https://at.alicdn.com/t/font_2032782_8d5kxvn09md.js"></script><div class="js-pjax"><script async="async">var arr = document.getElementsByClassName('recent-post-item');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__zoomIn');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script><script async="async">var arr = document.getElementsByClassName('card-widget');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__slideInRight');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script></div><!-- hexo injector body_end end --><script type="application/json" id="biko-optional-assets">{"chat":[{"css":"/nanaly/css/noimpty-ai.css?v=8013747c1eaf"},{"css":"/nanaly/css/nanaly-workspace.css?v=aff49c810c39"},{"css":"/nanaly/css/nanaly-notes.css?v=292bbd903418"},{"css":"/nanaly/css/nanaly-delight.css?v=aa17e83e4625"},{"css":"/nanaly/css/nanaly-voice.css?v=fc9bad4184b2"},{"css":"/nanaly/css/nanaly-agent.css?v=dc885c80d503"},{"css":"/nanaly/css/nanaly-shell.css?v=d307e7c1dcb5"},{"css":"/nanaly/css/nanaly-biko-theme.css?v=e166a42fbda3"},{"src":"/nanaly/js/nanaly-identity.js?v=c87436d34ca3"},{"src":"/nanaly/js/nanaly-knowledge.js?v=6fada32a632d"},{"src":"/nanaly/js/nanaly-provider.js?v=05dc61255020"},{"src":"/nanaly/js/nanaly-agent.js?v=15a9f2752f22"},{"src":"/nanaly/js/nanaly-workspace.js?v=17dfff6e219f"},{"src":"/nanaly/js/nanaly-files.js?v=41adfba03a53"},{"src":"/nanaly/js/nanaly-vision.js?v=20c48faa459d"},{"src":"/nanaly/js/nanaly-research.js?v=55f94d964d68"},{"src":"/nanaly/js/nanaly-tasks.js?v=6203ae099d2f"},{"src":"/nanaly/js/nanaly-audio.js?v=918da14f3454"},{"src":"/nanaly/js/nanaly-prosody.js?v=beeaae9626a7"},{"src":"/nanaly/js/nanaly-voice.js?v=7807eaa90c79"},{"src":"/nanaly/js/nanaly-shell.js?v=32b743356927"},{"src":"/nanaly/js/noimpty-ai.js?v=276f4257085f"},{"src":"/nanaly/js/nanaly-agent-ui.js?v=943853d39e8d"},{"src":"/nanaly/js/nanaly-cat-trigger.js?v=1a50ad02bba8"}],"model":[{"src":"https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-heart.min.js","attrs":{"id":"click-heart","mobile":"true"}},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow.min.js"},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow_init.js"},{"src":"https://cdn.jsdelivr.net/npm/live2d-widget@^3.1.3/lib/L2Dwidget.min.js"},{"code":"L2Dwidget.init({\"pluginRootPath\":\"live2dw/\",\"pluginModelPath\":\"assets/\",\"tagMode\":false,\"log\":false,\"model\":{\"jsonPath\":\"/live2dw/assets/hijiki.model.json\"},\"display\":{\"position\":\"left\",\"width\":150,\"height\":300},\"mobile\":{\"show\":false},\"pluginJsPath\":\"lib/\"});"}]}</script></body></html>

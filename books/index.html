@@ -59,47 +59,48 @@
       <div class="wx-card wx-card-todo">
         <div class="wx-card-icon">✅</div>
         <h3>今日待办</h3>
-        <p class="wx-card-num">3 条</p>
-        <p class="wx-card-desc">修改Introduction · 补充参考文献 · 回复审稿意见</p>
+        <p class="wx-card-num" data-wx-num="todo">—</p>
+        <p class="wx-card-desc" data-wx-desc="todo">暂无今日待办</p>
       </div>
       <div class="wx-card wx-card-reading">
         <div class="wx-card-icon">📖</div>
         <h3>最近阅读</h3>
-        <p class="wx-card-num">5 篇</p>
-        <p class="wx-card-desc">继续阅读上次未读完的文献</p>
+        <p class="wx-card-num" data-wx-num="reading">—</p>
+        <p class="wx-card-desc" data-wx-desc="reading">暂无阅读记录</p>
       </div>
       <div class="wx-card wx-card-tools">
         <div class="wx-card-icon">🔧</div>
         <h3>常用工具</h3>
-        <p class="wx-card-num">4 个</p>
-        <p class="wx-card-desc">DOI解析 · 参考文献格式化 · 术语表</p>
+        <p class="wx-card-num" data-wx-num="tools">—</p>
+        <p class="wx-card-desc" data-wx-desc="tools">按工具舱实际条目加载</p>
       </div>
     </div>
 
-    <!-- 底部统计小卡片 -->
+    <!-- 底部统计小卡片（无真实数据源时保持「—」，不展示演示数字） -->
     <div class="wx-bottom-cards">
       <div class="wx-mini-card">
         <span class="wx-mini-icon">📈</span>
         <div>
           <p class="wx-mini-title">本周阅读</p>
-          <p class="wx-mini-num">8 篇</p>
+          <p class="wx-mini-num">—</p>
         </div>
       </div>
       <div class="wx-mini-card">
         <span class="wx-mini-icon">📅</span>
         <div>
           <p class="wx-mini-title">连续记录</p>
-          <p class="wx-mini-num">3 天</p>
+          <p class="wx-mini-num">—</p>
         </div>
       </div>
       <div class="wx-mini-card">
         <span class="wx-mini-icon">📡</span>
         <div>
           <p class="wx-mini-title">最新推送</p>
-          <p class="wx-mini-num">2 篇新论文</p>
+          <p class="wx-mini-num">—</p>
         </div>
       </div>
     </div>
+    <p class="wx-dashboard-status" id="wx-dashboard-status" role="status" hidden></p>
   </div>
 </section>
 
@@ -911,6 +912,13 @@
   color: #e0e6f0;
   margin: 0;
 }
+.wx-dashboard-status {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8892b0;
+}
 
 /* 悬浮按钮 */
 .wx-float-btn {
@@ -1208,6 +1216,82 @@
       showView(view);
     });
   });
+
+  function wxSet (key, num, desc) {
+    var n = document.querySelector('[data-wx-num="' + key + '"]');
+    var d = document.querySelector('[data-wx-desc="' + key + '"]');
+    if (n) n.textContent = num;
+    if (d) d.textContent = desc;
+  }
+
+  /* 驾驶舱统计只绑定真实数据源；离线/空数据各自独立提示，不展示演示数字 */
+  async function renderWxDashboard () {
+    var status = document.getElementById('wx-dashboard-status');
+    var notices = [];
+
+    var todoNum = '—', todoDesc = '暂无今日待办';
+    try {
+      var res = await fetch('/api/worklog/list', { credentials: 'same-origin' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var body = await res.json();
+      var data = (body && body.data) || {};
+      var now = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+      var pending = (Array.isArray(data[today]) ? data[today] : []).filter(function (t) {
+        return t && t.kind === 'todo' && !t.done;
+      });
+      todoNum = pending.length + ' 条';
+      todoDesc = pending.length
+        ? pending.slice(0, 3).map(function (t) { return t.text || '未命名待办'; }).join(' · ')
+        : '今日待办已清空';
+    } catch (e) {
+      todoDesc = '数据服务未连接（离线）';
+      notices.push('本地数据服务未连接（离线），统计暂不可用；未展示示例数据。');
+    }
+    wxSet('todo', todoNum, todoDesc);
+
+    var readNum = '—', readDesc = '暂无阅读记录';
+    try {
+      if (window.BOOKS_STORE && typeof window.BOOKS_STORE.listDocs === 'function') {
+        var docs = (await window.BOOKS_STORE.listDocs()) || [];
+        readNum = docs.length + ' 篇';
+        readDesc = docs.length
+          ? '最近打开：' + docs.slice(0, 2).map(function (d) { return d.title || d.name || '未命名文献'; }).join(' · ')
+          : '暂无阅读记录';
+      } else {
+        notices.push('本地阅读库尚未就绪。');
+      }
+    } catch (e) {
+      readDesc = '本地阅读库暂不可用';
+      notices.push('本地阅读库读取失败，未展示示例数据。');
+    }
+    wxSet('reading', readNum, readDesc);
+
+    var toolNames = Array.prototype.map.call(
+      document.querySelectorAll('#wx-tools-view .wx-tool-card h3'),
+      function (e) { return e.textContent.trim(); }
+    ).filter(Boolean);
+    wxSet('tools', toolNames.length ? toolNames.length + ' 个' : '—',
+      toolNames.length ? toolNames.join(' · ') : '暂无可用工具');
+
+    if (status) {
+      if (notices.length) {
+        status.textContent = notices.join(' ') + ' 本周阅读 / 连续记录 / 最新推送暂无数据源。';
+        status.hidden = false;
+      } else {
+        status.hidden = true;
+      }
+    }
+    return { todo: todoNum, reading: readNum, tools: toolNames.length + ' 个', notices: notices };
+  }
+
+  window.renderWxDashboard = renderWxDashboard;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderWxDashboard, { once: true });
+  } else {
+    renderWxDashboard();
+  }
 
   // 默认显示驾驶舱
   showView('dashboard');

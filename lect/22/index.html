@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标 | Biko的个人小站</title><meta name="author" content="Biko"><meta name="copyright" content="Biko"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d1018"><meta name="description" content="ddPCR 不是把 qPCR 的荧光测得更准，而是把一管反应拆成约两万个“是 / 否”题再用泊松统计还原浓度。本讲从 1992 年的极限稀释讲起，给出计数公式与算例，说清“绝对定量”的四个前提、为什么“十万分之一”灵敏度受投入拷贝数与假阳性双重限制、首张 FDA 清除的 ddPCR 试剂（BCR-ABL %IS）意味着什么，以及 ddPCR 与 qPCR、NGS 的清晰分工。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标">
+<meta property="og:url" content="https://biko-duckyo.pages.dev/lect/22/index.html">
+<meta property="og:site_name" content="Biko的个人小站">
+<meta property="og:description" content="ddPCR 不是把 qPCR 的荧光测得更准，而是把一管反应拆成约两万个“是 / 否”题再用泊松统计还原浓度。本讲从 1992 年的极限稀释讲起，给出计数公式与算例，说清“绝对定量”的四个前提、为什么“十万分之一”灵敏度受投入拷贝数与假阳性双重限制、首张 FDA 清除的 ddPCR 试剂（BCR-ABL %IS）意味着什么，以及 ddPCR 与 qPCR、NGS 的清晰分工。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://biko-duckyo.pages.dev/img/banner.jpg">
+<meta property="article:published_time" content="2026-12-18T11:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:author" content="Biko">
+<meta property="article:tag" content="ddPCR">
+<meta property="article:tag" content="单分子检测">
+<meta property="article:tag" content="数字PCR">
+<meta property="article:tag" content="液体活检">
+<meta property="article:tag" content="稀有突变">
+<meta property="article:tag" content="绝对定量">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://biko-duckyo.pages.dev/img/banner.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标",
+  "url": "https://biko-duckyo.pages.dev/lect/22/",
+  "image": "https://biko-duckyo.pages.dev/img/banner.jpg",
+  "datePublished": "2026-12-18T11:30:00.000Z",
+  "dateModified": "2026-12-17T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Biko",
+      "url": "https://biko-duckyo.pages.dev"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://biko-duckyo.pages.dev/lect/22/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="manifest" href="/manifest.json"><meta name="msapplication-TileColor" content="#0d1018"><link rel="apple-touch-icon" sizes="180x180" href="/img/pwa/apple-touch-icon-180.png"><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/css/vendor/fontawesome.min.css?v=188eaf469afe"><link rel="stylesheet" href="/css/vendor/snackbar.min.css?v=a9fb1d56a55e" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/fancybox.min.css?v=0384c834d6c6" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d1018')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'f2f5fa')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#7E96B8","bgDark":"#1a2030","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script src="/js/custom/home-entry.js?v=e8c73227429d"></script><script src="/js/custom/chrome-glass.js?v=5c2fbc17cb59"></script><link rel="stylesheet" href="/css/access-gates.css?v=40d580b839a6"><script src="/js/custom/access-gates.js?v=7ee1fae5be52"></script><link rel="stylesheet" href="/css/vendor/katex/katex.min.css?v=9c9b59e92449"><link rel="stylesheet" href="/css/math-katex.css?v=74a541e30683"><link rel="stylesheet" href="/css/self-host-fonts.css?v=70074069b6cb"><link rel="stylesheet" href="/css/bili-embed.css?v=e619d883f11b"><link rel="stylesheet" href="/css/dock-read-progress.css?v=c65db3fc6099"><script src="/js/custom/beauty-boot.js?v=90f4c8a723f4"></script><script src="/js/custom/auto-daynight.js?v=78ce9792f8cb"></script><link rel="stylesheet" href="/css/beauty-panel.css?v=5b01a8d80c25"><link rel="stylesheet" href="/css/home-footer-fun.css?v=e7ca2c7fa9a8"><script>(function(){try{var p=location.pathname.replace(/\/?$/,"/");var s=new URLSearchParams(location.search).get("shell");if(s==="classic"||/^\/(image-editor|books|nanaly)\//.test(p))return;var d=document.documentElement;d.classList.add("bss-early");setTimeout(function(){if(!window.__bikoShellSample)d.classList.remove("bss-early")},3000)}catch(e){}})()</script><link rel="stylesheet" href="/css/common_layout.css?v=d6d7cc6f432f"><link rel="stylesheet" href="/css/custom.css?v=ef6a08304a91"><link rel="stylesheet" href="/css/custom_nav.css?v=8c6fcdf573e3"><link rel="stylesheet" href="/css/custom_article.css?v=01c5d7c78043"><link rel="stylesheet" href="/css/workspace-hierarchy.css?v=ba53c11e05a2"><link rel="stylesheet" href="/css/interaction-feedback.css?v=ec0ef29f5aaa"><script src="/js/custom/interaction-feedback.js?v=7360cdf2c1d3"></script><link rel="stylesheet" href="/css/home_dashboard.css?v=97041dd0c51c"><link rel="stylesheet" href="/css/biko-mood.css?v=ce12686412fc"><link rel="stylesheet" href="/css/home_hub.css?v=3054d6bae8fb"><link rel="stylesheet" href="/css/music_panel.css?v=33f1530cb6fc"><link rel="stylesheet" href="/css/music_page.css?v=3cc3c6572edf"><link rel="stylesheet" href="/css/biko_subpage.css?v=c1f65bc256bf"><link rel="stylesheet" href="/css/biko_theme_toggle.css?v=eabdb4cd8f5d"><link rel="stylesheet" href="/css/worklog_calendar.css?v=087364865b50"><link rel="stylesheet" href="/css/anime.css?v=0791264ca312"><link rel="stylesheet" href="/css/resources.css?v=51d90617cd9a"><link rel="stylesheet" href="/css/gallery_page.css?v=078a32155511"><link rel="stylesheet" href="/css/gallery_gate.css?v=3d6601a28f3a"><link rel="stylesheet" href="/css/tag-link.css?v=439c98786823"><link rel="stylesheet" href="/css/og-card.css?v=c51a9ddc09fa"><link rel="stylesheet" href="/css/rightmenu.css?v=3beb15117bfe"><link rel="stylesheet" href="/css/share-card.css?v=fa3b190888bd"><link rel="stylesheet" href="https://at.alicdn.com/t/c/font_3764468_7jp6rqh1vde.css"><script src="/js/custom/fontawesome-guard.js?v=1ecbbf4ccfe6"></script><link rel="stylesheet" href="/css/error404.css?v=f8aad872a46b"><script defer="" src="/js/error404.js?v=38276536fb44"></script><link rel="stylesheet" href="/css/site-search.css?v=53b955818e90"><link rel="stylesheet" href="/css/loading-rolling.css?v=98b8d497f74f"><meta name="apple-mobile-web-app-title" content="鸭喵屋"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-double-row-display@1.00/cardlistpost.min.css">
+<style>#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags:before {content:"\A";
+  white-space: pre;}#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags > .article-meta__separator{display:none}</style>
+<link rel="stylesheet" href="/clock/clock.css?v=da21df19eae8"><link rel="stylesheet" href="/footer-beautify/runtime.min.css?v=a2c75d72ca5b" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiper.min.css?v=8087679cf0f7" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiperstyle.css?v=312c2f99bbbe" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/font-awesome-animation.min.css?v=10fa38d6f20b" media="defer" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/tag_plugins.css?v=4657dc7b7cbc" media="defer" onload="this.media='all'"><script src="/js/vendor/carousel-touch.js?v=92a0dea503b2"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/animate.min.css" media="print" onload="this.media='screen'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Biko的个人小站" type="application/atom+xml">
+<link rel="stylesheet" href="/css/adaptive-tools.css?v=1cdc4dfe135d"><script defer="" src="/js/custom/adaptive-tools.js?v=ed3e1b84047e"></script></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="eager"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Biko的个人小站</span></a><a class="nav-page-title" href="/"><span class="site-name">前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title is-layered" data-full-title="前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标" aria-label="前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标"><span class="post-kicker"><a href="/archives/?q=%E5%89%8D%E6%B2%BF%E8%AE%B2%E4%B9%89" title="查看同系列文章">前沿讲义 22</a></span><span class="post-topic">微滴式数字 PCR（ddPCR）</span><span class="post-subtitle">把扩增曲线换成计数——原理、边界与临床坐标</span></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T11:30:00.000Z" title="发表于 2026-12-18 19:30:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-17T16:00:00.000Z" title="更新于 2026-12-18 00:00:00">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E6%B2%BF%E7%9F%A5%E8%AF%86%E8%AE%B2%E4%B9%89/">前沿知识讲义</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>qPCR 回答的是“这条曲线多久抬头”，ddPCR 回答的是“这两万个微滴里，有几个亮了灯”。前者是模拟信号，后者是计数。所有关于 ddPCR 的“绝对定量、高灵敏度、耐抑制剂”的说法，都从这个范式切换来，也都在这里遇到上限。这一讲把原理、公式、边界条件、灵敏度数字和临床坐标一次讲清。</p>
+<div class="note info flat"><p><strong>本讲要点</strong></p>
+<ul>
+<li>谱系：1992 年极限稀释加泊松统计 → 1999 年 Vogelstein &amp; Kinzler 的 digital PCR → 2003 年 BEAMing → 2007 年微滴式 → 2011 年后商品化；“第三代 PCR”是行业叫法，不是学术分级</li>
+<li>公式只有两条：λ = −ln(1 − k/N)，C = λ/V；N 是有效微滴数，V 是单滴体积</li>
+<li>常规平台每孔约 2–3 万个微滴，百万级只见于 5 pL 的早期研究平台；动态范围受 λ ≲ 5 限制</li>
+<li>“绝对”有四个前提：体积精度、泊松假设、可扩增拷贝、投入量；它对抑制剂更耐受，但不是免疫</li>
+<li>灵敏度：常规临床验证 assay 的 LOQ 约 0.4–0.7% VAF，研究型可到 0.01%，优化单 assay 可到 1/13,000–1/180,000；要看到 1×10⁻⁵ 需要约 3×10⁵ 个野生型拷贝打底</li>
+<li>首张 FDA 清除的 ddPCR 是 2019 年的 BCR-ABL %IS 试剂，LOD 到 MR4.7（0.002%）</li>
+<li>ddPCR 是<strong>靶向</strong>计数工具，不是发现工具；和 NGS 是分工而不是替代</li>
+</ul>
+</div>
+
+<h2 id="一、三代-PCR：从“看到曲线”到“数清分子”"><a href="#一、三代-PCR：从“看到曲线”到“数清分子”" class="headerlink" title="一、三代 PCR：从“看到曲线”到“数清分子”"></a>一、三代 PCR：从“看到曲线”到“数清分子”</h2><p>传统 PCR 是定性看有没有条带；qPCR 用阈值循环数 Ct 和标准曲线算相对量，扩增效率漂移就会进结果。dPCR 换了思路：<strong>先稀释、再分割、后计数</strong>——把样品分到成千上万个独立小室，低浓度下几乎每个小室只有 0 个或 1 个模板，终点扩增后只记录“阴性 / 阳性”，最后用阳性比例反推原始分子数。</p>
+<ul>
+<li><strong>1989</strong>：Simmonds 用极限稀释 PCR 检测单拷贝 HIV 前病毒；</li>
+<li><strong>1992</strong>：Morley 与 Sykes 把极限稀释与泊松统计结合，从 16 万条野生型背景中数出 2 个突变序列；</li>
+<li><strong>1999</strong>：Vogelstein 与 Kinzler 在 PNAS 正式命名为 digital PCR，用 384 孔板做了第一个“数字式”计数；</li>
+<li><strong>2003</strong>：BEAMing 把乳液微滴和磁珠、流式结合，第一次让 dPCR 可规模化；</li>
+<li><strong>2007</strong>：首个 ddPCR 报告在约 10 pL 微滴中用 TaqMan 水解探针做到单拷贝检测；相关技术从劳伦斯利弗莫尔实验室分拆为 QuantaLife（后被 Bio-Rad 收购）；</li>
+<li><strong>2011 年后</strong>：QX100/QX200 商品化，每孔约 20,000 个 1 nL 微滴；Stilla naica 约 30,000 个；RainDance 用 5 pL 微滴堆到约 1,000 万滴（2017 年被 Bio-Rad 收购）[2,3,4]。</li>
+</ul>
+<p>所以“第三代 PCR”只是工业界的换代说法，学术上更准确的说法是 <strong>dPCR 的微滴式实现</strong>。同属 dPCR 家族的还有芯片/微腔式（如 Stilla、QIAGEN 芯片）与 BEAMing。</p>
+<h2 id="二、它到底测了什么：一个微滴、一道是非题"><a href="#二、它到底测了什么：一个微滴、一道是非题" class="headerlink" title="二、它到底测了什么：一个微滴、一道是非题"></a>二、它到底测了什么：一个微滴、一道是非题</h2><p><img src="/img/ddpcr/fig1-principle.svg?v=5f1fae0e3d0a" alt="ddPCR 的分区逻辑与泊松计数" decoding="async" loading="lazy" width="980" height="520"></p>
+<p><em>图 1　ddPCR 的三步与一个容易被画错的细节：一管反应里的野生型与稀有突变被一起分进微滴；当野生型以 10⁴–10⁵ 倍过量时，含突变的微滴几乎也同时含大量野生型，最后靠终点荧光把微滴分成阳性和阴性两群，再用泊松公式反算浓度 [4,5]。</em></p>
+<p>标准流程是四步：<strong>体系配置 → 微滴生成 → 终点扩增 → 逐滴读取</strong>。读出来的图是一维（单通道）或二维（双通道）散点：下方灰色一群是阴性，上方橙色一群是阳性，中间靠近阈值线的零星点叫“雨滴”（rain）。门的画法直接决定哪些微滴算阳性，是 ddPCR 里最需要 SOP 的环节。</p>
+<p>数学只有两条公式。每个微滴里的靶分子数服从泊松分布，平均为 λ，则空滴比例 P₀ = e^(−λ)；用实测阴性率 1 − k/N 替换：</p>
+<ul>
+<li><strong>λ = −ln(1 − k/N)</strong></li>
+<li><strong>C = λ / V</strong>（C 为反应浓度，V 为单滴体积）</li>
+</ul>
+<p>算例：N = 20,000 个有效微滴，k = 1,000 个阳性，则阳性率 5%，λ = −ln(0.95) = 0.051；若 V = 1 nL，C ≈ 51 拷贝/μL。若 k = 10,000（阳性率 50%），λ = 0.693，C ≈ 693 拷贝/μL。当 λ 超过约 5，阳性率已逼近 100%，泊松校正对微滴体积误差极其敏感，所以动态范围通常只按 10⁴–10⁵ 拷贝量级说，比 qPCR 的 6–7 个数量级窄。</p>
+<p>这里要纠正一个示意图里常见的错误：把“靶标”和“背景”画成彼此分离、各自单独落进某个微滴。那只有在两者浓度都极低时成立。在稀有突变检测里，野生型比突变多出 4–5 个数量级，<strong>含有突变分子的那个微滴几乎必然同时含有大量野生型</strong>；区分它们靠的是突变特异性探针（或用野生型探针做配对竞争）在终点荧光上的差异，不是物理分开。同样，图里“PCR 扩增”和“荧光读取”是两步，不能合并。</p>
+<h2 id="三、“绝对定量”的四个前提"><a href="#三、“绝对定量”的四个前提" class="headerlink" title="三、“绝对定量”的四个前提"></a>三、“绝对定量”的四个前提</h2><p>厂家的宣传语“无需标准曲线”是对的，但“绝对”仅指不依赖外部标准曲线，不等于没有系统偏差。至少四件事决定这个绝对数可不可信：</p>
+<ol>
+<li><strong>体积 V 的精度。</strong> 微滴是 20 μL 反应体系分到约 2 万个微滴里的，名义体积 1 nL，但存在微滴体积涨落、融合、读取时的死体积与漏检；同一批样本放到不同仪器、不同批次的油，绝对拷贝数会有系统偏移。报“拷贝/μL 反应体系”相对可靠，换算成“拷贝/mL 血浆”还要乘提取回收率。</li>
+<li><strong>泊松假设。</strong> 要求分子独立、随机分配、每个靶标都能被扩增。高浓度下 λ 过大，所有微滴都阳性，只能给出“高于检测上限”的下限值；低浓度下阳性数 k 很小，泊松噪声本身就把相对不确定度放大。</li>
+<li><strong>可扩增拷贝，而不是总 DNA。</strong> DNA 片段化、提取损失、扩增子过长、样本里的抑制物、逆转录效率（RT-ddPCR）都会让一部分分子不计入。对 RNA 样本，RT 一步的效率差异没法被分区统计消除，所谓绝对定量只是“成功逆转录后的可扩增拷贝数”。</li>
+<li><strong>灵敏度最终由投入量决定。</strong> 100 ng 人基因组只有约 3.3 万个单倍体拷贝；10 mL 血浆的 cfDNA 通常只有几千到一万个拷贝。要用概率说话：若每个拷贝是突变的概率为 f，投入 n 个拷贝，至少看到一个突变的概率是 1 − e^(−nf)。要在 95% 把握下看到 1×10⁻⁵ 的突变，需要 n ≥ −ln(0.05) × 10⁵ ≈ 3×10⁵ 个野生型拷贝——这已经超过常规 20 μL 反应能舒服装下的量，更远超一份血浆能提供的量。<strong>液体活检里 1×10⁻⁵ 的灵敏度，首先卡在采样，不在仪器。</strong></li>
+</ol>
+<p>另外，“耐受抑制剂”要加限定：血液中的血红素、肝素、乙醇、高盐仍会抑制扩增，在 ddPCR 上表现成阴性微滴整体变暗、阳性数减少的假阴性，而不是报错。ddPCR 比 qPCR 更耐受，是因为它只看终点“亮没亮”，对扩增效率不敏感；但“更耐受”不等于“不受影响”。</p>
+<h2 id="四、灵敏度：不是仪器指标，是投入量、假阳性与探针的函数"><a href="#四、灵敏度：不是仪器指标，是投入量、假阳性与探针的函数" class="headerlink" title="四、灵敏度：不是仪器指标，是投入量、假阳性与探针的函数"></a>四、灵敏度：不是仪器指标，是投入量、假阳性与探针的函数</h2><p><img src="/img/ddpcr/fig2-sensitivity.svg?v=8d9bd0778dac" alt="不同平台与不同 ddPCR 口径的稀有突变检测灵敏度" decoding="async" loading="lazy" width="980" height="570"></p>
+<p><em>图 2　不同平台与不同 ddPCR 口径的稀有突变灵敏度（对数坐标，单位 VAF %）。灰色的 Sanger/NGS/ARMS 是文献常用灵敏度；蓝色是常规或注册 ddPCR，橙色是优化或研究体系。LOQ、LOD、多重试验的口径不同，不能直接横比，且都以足够的投入拷贝数为前提 [5–11]。</em></p>
+<p>把公开数字放在一张图上，可以看到三件事：</p>
+<ul>
+<li><strong>常规临床验证的 ddPCR 并不“超神”。</strong> 5 项 ctDNA 热点突变（BRAF V600E、EGFR T790M/L858R/19del、KRAS G12/G13）的临床验证里，LOQ 最低的是 KRAS（0.41% VAF），最高的是 EGFR 19del（0.7% VAF）——这是能满足临床报告要求的定量下限，不是“十万分之一”[6]。</li>
+<li><strong>研究型体系能再推 1–2 个数量级。</strong> 多重微滴 ddPCR 一次检测 EGFR 三种突变做到 0.01% 灵敏度[7]，优化单 assay 在单样本上把 T790M 做到 1/13,000（≈0.0077%）、L858R 做到 1/180,000（≈0.00056%）[5]；综述里甚至给出 0.001% 的数字[9]。这些数字的差别往往不在仪器，而在<strong>位点特异的引物探针设计、野生型阻断/竞争、以及样本里到底有没有足够的拷贝</strong>。</li>
+<li><strong>假阳性是灵敏度的另一半。</strong> 聚合酶自身的错配（不同位点动力学校验不同，T790M 与 L858R 的 LOD 差十几倍就是这么来的）、FFPE 样本的 C&gt;T 损伤、扩增子气溶胶污染、非特异探针水解，都会在极低 VAF 时抬高阳性本底。没有阴性对照、空白对照与空白限（LOB）的“十万分之一”，不能当结论用。</li>
+</ul>
+<p>作为参照，已于 2019 年 2 月 13 日获 FDA 510(k) 清除的 QXDx AutoDG ddPCR 系统与 QXDx BCR-ABL %IS 试剂盒（K181661），其注册数据是 LOD 达 MR4.7，即 0.002% IS，线性范围 MR0.3–4.7（50%–0.002%）[10,11]。这是首个 FDA 清除的 ddPCR 系统与检测，标定了 ddPCR 在临床上的真实位置：<strong>不是取代测序去发现突变，而是在已知靶点上做高精度的绝对计数与监测。</strong></p>
+<h2 id="五、它已经站在哪些场景里"><a href="#五、它已经站在哪些场景里" class="headerlink" title="五、它已经站在哪些场景里"></a>五、它已经站在哪些场景里</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>ddPCR 的角色</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CML 治疗监测（BCR-ABL %IS）</td>
+<td>注册化 RT-ddPCR，报告 MR 值</td>
+<td>首张 FDA 清除 ddPCR 试剂，LOD 0.002% IS [10,11]</td>
+</tr>
+<tr>
+<td>肿瘤 ctDNA 稀有突变</td>
+<td>已知热点突变检测、复发监测、耐药监测</td>
+<td>临床验证 LOQ 0.4–0.7% VAF；研究体系可到 0.01% 以下 [6,7]</td>
+</tr>
+<tr>
+<td>拷贝数变异与携带者筛查</td>
+<td>绝对拷贝数计数，适合 1.5 倍等小差异</td>
+<td>需内参位点共扩增；对 SMN1/SMN2 等意义明确</td>
+</tr>
+<tr>
+<td>病原微生物定量</td>
+<td>HBV、CMV、HIV 储存库等绝对定量</td>
+<td>对抑制物耐受、不同提取方法间可比性更好</td>
+</tr>
+<tr>
+<td>基因表达与 miRNA</td>
+<td>RT-ddPCR 计数</td>
+<td>多为相对比较；绝对定量受逆转录效率限制</td>
+</tr>
+<tr>
+<td>NGS 验证与标准物质定值</td>
+<td>验证突变频率、文库绝对定量、参考品定值</td>
+<td>常用作“金标准”去校准 NGS 检出限</td>
+</tr>
+<tr>
+<td>环境与食品安全</td>
+<td>水体病原、转基因成分、eDNA 监测</td>
+<td>低丰度、多抑制剂基质是主场</td>
+</tr>
+</tbody></table>
+<p>它不适合做的事同样清楚：<strong>发现未知融合与未知突变</strong>（需要先知道序列来设计引物探针）、全基因组层面的结构变异筛查、以及超高通量的组学扫描。这些都是 NGS 的赛道。</p>
+<h2 id="六、和-qPCR、NGS-怎么分工"><a href="#六、和-qPCR、NGS-怎么分工" class="headerlink" title="六、和 qPCR、NGS 怎么分工"></a>六、和 qPCR、NGS 怎么分工</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>qPCR</th>
+<th>ddPCR</th>
+<th>NGS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>定量原理</td>
+<td>Ct 值 + 标准曲线 / ΔΔCt</td>
+<td>终点计数 + 泊松</td>
+<td>测序深度 + 生物信息</td>
+</tr>
+<tr>
+<td>标准曲线</td>
+<td>需要</td>
+<td>不需要</td>
+<td>需要参考/校正，但绝对定量难</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>相对量为主</td>
+<td>绝对拷贝数（可扩增靶标）</td>
+<td>序列、突变谱、结构变异</td>
+</tr>
+<tr>
+<td>动态范围</td>
+<td>约 6–7 个数量级</td>
+<td>约 4–5 个数量级</td>
+<td>取决于深度</td>
+</tr>
+<tr>
+<td>抑制剂耐受</td>
+<td>较差</td>
+<td>较好（但非免疫）</td>
+<td>取决于建库与质控</td>
+</tr>
+<tr>
+<td>发现能力</td>
+<td>靶向</td>
+<td>靶向</td>
+<td>发现型</td>
+</tr>
+<tr>
+<td>通量 / 成本</td>
+<td>高、低</td>
+<td>中低、较高</td>
+<td>低–中、高</td>
+</tr>
+<tr>
+<td>最适场景</td>
+<td>常规核酸定量、基因分型</td>
+<td>稀有事件、绝对定量、标准品定值、拷贝数</td>
+<td>未知变异、融合、全景筛查</td>
+</tr>
+</tbody></table>
+<p>一句话概括三者的关系：<strong>qPCR 看曲线、ddPCR 数是非、NGS 读序列</strong>。ddPCR 和 NGS 不是替代关系，而是“已知靶点的精确定量”与“未知谱的发现”互为补充。</p>
+<h2 id="七、结论"><a href="#七、结论" class="headerlink" title="七、结论"></a>七、结论</h2><p>ddPCR 的本质是<strong>把模拟的扩增曲线换成了约两万个是 / 否题</strong>。它换来三样东西：不依赖标准曲线的绝对拷贝数、对稀有事件更强的分辨力、对抑制物更好的耐受性；它也付了三样代价：动态范围受微滴数限制、只能检测已知靶点、流程更长更贵。</p>
+<p>下次看到一份 ddPCR 结果，别只看那个 VAF 百分比，先问三个数：<strong>多少有效微滴 N？投入了多少个基因组当量？阈值和空白对照怎么设的？</strong> 三样缺一样，“十万分之一”就只是宣传语，不是证据。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ul>
+<li>[1] B. Vogelstein, K. W. Kinzler, <em>Digital PCR</em>, PNAS 1999, 96(16): 9236–9241. <a target="_blank" rel="noopener" href="https://www.pnas.org/doi/10.1073/pnas.96.16.9236">链接</a></li>
+<li>[2] <em>Digital PCR: from early developments to its future application in clinics</em>, Lab on a Chip (2025). <a target="_blank" rel="noopener" href="https://pubs.rsc.org/en/content/articlehtml/2025/lc/d5lc00055f">链接</a></li>
+<li>[3] <em>The digital PCR revolution</em>, Science (2014). <a target="_blank" rel="noopener" href="https://www.science.org/features/2014/04/digital-pcr-revolution">链接</a></li>
+<li>[4] A. S. Basu, <em>Digital Assays Part I: Partitioning Statistics and Digital PCR</em>, SLAS Technology (2017). <a target="_blank" rel="noopener" href="https://journals.sagepub.com/doi/10.1177/2472630317705680">链接</a></li>
+<li>[5] <em>Determining lower limits of detection of digital PCR assays for cancer-related gene mutations</em>, Biomolecular Detection and Quantification (2016). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5129438/">PMC</a></li>
+<li>[6] <em>Liquid Biopsy Hotspot Variant Assays: Analytical Validation for Application in Residual Disease Detection and Treatment Monitoring</em>, Clinical Chemistry (2021). <a target="_blank" rel="noopener" href="https://academic.oup.com/clinchem/advance-article-pdf/doi/10.1093/clinchem/hvab124/39741300/hvab124.pdf">PDF</a></li>
+<li>[7] <em>Multiplex Ultrasensitive Genotyping of Patients with Non-Small Cell Lung Cancer for EGFR Mutations by Means of Picodroplet Digital PCR</em>, EBioMedicine (2017). <a target="_blank" rel="noopener" href="https://www.thelancet.com/article/S2352-3964(17)30231-1/fulltext">链接</a></li>
+<li>[8] <em>Multiplex Detection of Rare Mutations by Picoliter Droplet Based Digital PCR: Sensitivity and Specificity Considerations</em>, PLOS One (2016). <a target="_blank" rel="noopener" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0159094">链接</a></li>
+<li>[9] <em>Application of Digital PCR in Detecting Human Diseases Associated Gene Mutation</em>, Cell. Physiol. Biochem. (2018). <a target="_blank" rel="noopener" href="https://oper1.karger.com/cpb/article-pdf/43/4/1718/2444110/000484035.pdf">PDF</a></li>
+<li>[10] FDA, 510(k) K181661: QXDx BCR-ABL %IS Kit / QXDx AutoDG ddPCR System（2019-02-13 清除）. <a target="_blank" rel="noopener" href="https://www.accessdata.fda.gov/cdrh_docs/reviews/K181661.pdf">PDF</a></li>
+<li>[11] <em>Performance characteristics of the first FDA-cleared ddPCR assay for BCR::ABL1 monitoring in chronic myelogenous leukemia</em>, PLOS One (2022). <a target="_blank" rel="noopener" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265278">链接</a></li>
+</ul>
+<div class="note info simple"><p><strong>「前沿讲义」系列导航</strong> · 上一篇：<a href="/lect/21/">前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通</a> ｜ <a href="/lect/01/">系列首篇</a></p>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev">Biko</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev/lect/22/">https://biko-duckyo.pages.dev/lect/22/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://biko-duckyo.pages.dev" target="_blank">Biko的个人小站</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8D%95%E5%88%86%E5%AD%90%E6%A3%80%E6%B5%8B/">单分子检测</a><a class="post-meta__tags" href="/tags/ddPCR/">ddPCR</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E5%AD%97PCR/">数字PCR</a><a class="post-meta__tags" href="/tags/%E6%B6%B2%E4%BD%93%E6%B4%BB%E6%A3%80/">液体活检</a><a class="post-meta__tags" href="/tags/%E7%A8%80%E6%9C%89%E7%AA%81%E5%8F%98/">稀有突变</a><a class="post-meta__tags" href="/tags/%E7%BB%9D%E5%AF%B9%E5%AE%9A%E9%87%8F/">绝对定量</a></div><div class="post-share"><div class="social-share" data-image="/img/banner.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer=""></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/exp/01/" title="实验笔记 01 · 1 μm 与 3 μm 磁珠的抗体偶联容量：几何上限、随机取向与实测口径"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" decoding="async" loading="lazy"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">实验笔记 01 · 1 μm 与 3 μm 磁珠的抗体偶联容量：几何上限、随机取向与实测口径</div></div><div class="info-2"><div class="info-item-1">从一份流传的“1 μm / 3 μm 磁珠抗体偶联量”计算笔记出发，逐项复核其算术，补上原笔记没算的那一半——随机 NHS 偶联的几何天花板只有端立上限的 51%；再解释为什么厂家标称常超过理论值（投料 vs 结合 vs 口径），以及密度、取向工程、粒径选择与载量测定上可操作的六条建议。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/conf/12/" title="NCASI 2026 参会笔记（十一续）· 心肌肌钙蛋白检测进展：高敏方法、POCT 与胸痛分诊"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" alt="cover" decoding="async" loading="lazy"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-25</div><div class="info-item-2">NCASI 2026 参会笔记（十一续）· 心肌肌钙蛋白检测进展：高敏方法、POCT 与胸痛分诊</div></div><div class="info-2"><div class="info-item-1">第十二批 webinar 录屏归纳：阜外医院周洲团队心肌肌钙蛋白（cTnI/cTnT）生物学基础、hs-cTn 定义与健康人群入组要求、30 年方法学演进、荧光免疫与化学发光主流平台参数、单分子计数、手持式高敏 POCT、经皮红外无创检测，以及 2021 AHA/ACC、2023 ESC 胸痛/ACS 指南分诊路径与国外高敏分诊 meta 证据。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="lazy"></div><div class="author-info-name">Biko</div><div class="author-info-description">一只努力学习的菜鸟甜甜圈～</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Biko-Duckyo"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Biko-Duckyo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:1078857679@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=50&amp;fromSubId=1&amp;subcmd=all&amp;uin=1078857679" target="_blank" title="QQ"><i class="iconfont icon-qq" style="color: #12b7f5;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/qin-chao-10-90" target="_blank" title="Zhihu"><i class="iconfont icon-zhihu" style="color: #0084ff;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">Biko的个人小站！
+一只全面发展的菜鸟甜甜圈~
+<span class="biko-marquee" role="marquee" aria-label="双手合十成为自己的神，自己所信念的即是信仰"><span class="biko-marquee__track"><span class="biko-marquee__item">双手合十成为自己的神，自己所信念的即是信仰</span><span class="biko-marquee__item" aria-hidden="true">双手合十成为自己的神，自己所信念的即是信仰</span></span></span>微信号：15651005256
+QQ号：1078857679</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E4%BB%A3-PCR%EF%BC%9A%E4%BB%8E%E2%80%9C%E7%9C%8B%E5%88%B0%E6%9B%B2%E7%BA%BF%E2%80%9D%E5%88%B0%E2%80%9C%E6%95%B0%E6%B8%85%E5%88%86%E5%AD%90%E2%80%9D"><span class="toc-number">1.</span> <span class="toc-text">一、三代 PCR：从“看到曲线”到“数清分子”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%AE%83%E5%88%B0%E5%BA%95%E6%B5%8B%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%BE%AE%E6%BB%B4%E3%80%81%E4%B8%80%E9%81%93%E6%98%AF%E9%9D%9E%E9%A2%98"><span class="toc-number">2.</span> <span class="toc-text">二、它到底测了什么：一个微滴、一道是非题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E2%80%9C%E7%BB%9D%E5%AF%B9%E5%AE%9A%E9%87%8F%E2%80%9D%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%89%8D%E6%8F%90"><span class="toc-number">3.</span> <span class="toc-text">三、“绝对定量”的四个前提</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%81%B5%E6%95%8F%E5%BA%A6%EF%BC%9A%E4%B8%8D%E6%98%AF%E4%BB%AA%E5%99%A8%E6%8C%87%E6%A0%87%EF%BC%8C%E6%98%AF%E6%8A%95%E5%85%A5%E9%87%8F%E3%80%81%E5%81%87%E9%98%B3%E6%80%A7%E4%B8%8E%E6%8E%A2%E9%92%88%E7%9A%84%E5%87%BD%E6%95%B0"><span class="toc-number">4.</span> <span class="toc-text">四、灵敏度：不是仪器指标，是投入量、假阳性与探针的函数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AE%83%E5%B7%B2%E7%BB%8F%E7%AB%99%E5%9C%A8%E5%93%AA%E4%BA%9B%E5%9C%BA%E6%99%AF%E9%87%8C"><span class="toc-number">5.</span> <span class="toc-text">五、它已经站在哪些场景里</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%92%8C-qPCR%E3%80%81NGS-%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5"><span class="toc-number">6.</span> <span class="toc-text">六、和 qPCR、NGS 怎么分工</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E7%BB%93%E8%AE%BA"><span class="toc-number">7.</span> <span class="toc-text">七、结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-number">8.</span> <span class="toc-text">参考文献</span></a></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/img/banner.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2022 - 2026 By Biko</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">Welcome to <a href="/">YaMiaoWu</a>!<span class="footer-welcome-heart" aria-hidden="true">♥</span><p><a target="_blank" href="https://hexo.io/"><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" title="博客框架为Hexo" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://butterfly.js.org/"><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" title="主题采用butterfly" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://www.jsdelivr.com/"><img src="https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&amp;logo=jsDelivr" title="本站使用JsDelivr为静态资源提供CDN加速" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://github.com/"><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" title="本站项目由Gtihub托管" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可" decoding="async" loading="lazy"></a></p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/js/tw_cn.js?v=5.7.0"></script><script src="/js/vendor/fancybox.umd.min.js?v=d4a6e2d6f476"></script><script src="/js/vendor/instantpage.min.js?v=8e4c6f7c8015" type="module"></script><script src="/js/vendor/snackbar.min.js?v=34eaac416486"></script><div class="js-pjax"></div><script defer="" data-pjax="">(function(){function rm(){var n=document.getElementById('nav');if(n&&n.parentNode)n.parentNode.removeChild(n)}if(document.readyState!=='loading')rm();else document.addEventListener('DOMContentLoaded',rm);document.addEventListener('pjax:complete',rm)})()</script><script defer="" data-pjax="" src="/js/custom/footer_butterfly.js?v=efac2e01dd43"></script><script defer="" data-pjax="" src="/js/custom/fireflies.js?v=ffb55c2208cc"></script><div id="menu-container" class="menu-container"><div class="biko-nav"><button class="bn-burger" type="button" onclick="Navvisible()" aria-label="打开菜单" aria-controls="bn-mobile-nav" aria-expanded="false"><i class="fas fa-bars"></i></button><span class="bn-page-title">前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标</span><div class="bn-left"><span class="bn-weather" id="he-plugin-simple"></span><span class="bn-clock" id="message-date-box"></span></div><ul class="bn-menu"><li class="menu-item-main"><a class="site-page" href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a></li><li class="menu-item-main"><a class="site-page" href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a></li><li class="menu-item-main"><a class="site-page" href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a></li><li class="menu-item-main has-child"><span class="menu-item-parent"><button type="button" class="site-page" role="button" aria-expanded="false"><i class="fas fa-heartbeat fa-fw"></i><span>闲趣</span></button></span><a class="site-page menu-item-child" href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a class="site-page menu-item-child" href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a class="site-page menu-item-child" href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a></li><li class="menu-item-main"><a class="site-page" href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a></li><li class="menu-item-main"><a class="site-page" href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a></li><li class="menu-item-main"><a class="site-page" href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></li></ul><div class="bn-right"><div id="search-button"><a class="bn-icon social-icon search" title="搜索" role="button" tabindex="0" aria-label="搜索" data-bn-label="搜索"><i class="fas fa-search"></i></a></div><a class="bn-icon icon-V" data-bn-no-label="true" onclick="switchNightMode()" title="浅色/深色模式切换" role="button" tabindex="0" aria-label="明暗切换" data-bn-label="明暗"><svg width="23" height="23" viewBox="0 0 1024 1024" aria-hidden="true"><use id="modeicon" xlink:href="#icon-sun"></use></svg><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 1024 1024"><path d="M960 512l-128 128v192h-192l-128 128-128-128H192v-192l-128-128 128-128V192h192l128-128 128 128h192v192z" fill="#FFD878"></path><path d="M736 512a224 224 0 1 0-448 0 224 224 0 1 0 448 0z" fill="#FFE4A9"></path><path d="M512 320c105.888 0 192 86.112 192 192s-86.112 192-192 192-192-86.112-192-192 86.112-192 192-192m0-32a224 224 0 1 0 0 448 224 224 0 0 0 0-448z" fill="#4D5152"></path></symbol><symbol id="icon-moon" viewBox="0 0 1024 1024"><path d="M611.37 167.08a445.01 445.01 0 0 1-38.4 161.83 477.82 477.82 0 0 1-244.74 244.4 445.14 445.14 0 0 1-161.1 38.06 85.08 85.08 0 0 0-65.07 135.72A462.08 462.08 0 1 0 747.09 102.06 85.08 85.08 0 0 0 611.37 167.08z" fill="#FFB531"></path></symbol></defs></svg></a></div></div></div><dialog id="bn-mobile-nav" aria-labelledby="bn-mobile-nav-title"><header class="bn-drawer-head"><h2 id="bn-mobile-nav-title">网站导航</h2><button type="button" data-nav-close="" aria-label="关闭菜单"><i class="fas fa-times" aria-hidden="true"></i></button></header><nav class="bn-drawer-links" aria-label="全站导航"><a href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a><a href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a><a href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a><a href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a><a href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a><a href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a><a href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></nav><section class="bn-drawer-tools" aria-label="页面工具"><h3>页面工具</h3><div id="bn-page-tools"></div></section></dialog><script defer="" data-pjax="" src="/js/custom/nav.js?v=c3e4f7a08c2d"></script><link rel="stylesheet" href="/css/desktop-shell-sample.css?v=08507df9a0df"><link rel="stylesheet" href="/css/desktop-shell-pages.css?v=945201570e3b"><link rel="stylesheet" href="/css/desktop-shell-media.css?v=78eb766ca75c"><link rel="stylesheet" href="/css/desktop-shell-workspaces.css?v=2607aa27ee45"><link rel="stylesheet" href="/css/visual-foundations.css?v=17ef00efcd9f"><link rel="stylesheet" href="/css/chrome-glass.css?v=03d7a841a9d1"><link rel="stylesheet" href="/css/qrcode-electric.css?v=a2dd3cb2f0bb"><script defer="" data-pjax="" src="/js/custom/tool-electric.js?v=2e882b6277aa"></script><link rel="stylesheet" href="/css/private-workspaces.css?v=cd5530ce7529"><link rel="stylesheet" href="/css/ui-controls.css?v=4370dc749ed2"><script defer="" data-pjax="" src="/js/custom/desktop-shell-sample.js?v=a4507d81e256"></script><script defer="" data-pjax="" src="/js/custom/site-search.js?v=9e5231775ae5"></script><link rel="stylesheet" href="/css/code-image.css?v=a6b79d12778c"><script defer="" data-pjax="" src="/js/custom/code-image.js?v=15172ee558ae"></script><script defer="" data-pjax="" src="/js/custom/article-reading.js?v=e35c8cdbb5da"></script><script defer="" data-pjax="" src="/js/custom/music_button.js?v=a0478c111163"></script><script defer="" data-pjax="" src="/js/custom/page_footer.js?v=3f1476b66eef"></script><script defer="" data-pjax="" src="/js/custom/music_page.js?v=2fcce2f6668c"></script><script defer="" data-pjax="" src="/js/custom/worklog_calendar.js?v=467bc6d05227"></script><script defer="" data-pjax="" src="/js/custom/gallery_seal.js?v=60c724a36cfb"></script><script defer="" data-pjax="" src="/js/custom/gallery_page.js?v=bd3f225f51d6"></script><script defer="" data-pjax="" src="/js/custom/home_hub.js?v=eedc35c702a5"></script><script defer="" data-pjax="" src="/js/custom/banner_parallax.js?v=72e7f2c0aac0"></script><script>function endStalledPreloader(){var lb=document.querySelector('#loading-box:not(.loaded)');if(lb){lb.classList.add('loaded');document.body.style.overflow='';}}setTimeout(endStalledPreloader,3000);document.addEventListener('pjax:complete',function(){setTimeout(endStalledPreloader,1500);});</script><script defer="" data-pjax="" src="/js/custom/loading_rolling.js?v=725eea86c5d9"></script><script data-pjax="" defer="" src="/js/custom/fixed_card_widget.js?v=05efec571ba4"></script><script data-pjax="" defer="" src="/js/custom/title_hover.js?v=779ec4e8c707"></script><script>function injectWechatCapsule(){var icons=document.getElementById('site_social_icons');if(icons&&!document.getElementById('wechat-capsule')){var w=document.createElement('div');w.id='wechat-capsule';w.innerHTML='<i class=\"fab fa-weixin\"></i><span>微信：15651005256</span>';icons.parentNode.insertBefore(w,icons.nextSibling);}}if(document.readyState!=='loading'){injectWechatCapsule();}else{document.addEventListener('DOMContentLoaded',injectWechatCapsule);}document.addEventListener('pjax:complete',function(){setTimeout(injectWechatCapsule,300);});</script><script data-pjax="" defer="" src="/js/custom/runtime_fallback.js?v=d4020843a29c"></script><link rel="stylesheet" href="/css/vendor/qweather-icons.css?v=2e83ca49dc74"><script defer="" src="/js/vendor/katex/copy-tex.min.js?v=c571c49b520c"></script><script defer="" data-pjax="" src="/js/custom/weather.js?v=128dc2b1c743"></script><script defer="" data-pjax="" src="/js/custom/article_title_move.js?v=7d80c2438748"></script><script defer="" data-pjax="" src="/js/custom/auto_cover.js?v=b5169e86f8b1"></script><script defer="" data-pjax="" src="/js/custom/zh-history.js?v=1d9353be537b"></script><script defer="" data-pjax="" src="/js/custom/history.js?v=6d9f6baa7f8c"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script defer="" src="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.js"></script><script defer="" src="/js/custom/aplayer_wrap.js?v=9a2442d869c8"></script><script>window.meting_api='https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><script defer="" src="https://cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script><div class="aplayer no-destroy" data-id="2120966270" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-autoplay="false" data-preload="none" data-listfolded="true"> </div><script src="/nanaly/js/nanaly-backup-entry.js?v=6425a2fdf4c2"></script><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward" title="后退"><i class="fas fa-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward" title="前进"><i class="fas fa-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh" title="刷新"><i class="fas fa-arrow-rotate-right"></i></div><div class="rightMenu-item" id="menu-home" title="回首页"><i class="fas fa-house"></i></div></div><div class="rightMenu-group rightMenu-line"><div class="rightMenu-item" id="menu-radompage"><i class="fas fa-shoe-prints"></i><span>随便逛逛</span></div><div class="rightMenu-item" id="menu-copyurl"><i class="fas fa-link"></i><span>复制本文地址</span></div><div class="rightMenu-item" id="menu-darkmode"><i class="fas fa-moon"></i><span>切换模式</span></div><div class="rightMenu-item" id="menu-translate"><i class="fas fa-earth-asia"></i><span>繁简切换</span></div></div></div><div id="rightmenu-mask"></div><script defer="" src="/js/custom/rightmenu.js?v=7f414d8b3eff"></script><script defer="" src="/js/custom/share-card.js?v=7d159ffb16c6"></script><script defer="" src="/js/custom/dock-read-progress.js?v=c53de381488c"></script><script defer="" src="/js/custom/beauty-panel.js?v=0fda692bc5a1"></script><script defer="" src="/js/custom/home-footer-fun.js?v=0794aa9576d2"></script><script defer="" src="/js/custom/biko-mood-slots.js?v=254fb65b5c20"></script><script defer="" src="/js/custom/runtime-check.js?v=92156460d26a"></script><script defer="" src="/js/home_dashboard.js?v=3d062627fac0"></script><script src="/js/vendor/pjax.min.js?v=c9819844d18c" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/scholar/"]):not([href="/books/"]):not([href="/admin/"]):not([href="/finance/"]):not([href="/image-editor/"]):not([href="/tools/qrcode/"]):not([href="/tools/images/"]):not([href="/tools/knowledge/"]):not([href="/tools/math/"]):not([href="/tools/periodic/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async="" data-pjax="" src="/js/vendor/busuanzi-local.js?v=d55de7ff7338"></script></div><!-- hexo injector body_end start --><script data-pjax="">
+  function butterfly_clock_injector_config(){/*biko-guard*/if(!document.getElementsByClassName('sticky_layout').length)return;
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = '/posts/'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_injector_config();
+  }
+  </script><script src="/js/vendor/noop.js?v=89ad880bb506"></script><script data-pjax="" src="/clock/clock.js?v=dbe65add9be4"></script><script data-pjax="">
+  function butterfly_footer_beautify_injector_config(){/*biko-guard*/if(!document.getElementById('footer-wrap'))return;
+    var parent_div_git = document.getElementById('footer-wrap');
+    var item_html = '<div id="workboard"></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为 Hexo" title=""><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" alt=""/></a><a class="github-badge" target="_blank" href="https://butterfly.js.org/" style="margin-inline:5px" data-title="主题 Butterfly" title=""><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" alt=""/></a><a class="github-badge" target="_blank" href="https://pages.github.com/" style="margin-inline:5px" data-title="本站托管于 GitHub Pages" title=""><img src="https://img.shields.io/badge/Hosted-GitHub_Pages-181717?style=flat&amp;logo=github" alt=""/></a><a class="github-badge" target="_blank" href="https://github.com/Biko-Duckyo/Biko-Duckyo.github.io" style="margin-inline:5px" data-title="本站项目由 GitHub 托管" title=""><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" alt=""/></a><a class="github-badge" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用 CC BY-NC-SA 4.0 协议" title=""><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=creativecommons" alt=""/></a></p>';
+    console.log('已挂载butterfly_footer_beautify')
+    parent_div_git.insertAdjacentHTML("beforeend",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_footer_beautify_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_footer_beautify_injector_config();
+  }
+  </script><script async="" src="/footer-beautify/runtime.js?v=65c2bad2478d"></script><script data-pjax="">
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/start/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-03</span><a class="blog-slider__title" href="/hexo/start/" alt="">这个站怎么用：一览、功能与全部指令</a><div class="blog-slider__text">鸭喵屋的页面入口与常用操作：网页和本地工作台分工、文献与追番同步、文章写作、统一预览及候选包发布流程。</div><a class="blog-slider__button" href="/hexo/start/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/github/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-06</span><a class="blog-slider__title" href="/hexo/github/" alt="">Hexo + GitHub 搭建个人博客完整指南</a><div class="blog-slider__text">区分源码管理、静态托管与本站 Cloudflare 发布流程，给出新建和维护两条路径及常见排查。</div><a class="blog-slider__button" href="/hexo/github/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/mods/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-25</span><a class="blog-slider__title" href="/hexo/mods/" alt="">博客魔改总览：所有定制功能一览</a><div class="blog-slider__text">基于 Butterfly 的鸭喵屋组件美化与功能定制导航：魔改效果、设计原则、源码位置与教程跳转入口。</div><a class="blog-slider__button" href="/hexo/mods/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/phd/conf-trip/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/phd/conf-trip/" alt="">东南大学 · 境外参加国际会议办理清单</a><div class="blog-slider__text">境外参会的会前审批、行前准备和归国报销清单；附官方来源与核验边界，未出境费用须单独确认。</div><a class="blog-slider__button" href="/phd/conf-trip/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/res/vpn/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/res/vpn/" alt="">VPN &amp; 机场笔记（资料备份）</a><div class="blog-slider__text">网络连接排查与资料归档：区分网络、TLS、Git 认证和本地服务，不再保留过时的套餐与服务商排名。</div><a class="blog-slider__button" href="/res/vpn/" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer="" src="/swiper/swiper.min.js?v=f2ce7eb089bb"></script><script defer="" data-pjax="" src="/swiper/swiper_init.js?v=9f0814c4ab99"></script><script async="" src="https://at.alicdn.com/t/font_2032782_8d5kxvn09md.js"></script><div class="js-pjax"><script async="async">var arr = document.getElementsByClassName('recent-post-item');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__zoomIn');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script><script async="async">var arr = document.getElementsByClassName('card-widget');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__slideInRight');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script></div><!-- hexo injector body_end end --><script type="application/json" id="biko-optional-assets">{"chat":[{"css":"/nanaly/css/noimpty-ai.css?v=8013747c1eaf"},{"css":"/nanaly/css/nanaly-workspace.css?v=aff49c810c39"},{"css":"/nanaly/css/nanaly-notes.css?v=292bbd903418"},{"css":"/nanaly/css/nanaly-delight.css?v=aa17e83e4625"},{"css":"/nanaly/css/nanaly-voice.css?v=fc9bad4184b2"},{"css":"/nanaly/css/nanaly-agent.css?v=dc885c80d503"},{"css":"/nanaly/css/nanaly-shell.css?v=d307e7c1dcb5"},{"css":"/nanaly/css/nanaly-biko-theme.css?v=e166a42fbda3"},{"src":"/nanaly/js/nanaly-identity.js?v=c87436d34ca3"},{"src":"/nanaly/js/nanaly-knowledge.js?v=6fada32a632d"},{"src":"/nanaly/js/nanaly-provider.js?v=05dc61255020"},{"src":"/nanaly/js/nanaly-agent.js?v=15a9f2752f22"},{"src":"/nanaly/js/nanaly-workspace.js?v=17dfff6e219f"},{"src":"/nanaly/js/nanaly-files.js?v=41adfba03a53"},{"src":"/nanaly/js/nanaly-vision.js?v=20c48faa459d"},{"src":"/nanaly/js/nanaly-research.js?v=55f94d964d68"},{"src":"/nanaly/js/nanaly-tasks.js?v=6203ae099d2f"},{"src":"/nanaly/js/nanaly-audio.js?v=918da14f3454"},{"src":"/nanaly/js/nanaly-prosody.js?v=beeaae9626a7"},{"src":"/nanaly/js/nanaly-voice.js?v=7807eaa90c79"},{"src":"/nanaly/js/nanaly-shell.js?v=32b743356927"},{"src":"/nanaly/js/noimpty-ai.js?v=276f4257085f"},{"src":"/nanaly/js/nanaly-agent-ui.js?v=943853d39e8d"},{"src":"/nanaly/js/nanaly-cat-trigger.js?v=1a50ad02bba8"}],"model":[{"src":"https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-heart.min.js","attrs":{"id":"click-heart","mobile":"true"}},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow.min.js"},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow_init.js"},{"src":"https://cdn.jsdelivr.net/npm/live2d-widget@^3.1.3/lib/L2Dwidget.min.js"},{"code":"L2Dwidget.init({\"pluginRootPath\":\"live2dw/\",\"pluginModelPath\":\"assets/\",\"tagMode\":false,\"log\":false,\"model\":{\"jsonPath\":\"/live2dw/assets/hijiki.model.json\"},\"display\":{\"position\":\"left\",\"width\":150,\"height\":300},\"mobile\":{\"show\":false},\"pluginJsPath\":\"lib/\"});"}]}</script></body></html>

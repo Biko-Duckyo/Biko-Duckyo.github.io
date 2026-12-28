@@ -1,0 +1,27 @@
+/* 构建期 KaTeX 公式（scripts/math-katex.js）的页面级微调。
+ * KaTeX 自身样式在 /css/vendor/katex/katex.min.css（vendor，不手改）；
+ * 这里只补：块级公式横向滚动、与正文行距的呼吸、暗色下不额外染色。 */
+.biko-math-block {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+  margin: 0.9em 0;
+  -webkit-overflow-scrolling: touch;
+}
+.biko-math-block .katex-display {
+  margin: 0;
+}
+.biko-math-block::-webkit-scrollbar {
+  height: 6px;
+}
+.biko-math-block::-webkit-scrollbar-thumb {
+  background: var(--line-strong, rgba(128, 128, 128, 0.35));
+  border-radius: 3px;
+}
+/* 行内公式随正文换行，不撑破表格单元格 */
+.katex {
+  font-size: 1.06em;
+}
+.biko-math-fallback {
+  color: var(--rdx-red-11);
+}

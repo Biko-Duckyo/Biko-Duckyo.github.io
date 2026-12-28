@@ -1,0 +1,429 @@
+/* ============================================================
+ * /hexo/mods/ 魔改文档页 —— 复刻 https://butterfly.zhheo.com/Introduction.html
+ * ------------------------------------------------------------
+ * 独立布局（L4）：不套用全站 common_layout.css 的公共版心与玻璃卡片规范，
+ * 采用 VitePress 式文档骨架：顶栏 + 单一左侧目录侧栏 + 宽敞正文区。
+ * 仅作用于 .type-mods，其它页面零影响。
+ *
+ * 页面结构：source/_posts/博客魔改总览.md
+ * 跳转外挂标签：scripts/modlink.js（{% modgrid %} / {% modcard %} / {% modbtn %}）
+ * ============================================================ */
+
+/* ---------- 1. 脱离公共布局：压掉 banner / 主题侧栏 / 灵动岛顶栏 ---------- */
+.type-mods #page-header {
+  display: none !important;
+}
+.type-mods #content-inner {
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  max-width: none !important;
+  display: block !important;
+}
+.type-mods #aside-content,
+.type-mods .sticky_layout {
+  display: none !important;
+}
+/* 文档页用自己的顶栏，隐藏全站灵动岛与轻桌面外壳 */
+body:has(.type-mods) #menu-container,
+body:has(.type-mods) #bss-island,
+body:has(.type-mods) #bss-drawer,
+body:has(.type-mods) #bss-dock {
+  display: none !important;
+}
+.type-mods #post {
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+.type-mods #post-info,
+.type-mods #post-copyright,
+.type-mods .post-copyright {
+  display: none !important;
+}
+.type-mods #article-container {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ---------- 2. 文档顶栏（VitePress 风格） ---------- */
+.mod-doc {
+  --md-sidebar: 248px;
+  --md-topbar: 58px;
+  --md-max: 820px;
+  --md-line: 1px solid var(--ui-separator, var(--rdx-blue-a6));
+  font-family: var(--ui-font, var(--font-ui, system-ui));
+  color: var(--ui-ink, var(--font-color));
+  background: transparent;
+  min-height: 100vh;
+}
+
+.md-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--md-topbar);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  border-bottom: var(--md-line);
+  background: color-mix(in srgb, var(--ui-surface, var(--rdx-slate-1)) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.md-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.md-brand i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 12px;
+}
+.md-top-spacer { flex: 1 1 auto; }
+.md-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ui-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms, color 160ms;
+}
+.md-top-link:hover { background: var(--ui-selection, var(--card-hover)); }
+.md-top-link.is-active { color: var(--ui-action, var(--accent)); font-weight: 600; }
+.md-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: .5px solid var(--ui-border, var(--line));
+  border-radius: 8px;
+  background: var(--ui-inset, var(--card-2));
+  color: var(--ui-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.md-search:hover { border-color: var(--accent); }
+.md-search kbd {
+  padding: 1px 5px;
+  border: .5px solid var(--ui-border, var(--line));
+  border-radius: 4px;
+  font: 10.5px/1.4 Consolas, monospace;
+  color: var(--ui-muted);
+}
+.md-theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: .5px solid var(--ui-border, var(--line));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-ink);
+  cursor: pointer;
+}
+
+/* ---------- 3. 主体：单一左侧目录侧栏 + 正文 ---------- */
+.md-body {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.md-sidebar {
+  position: sticky;
+  top: var(--md-topbar);
+  flex: 0 0 var(--md-sidebar);
+  width: var(--md-sidebar);
+  height: calc(100dvh - var(--md-topbar));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 14px 36px 24px;
+  border-right: var(--md-line);
+  background: color-mix(in srgb, var(--ui-surface, var(--rdx-slate-1)) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+}
+.md-sidebar::-webkit-scrollbar { width: 5px; }
+.md-sidebar::-webkit-scrollbar-thumb { background: var(--ui-border, var(--line)); border-radius: 3px; }
+.md-side-group + .md-side-group { margin-top: 20px; padding-top: 16px; border-top: var(--md-line); }
+.md-side-title {
+  margin: 0 0 8px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--ui-muted);
+}
+.md-side-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--ui-muted);
+  text-decoration: none;
+  line-height: 1.5;
+  transition: background 140ms, color 140ms;
+}
+.md-side-link:hover { background: var(--ui-selection, var(--card-hover)); color: var(--ui-ink); }
+.md-side-link.is-active { color: var(--ui-action, var(--accent)); font-weight: 600; background: var(--accent-soft, transparent); }
+.md-side-link i { font-size: 10px; opacity: .6; }
+.md-side-link.sub { padding-left: 20px; font-size: 12.5px; }
+
+.md-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 40px 48px 96px;
+  background: color-mix(in srgb, var(--ui-surface, var(--rdx-slate-1)) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.md-content {
+  max-width: var(--md-max);
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.md-content > :first-child { margin-top: 0; }
+body:has(.type-mods) #post #article-container .md-content h1 {
+  margin: 0 0 6px;
+  font-size: 38px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--ui-ink);
+  scroll-margin-top: calc(var(--md-topbar) + 20px);
+}
+.md-lead {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--ui-muted);
+}
+.md-hero {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 18px 0 24px;
+  border-radius: 12px;
+  border: .5px solid var(--ui-border, var(--line));
+}
+body:has(.type-mods) #post #article-container .md-content h2 {
+  margin: 44px 0 14px;
+  padding-top: 20px;
+  border-top: var(--md-line);
+  font-size: 25px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--ui-ink);
+  scroll-margin-top: calc(var(--md-topbar) + 16px);
+}
+body:has(.type-mods) #post #article-container .md-content h3 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ui-ink);
+  scroll-margin-top: calc(var(--md-topbar) + 16px);
+}
+body:has(.type-mods) #post #article-container .md-content p { margin: 0 0 14px; }
+.md-content a:not(.mod-card):not(.mod-btn):not(.md-top-link):not(.md-side-link):not(.md-brand):not(.md-search) {
+  color: var(--ui-action, var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body:has(.type-mods) #post #article-container .md-content ul,
+body:has(.type-mods) #post #article-container .md-content ol { margin: 0 0 16px; padding-left: 24px; }
+body:has(.type-mods) #post #article-container .md-content li { margin: 6px 0; }
+body:has(.type-mods) #post #article-container .md-content strong { color: var(--ui-ink); font-weight: 600; }
+body:has(.type-mods) #post #article-container .md-content code {
+  font: .88em/1.5 Consolas, "SFMono-Regular", monospace;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--ui-inset, var(--card-3));
+  color: var(--ui-ink);
+}
+body:has(.type-mods) #post #article-container .md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 20px;
+  font-size: 13.5px;
+}
+body:has(.type-mods) #post #article-container .md-content th,
+body:has(.type-mods) #post #article-container .md-content td {
+  padding: 9px 12px;
+  border-bottom: var(--md-line);
+  text-align: left;
+}
+body:has(.type-mods) #post #article-container .md-content th { color: var(--ui-muted); font-weight: 600; }
+
+/* ---------- 4. 魔改效果截图（对齐参考站「魔改效果」画廊） ---------- */
+.md-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.md-shot {
+  display: block;
+  border: .5px solid var(--ui-border, var(--line));
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card-2);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 160ms, transform 160ms;
+}
+.md-shot:hover { border-color: var(--accent); transform: translateY(-2px); }
+.md-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.md-shot-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ui-ink);
+  border-top: var(--md-line);
+}
+.md-shot-cap i { font-size: 10px; color: var(--ui-muted); }
+
+/* ---------- 5. 跳转外挂标签（scripts/modlink.js） ---------- */
+.mod-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+.mod-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: .5px solid var(--ui-border, var(--line));
+  border-radius: 10px;
+  background: var(--card-bg, var(--card));
+  color: var(--ui-ink);
+  text-decoration: none !important;
+  transition: border-color 160ms, transform 160ms;
+}
+.mod-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+.mod-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ui-muted);
+}
+.mod-card-head > i { font-size: 12px; }
+.mod-card-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft, var(--card-3));
+  color: var(--ui-action, var(--accent));
+}
+.mod-card-title { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.mod-card-desc { font-size: 12.5px; line-height: 1.6; color: var(--ui-muted); }
+.mod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg) !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.mod-btn:hover { filter: brightness(1.06); text-decoration: none !important; }
+.mod-btn i { font-size: 11px; }
+.mod-tag-error {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--rdx-red-3);
+  color: var(--rdx-red-11);
+  font-size: 12px;
+}
+
+/* 参考站原样式在文章页的 note / tabs / hideToggle 继续可用，
+   这里仅把 note 的边框与文档页对齐 */
+.md-content .note { border-radius: 8px; }
+
+/* ---------- 6. 响应式 ---------- */
+@media (max-width: 960px) {
+  .md-sidebar { flex-basis: 210px; width: 210px; padding-left: 16px; }
+  .md-main { padding: 32px 28px 72px; }
+  body:has(.type-mods) #post #article-container .md-content h1 { font-size: 32px; }
+}
+@media (max-width: 760px) {
+  .md-topbar { padding: 0 14px; gap: 8px; }
+  .md-search, .md-top-link.is-active { display: none; }
+  .md-brand { font-size: 13px; }
+  .md-brand i { width: 20px; height: 20px; }
+  .md-body { flex-direction: column; }
+  .md-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex: none;
+    border-right: 0;
+    border-bottom: var(--md-line);
+    padding: 12px 14px;
+    overflow: visible;
+  }
+  .md-sidebar .md-side-group { display: block; margin: 0 0 10px; padding: 0 0 10px; border: 0; border-bottom: var(--md-line); }
+  .md-sidebar .md-side-group:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .md-sidebar .md-side-title { margin: 0 0 4px 6px; }
+  .md-sidebar .md-side-link { display: inline-flex; padding: 4px 8px; }
+  .md-main { padding: 24px 18px 64px; }
+  body:has(.type-mods) #post #article-container .md-content h1 { font-size: 28px; }
+  body:has(.type-mods) #post #article-container .md-content h2 { font-size: 21px; }
+  .md-gallery, .mod-card-grid { grid-template-columns: 1fr; }
+}

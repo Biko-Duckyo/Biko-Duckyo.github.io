@@ -23,8 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     hideMenuIndex = window.innerWidth <= 768 || headerContentWidth > $nav.offsetWidth - 120
 
+    // biko-patch:menu-safe-raf：pjax 移除 #nav 且 adjustMenu(true) 重入时，闭包 $nav 会在 rAF 执行前变为 null
+    const nav = $nav
     requestAnimationFrame(() => {
-      $nav.classList.toggle('hide-menu', hideMenuIndex)
+      if (nav) nav.classList.toggle('hide-menu', hideMenuIndex)
     })
   }
 

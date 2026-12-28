@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="540" fill="#ffffff"/>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- water pool -->
+  <rect x="36" y="62" width="270" height="160" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="171" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#0c4a6e">自由水池（bulk water）</text>
+  <text x="171" y="138" text-anchor="middle" font-size="24" font-weight="700" fill="#075985">~110 M 质子</text>
+  <text x="171" y="172" text-anchor="middle" font-size="12" fill="#0369a1">饱和随交换传过来 → 水信号下降</text>
+  <text x="171" y="198" text-anchor="middle" font-size="12.5" fill="#0369a1">读出量：ΔS / S₀</text>
+
+  <!-- exchangeable pool -->
+  <text x="171" y="316" text-anchor="middle" font-size="11.5" fill="#b45309">RF 饱和脉冲（Δω）</text>
+  <rect x="36" y="330" width="270" height="122" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="171" y="360" text-anchor="middle" font-size="14.5" font-weight="700" fill="#78350f">可交换质子池（探针）</text>
+  <text x="171" y="390" text-anchor="middle" font-size="12.5" fill="#92400e">—NH₂ · —OH · —NH · 配位水</text>
+  <text x="171" y="418" text-anchor="middle" font-size="12" fill="#92400e">相对水的质子分数 f_ex ≪ 1</text>
+  <text x="171" y="440" text-anchor="middle" font-size="12" fill="#92400e">浓度正比于探针局部浓度</text>
+
+  <!-- exchange arrows -->
+  <line x1="100" y1="326" x2="100" y2="232" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+  <line x1="242" y1="230" x2="242" y2="324" stroke="#475569" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="171" y="286" text-anchor="middle" font-size="12.5" fill="#334155">化学交换</text>
+  <text x="171" y="303" text-anchor="middle" font-size="12" fill="#334155">k_ex</text>
+
+  <!-- formula panel -->
+  <rect x="345" y="52" width="615" height="196" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="365" y="86" font-size="14.5" font-weight="700" fill="#0f172a">CEST 信号怎么来（量级关系）</text>
+  <text x="365" y="122" font-size="17" fill="#0f172a">ΔS / S₀  ∝  f_ex · η(k_ex, B₁) · (1 − e^(−R₁,w · t_sat))</text>
+  <text x="365" y="154" font-size="12.5" fill="#334155">f_ex：可交换质子相对水的浓度分数（正比于探针浓度）</text>
+  <text x="365" y="178" font-size="12.5" fill="#334155">η：交换效率——k_ex 要与 Δω、B₁ 匹配才高效</text>
+  <text x="365" y="202" font-size="12.5" fill="#334155">R₁,w：水质子纵向弛豫率；T1 越短，饱和积累越少</text>
+  <text x="365" y="228" font-size="12.5" fill="#334155">Δω ∝ B₀：3 T 下 1 ppm ≈ 127.7 Hz（8.75 ppm ≈ 1.12 kHz）</text>
+
+  <!-- bottom orange panel -->
+  <rect x="345" y="272" width="615" height="244" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="365" y="302" font-size="14" font-weight="700" fill="#9a3412">“事件驱动”真正改变的是哪一项</text>
+  <text x="365" y="336" font-size="13" fill="#7c2d12">· 组装 → 解离：可交换质子暴露程度与局部浓度 ↑（f_ex ↑）</text>
+  <text x="365" y="366" font-size="13" fill="#7c2d12">· 微环境 / 酶切：交换速率 k_ex 移向最佳窗口（η ↑）</text>
+  <text x="365" y="396" font-size="13" fill="#7c2d12">· 药物释放：可交换质子池在靶区就地变大（f_ex ↑）</text>
+  <text x="365" y="432" font-size="13.5" font-weight="700" fill="#9a3412">→ 改的是“单位探针的可见度”，不是把浓度项消掉</text>
+  <text x="365" y="464" font-size="13.5" font-weight="700" fill="#9a3412">CEST 信号 = 探针浓度 × 单位探针可见度</text>
+  <text x="365" y="496" font-size="12" fill="#7c2d12">（探针浓度若为零，再大的“事件”也读不到信号）</text>
+</svg>

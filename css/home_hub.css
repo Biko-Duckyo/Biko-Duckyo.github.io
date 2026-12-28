@@ -1,28 +1,28 @@
 /* Welcome composition: introduction first, one clear entrance, time as quiet metadata.
    All rules stay inside the welcome overlay; dashboard and quick-tool geometry are untouched. */
-#biko-hub{position:fixed;inset:0;z-index:var(--z-overlay,100);overflow:auto;overscroll-behavior:contain;color:#f4f7fd;opacity:0;pointer-events:none;transform:none;transition:opacity .38s ease;font-family:var(--ui-font,var(--font-ui,system-ui))}
+#biko-hub{position:fixed;inset:0;z-index:var(--z-overlay,100);overflow:auto;overscroll-behavior:contain;color:var(--rdx-blue-2);opacity:0;pointer-events:none;transform:none;transition:opacity 250ms ease-out;font-family:var(--ui-font,var(--font-ui,system-ui))}
 #biko-hub.show{opacity:1;pointer-events:auto;transform:none}
 #biko-hub.leaving{opacity:0;pointer-events:none;transform:none}
-#biko-hub .biko-hub-bg{position:absolute;inset:0;background:#182336 url('/img/welcome-desktop.webp') center center / cover no-repeat}
-#biko-hub .biko-hub-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,17,30,.93) 0%,rgba(9,17,30,.80) 38%,rgba(9,17,30,.22) 75%,rgba(9,17,30,.10) 100%),linear-gradient(0deg,rgba(9,17,30,.70),transparent 45%)}
+#biko-hub .biko-hub-bg{position:absolute;inset:0;background:var(--rdx-slate-12) url('/img/welcome-desktop.webp') center center / cover no-repeat}
+#biko-hub .biko-hub-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--rdx-slate-a12) 0%,var(--rdx-slate-a12) 38%,var(--rdx-slate-a7) 75%,var(--rdx-slate-a4) 100%),linear-gradient(0deg,var(--rdx-slate-a11),transparent 45%)}
 #biko-hub .biko-hub-inner{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;min-height:100%;width:100%;max-width:1440px;margin:0 auto;padding:clamp(32px,5vh,64px) clamp(28px,8vw,120px)}
-#biko-hub .biko-pill{display:inline-flex;align-items:center;gap:9px;max-width:100%;box-sizing:border-box;padding:7px 12px;border:1px solid #dbe7fa28;border-radius:999px;background:#c8d9f00c;color:#d0def0;font-size:12px;line-height:1.5;letter-spacing:.03em}
-#biko-hub .biko-pill i{color:#b9cceb}
+#biko-hub .biko-pill{display:inline-flex;align-items:center;gap:9px;max-width:100%;box-sizing:border-box;padding:7px 12px;border:.5px solid var(--rdx-blue-a4);border-radius:999px;background:var(--rdx-blue-a4);color:var(--rdx-slate-6);font-size:var(--ui-text-sm);line-height:1.5;letter-spacing:.03em}
+#biko-hub .biko-pill i{color:var(--rdx-blue-6)}
 /* 大标题 */
 #biko-hub .biko-hub-title {
   margin: 4px 0 0;
-  color: #fff;
-  font-size: clamp(52px, 11vw, 132px);
+  color: var(--rdx-slate-1);
+  font-size: var(--ui-text-display);
   font-weight: 800;
   line-height: .98;
   letter-spacing: -2px;
-  text-shadow: 0 6px 30px rgba(0, 0, 0, .4);
+  text-shadow: 0 6px 30px var(--rdx-slate-a9);
   display: flex;
   align-items: center;
   gap: .12em;
 }
 #biko-hub .biko-hub-title .biko-heart {
-  color: #9db4d3;
+  color: var(--rdx-slate-8);
   font-size: .62em;
   transform: translateY(-.1em);
   animation: biko-heart-beat 1.8s ease-in-out infinite;
@@ -33,10 +33,10 @@
   45% { transform: translateY(-.1em) scale(1); }
 }
 #biko-hub .biko-hub-sub {
-  font-size: clamp(22px, 3.4vw, 40px);
+  font-size: var(--ui-text-display);
   font-weight: 600;
   margin-top: -2px;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, .4);
+  text-shadow: 0 3px 16px var(--rdx-slate-a9);
 }
 
 /* 猫耳时钟
@@ -57,10 +57,10 @@
   top: -6px;
   width: 0;
   height: 0;
-  border-left: .27em solid transparent;
-  border-right: .27em solid transparent;
-  border-bottom: .46em solid #9db4d3;
-  font-size: clamp(26px, 4.6vw, 48px);
+  border-left:.27em solid transparent;
+  border-right:.27em solid transparent;
+  border-bottom:.46em solid var(--rdx-slate-8);
+  font-size: var(--ui-text-display);
 }
 #biko-hub .biko-ear::after {
   content: '';
@@ -69,9 +69,9 @@
   top: .15em;
   width: 0;
   height: 0;
-  border-left: .15em solid transparent;
-  border-right: .15em solid transparent;
-  border-bottom: .25em solid #7e96b8;
+  border-left:.15em solid transparent;
+  border-right:.15em solid transparent;
+  border-bottom:.25em solid var(--rdx-slate-9);
 }
 /* 兜底定位（JS 未执行时）；JS 会写入更精确的 --bh-ear-l / --bh-ear-r
  * 注意：这里的 -44px / -2px 与 JS 的 EAR_SHIFT(10) 是同一套坐标系，
@@ -79,22 +79,22 @@
 #biko-hub .biko-ear-l { left: var(--bh-ear-l, calc(50% - 44px)); }
 #biko-hub .biko-ear-r { left: var(--bh-ear-r, calc(50% - 2px)); }
 #biko-hub .biko-time-box {
-  background: rgba(255, 255, 255, .94);
-  color: #4a5b75;
+  background: var(--rdx-slate-a2);
+  color: var(--rdx-slate-11);
   font-weight: 800;
-  font-size: clamp(26px, 4.6vw, 48px);
+  font-size: var(--ui-text-display);
   line-height: 1;
   padding: 8px clamp(10px, 1.6vw, 16px);
   border-radius: var(--r-panel-sm);
   min-width: 1.55em;
   text-align: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  box-shadow: none;
   font-variant-numeric: tabular-nums;
 }
 #biko-hub .biko-colon {
-  font-size: clamp(24px, 4vw, 42px);
+  font-size: var(--ui-text-display);
   font-weight: 800;
-  color: rgba(255, 255, 255, .9);
+  color: var(--rdx-slate-a2);
 }
 
 /* 日期 */
@@ -102,32 +102,32 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: clamp(15px, 2vw, 18px);
+  font-size: var(--ui-text-body);
   opacity: .92;
 }
 #biko-hub .biko-weekday {
   padding: 3px 12px;
   border-radius: var(--r-pill);
-  background: rgba(126, 150, 184, .4);
-  border: 1px solid rgba(210, 226, 245, .35);
+  background: var(--rdx-blue-a7);
+  border:.5px solid var(--rdx-blue-a4);
   font-size: .92em;
 }
 
 /* 标语 */
 #biko-hub .biko-hub-tagline {
   margin: 6px 0 0;
-  font-size: clamp(15px, 2.1vw, 19px);
+  font-size: var(--ui-text-body);
   opacity: .86;
 }
 
-#biko-hub .biko-hub-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;box-sizing:border-box;min-height:52px;margin:0;padding:13px 26px;border:1px solid #ffffff38;border-radius:14px;background:#d8e6f8;color:#172c45;font:600 16px/1.5 var(--ui-font,var(--font-ui,system-ui));cursor:pointer;box-shadow:0 5px 18px #030a1830;transition:background-color .18s ease,transform .18s ease}
-#biko-hub .biko-hub-cta:hover{background:#edf4ff;transform:translateY(-2px)}
-#biko-hub .biko-hub-cta:focus-visible{outline:3px solid #edf4ff;outline-offset:5px}
+#biko-hub .biko-hub-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;box-sizing:border-box;min-height:52px;margin:0;padding:13px 26px;border:.5px solid var(--rdx-slate-a2);border-radius:999px;background:var(--rdx-blue-4);color:var(--rdx-green-12);font:600 16px/1.5 var(--ui-font,var(--font-ui,system-ui));cursor:pointer;box-shadow:none;transition:background-color 250ms ease-out,transform 250ms ease-out}
+#biko-hub .biko-hub-cta:hover{background:var(--rdx-blue-3);transform:translateY(-2px)}
+#biko-hub .biko-hub-cta:focus-visible{outline:.5px solid var(--rdx-blue-3);outline-offset:5px}
 #biko-hub .biko-hub-cta:active{transform:translateY(0)}
-#biko-hub .biko-hub-cta i{font-size:14px;transition:transform .18s ease}
+#biko-hub .biko-hub-cta i{font-size:var(--ui-text-body);transition:transform 250ms ease-out}
 #biko-hub .biko-hub-cta:hover i{transform:translateX(3px)}
-#biko-hub .biko-hub-uptime{white-space:nowrap;font-size:12px}
-#biko-hub .biko-hub-uptime b{font-weight:500;color:#d9e5f6}
+#biko-hub .biko-hub-uptime{white-space:nowrap;font-size:var(--ui-text-sm)}
+#biko-hub .biko-hub-uptime b{font-weight:500;color:var(--rdx-blue-4)}
 #biko-hub .biko-hub-fall{opacity:.35}
 #biko-hub:not(.show) :is(.biko-star,.biko-bubble,.biko-heart),
 #biko-hub[data-page-hidden] :is(.biko-star,.biko-bubble,.biko-heart){animation-play-state:paused}
@@ -143,7 +143,7 @@
 .biko-star {
   position: absolute;
   bottom: -10px;
-  background: #eef4ff;
+  background: var(--rdx-blue-3);
   border-radius: 50%;
   opacity: 0;
   animation-name: biko-star-rise, biko-twinkle;
@@ -164,8 +164,8 @@
   position: absolute;
   bottom: -40px;
   border-radius: 50%;
-  border: 1px solid rgba(220, 234, 255, .45);
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .35), rgba(157, 180, 211, .08) 60%, rgba(126, 150, 184, .05));
+  border:.5px solid var(--rdx-blue-a4);
+  background: radial-gradient(circle at 32% 30%, var(--rdx-slate-a2), var(--rdx-blue-a3) 60%, var(--rdx-blue-a3));
   opacity: 0;
   animation: biko-bubble-rise linear infinite;
 }
@@ -181,9 +181,9 @@
 
 @media(max-width:768px){
  #biko-hub .biko-hub-bg{background-position:65% center}
- #biko-hub .biko-hub-bg::after{background:linear-gradient(90deg,rgba(9,17,30,.85),rgba(9,17,30,.62)),linear-gradient(0deg,rgba(9,17,30,.60),transparent 65%)}
+ #biko-hub .biko-hub-bg::after{background:linear-gradient(90deg,var(--rdx-slate-a12),var(--rdx-slate-a11)),linear-gradient(0deg,var(--rdx-slate-a11),transparent 65%)}
  #biko-hub .biko-hub-inner{padding:max(32px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));gap:12px}
- #biko-hub .biko-hub-cta{width:100%;font-size:15px;min-height:52px}
+ #biko-hub .biko-hub-cta{width:100%;font-size:var(--ui-text-body);min-height:52px}
 }
 @media(max-height:640px){
  #biko-hub .biko-hub-inner{padding-top:24px;padding-bottom:20px;gap:20px}

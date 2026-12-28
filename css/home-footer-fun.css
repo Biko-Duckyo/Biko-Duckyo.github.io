@@ -1,0 +1,74 @@
+/* ============================================================
+ * 首页页脚玻璃卡片 · 趣味信息行 + 欢迎行心跳爱心
+ * 仅在 body.home-dashboard 的 #footer 内生效；两段式状态徽章的
+ * 通用样式见 biko-mood.css。
+ * ============================================================ */
+body.home-dashboard #footer .footer-fun {
+  padding: 12px 32px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  font-size: var(--ui-text-body, 14px);
+  line-height: 1.6;
+  color: var(--dash-ink);
+}
+body.home-dashboard #footer .footer-fun__text {
+  min-width: 0;
+}
+body.home-dashboard #footer .footer-fun__line {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+body.home-dashboard #footer .footer-fun .ff-week {
+  color: var(--mood-accent-text, var(--dash-accent));
+  font-weight: 500;
+}
+body.home-dashboard #footer .footer-fun b {
+  color: var(--dash-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 欢迎行 YaMiaoWu 链接：压过 home_dashboard.css 的 --dash-ink-dim!important */
+body.home-dashboard #footer .footer_custom_text a[href="/"] {
+  color: var(--mood-accent-text, var(--dash-accent)) !important;
+}
+
+/* 欢迎行右侧跳动爱心：仅首页显示，自带心跳关键帧，尊重减弱动效 */
+#footer .footer-welcome-heart { display: none; }
+body.home-dashboard #footer .footer-welcome-heart {
+  display: inline-block;
+  color: var(--mood-accent-text, var(--dash-accent));
+  font-size: .95em;
+  line-height: 1;
+  transform-origin: center;
+  animation: biko-footer-heart-beat 1.8s ease-in-out infinite;
+}
+@keyframes biko-footer-heart-beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.18); }
+  45% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-dashboard #footer .footer-welcome-heart { animation: none; }
+}
+
+/* 压缩原有 .footer-other 的上下留白，避免整块页脚过高 */
+body.home-dashboard #footer .footer-other {
+  padding-top: 10px;
+  padding-bottom: 18px;
+}
+@media (max-width: 760px) {
+  body.home-dashboard #footer .footer-fun {
+    padding: 12px 20px 6px;
+    font-size: 12.5px;
+  }
+  body.home-dashboard #footer .footer-other {
+    padding: 10px 20px 18px;
+  }
+}

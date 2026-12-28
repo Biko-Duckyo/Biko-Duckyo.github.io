@@ -1,0 +1,86 @@
+/* ============================================================
+ * 控制中心「美化设置」分区样式（对齐参考站四节结构，本地自持）
+ * 仅作用于 #bss-drawer[data-mode="controls"] 内的 .bss-beauty，
+ * 导航模式下隐藏，不干扰原有「随时可用」按钮组。
+ * ============================================================ */
+#bss-drawer[data-mode="navigation"] .bss-beauty { display: none; }
+
+.bss-beauty {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: .5px solid var(--bss-line);
+  color: var(--bss-text);
+}
+.bs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bs-head .bss-section-title { margin: 0; }
+.bs-reset {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 30px; padding: 0 10px;
+  border: .5px solid var(--bss-line); border-radius: 999px;
+  background: var(--bss-inset); color: var(--bss-muted);
+  font-size: 11px; cursor: pointer;
+}
+.bs-reset:hover { color: var(--bss-text); }
+.bs-note { margin: 6px 0 0; font-size: 11px; color: var(--bss-muted); }
+.bs-h {
+  margin: 18px 0 10px;
+  font-size: var(--ui-text-body, 14px);
+  font-weight: 600;
+  color: var(--bss-text);
+}
+.bs-row { margin-bottom: 12px; }
+.bs-row label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; }
+.bs-row output { font-variant-numeric: tabular-nums; color: var(--bss-muted); }
+.bs-row input[type="range"] { width: 100%; accent-color: var(--biko-beauty-color, var(--bss-selected)); cursor: pointer; }
+
+.bs-switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; background: var(--bss-inset);
+  font-size: 12.5px; cursor: pointer;
+}
+.bs-switch small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--bss-muted); }
+.bs-switch input { width: 16px; height: 16px; accent-color: var(--biko-beauty-color, var(--bss-selected)); }
+
+.bs-colors { display: flex; flex-wrap: wrap; gap: 9px; }
+.bs-color {
+  position: relative; width: 34px; height: 34px; padding: 0;
+  border: .5px solid var(--bss-line); border-radius: 999px;
+  background: transparent; cursor: pointer; display: grid; place-items: center;
+}
+.bs-color.is-on { border: .5px solid var(--bss-text); box-shadow: var(--ui-ring); }
+.bs-color-dot {
+  width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 9px; font-weight: 600; color: #fff;
+}
+.bs-color-dot.is-default { background: var(--bss-inset); color: var(--bss-muted); border: .5px solid var(--bss-line); }
+.bs-color-dot.is-rainbow { background: conic-gradient(#e05a5a, #e0b53a, #42a88a, #3a9bdc, #8b5fc8, #d96a9e, #e05a5a); }
+.bs-color--custom { overflow: hidden; }
+.bs-color--custom input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.bs-status { margin: 8px 0 0; font-size: 11px; color: var(--bss-muted); min-height: 14px; }
+
+.bs-select { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 12.5px; }
+.bs-select select {
+  flex: 0 0 58%; min-height: 34px; padding: 0 10px;
+  border: .5px solid var(--bss-line); border-radius: 10px;
+  background: var(--bss-inset); color: var(--bss-text); font-family: inherit; font-size: 12px;
+}
+
+.bs-bgs { display: flex; flex-wrap: wrap; gap: 7px; }
+.bs-bg {
+  min-height: 32px; padding: 0 11px; border-radius: 9px;
+  border: .5px solid var(--bss-line); background: var(--bss-inset);
+  color: var(--bss-text); font-size: 11.5px; cursor: pointer;
+}
+.bs-bg.is-on { border-color: var(--biko-beauty-color, var(--bss-selected)); color: var(--biko-beauty-color, var(--bss-text)); }
+.bs-custombg { display: flex; gap: 6px; margin-top: 10px; }
+.bs-custombg input {
+  flex: 1 1 auto; min-width: 0; min-height: 34px; padding: 0 10px;
+  border: .5px solid var(--bss-line); border-radius: 10px;
+  background: var(--bss-inset); color: var(--bss-text); font-family: inherit; font-size: 12px;
+}
+.bs-custombg button {
+  flex: none; padding: 0 14px; border-radius: 10px;
+  border: .5px solid var(--bss-line); background: var(--bss-inset);
+  color: var(--bss-text); font-size: 12px; cursor: pointer;
+}
+.bs-custombg button:hover { border-color: var(--biko-beauty-color, var(--bss-selected)); }

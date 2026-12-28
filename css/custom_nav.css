@@ -5,11 +5,11 @@
  * ====================================================== */
 
 :root {
-  --nav-item-bg: rgba(255, 255, 255, 0.10);
-  --nav-item-fg: rgba(255, 255, 255, 0.92);
-  --nav-item-hover: rgba(126, 150, 184, 0.90);
-  --nav-bar-bg: rgba(17, 20, 28, 0.92);
-  --nav-info-bg: rgba(255, 255, 255, 0.06);
+  --nav-item-bg: var(--rdx-slate-a2);
+  --nav-item-fg: var(--rdx-slate-a2);
+  --nav-item-hover: var(--rdx-blue-a11);
+  --nav-bar-bg: var(--rdx-slate-a12);
+  --nav-info-bg: var(--rdx-slate-a2);
 
   /* 圆角 --r-*、字体栈 --font-ui、层级 --z-* 已统一上移到
      common_layout.css（head 最先加载，全站可见），此处不再重复定义。 */
@@ -25,7 +25,7 @@
   width: 100vw;
   z-index: var(--z-nav);
   transform: translateY(0);
-  transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+  transition: transform 250ms cubic-bezier(.4, 0, .2, 1);
   /* iOS 主屏 standalone（black-translucent）下让出状态栏高度，否则顶栏按钮被刘海压住。
      Safari 普通浏览时 env() 恒为 0，这里等于没写；--layout-nav-h 与 --layout-pad-top
      已叠加同一份内边距，所以顶栏变高后内容基线会同步下移。 */
@@ -79,27 +79,27 @@ body.home-dashboard #menu-container { transform: translateY(0) !important; }
   background: var(--nav-bar-bg);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   backdrop-filter: blur(14px) saturate(1.1);
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  border-bottom:.5px solid var(--rdx-slate-a2);
   font-family: var(--font-ui);
 }
 
 /* 浅色模式：顶栏改为浅色玻璃拟态，与浅色正文/侧栏卡片统一，消除「深顶栏 + 浅正文」断裂感。
  * 首页首屏（Home Hub）为深色鲸鱼星空，顶栏此时本就隐藏，故无影响。 */
 html[data-theme='light'] .biko-nav {
-  --nav-item-bg: rgba(126, 150, 184, 0.12);
-  --nav-item-fg: rgba(40, 55, 80, 0.92);
-  --nav-info-bg: rgba(126, 150, 184, 0.10);
-  background: rgba(236, 240, 246, 0.92);
-  border-bottom-color: rgba(40, 55, 80, .10);
+  --nav-item-bg: var(--rdx-blue-a3);
+  --nav-item-fg: var(--rdx-blue-a12);
+  --nav-info-bg: var(--rdx-blue-a3);
+  background: var(--rdx-slate-a2);
+  border-bottom-color: var(--rdx-blue-a12);
 }
 html[data-theme='light'] .biko-nav .bn-icon,
-html[data-theme='light'] .biko-nav .bn-burger { color: rgba(40, 55, 80, .92); }
-html[data-theme='light'] .biko-nav .bn-icon { background: rgba(126, 150, 184, 0.12); }
-html[data-theme='light'] .biko-nav .bn-menu .menu-item-main:hover { color: #fff; }
-html[data-theme='light'] .biko-nav .bn-burger:hover { color: #fff; }
-html[data-theme='light'] .biko-nav .bn-icon:hover { background: var(--nav-item-hover); color: #fff; }
+html[data-theme='light'] .biko-nav .bn-burger { color: var(--rdx-blue-a12); }
+html[data-theme='light'] .biko-nav .bn-icon { background: var(--rdx-blue-a3); }
+html[data-theme='light'] .biko-nav .bn-menu .menu-item-main:hover { color: var(--rdx-slate-1); }
+html[data-theme='light'] .biko-nav .bn-burger:hover { color: var(--rdx-slate-1); }
+html[data-theme='light'] .biko-nav .bn-icon:hover { background: var(--nav-item-hover); color: var(--rdx-slate-1); }
 html[data-theme='light'] .biko-nav .bn-weather i,
-html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
+html[data-theme='light'] .biko-nav .bn-clock i { color: var(--rdx-slate-10); }
 
 /* 左区：天气 + 定位 + 时钟（信息胶囊）
  * 注意：不能给 .bn-left 自身设 overflow:hidden（天气是第三方 iframe 挂载点，
@@ -117,21 +117,21 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
   border-radius: var(--r-pill);
   background: var(--nav-info-bg);
   color: var(--nav-item-fg);
-  font-size: 14px;
+  font-size: var(--ui-text-body);
   line-height: 1.2;
   white-space: nowrap;
   flex: 0 0 auto;
 }
 .bn-weather i,
-.bn-clock i { color: #9db4d3; font-size: 14px; }
+.bn-clock i { color: var(--rdx-slate-8); font-size: var(--ui-text-body); }
 .bn-weather .bn-city { opacity: .9; display: inline-flex; align-items: center; gap: 5px; }
 .bn-weather .bn-wx { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; }
-.bn-weather .bn-aqi { margin-left: 5px; font-size: 13px; }
+.bn-weather .bn-aqi { margin-left: 5px; font-size: var(--ui-text-body); }
 .bn-clock .bn-weekday { opacity: .72; margin-left: 2px; }
 .bn-weather .bn-city i,
-.bn-weather .bn-wx i { color: #9db4d3; font-size: 12px; }
+.bn-weather .bn-wx i { color: var(--rdx-slate-8); font-size: var(--ui-text-sm); }
 /* 气象预警图标：橙色三角（优/良/轻度… 的 AQI 颜色由 JS 内联着色） */
-.bn-weather .bn-warn { color: #ff9800; margin-left: 4px; }
+.bn-weather .bn-warn { color: var(--rdx-amber-10); margin-left: 4px; }
 .bn-clock { font-variant-numeric: tabular-nums; }
 /* 天气胶囊内部结构：.bn-wx-icon（常驻图标）+ .bn-wx-detail（悬停展开的详情） */
 .bn-weather .bn-wx-icon {
@@ -144,10 +144,10 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
   min-width: 0;
   white-space: nowrap;
 }
-.bn-weather .bn-wx-icon .fa-rotate-right { font-size: 12px; }
+.bn-weather .bn-wx-icon .fa-rotate-right { font-size: var(--ui-text-sm); }
 /* 官方 qweather-icons 字体类（qi-*）：常驻图标略大于详情内联图标 */
-.bn-weather .bn-wx-icon i[class*="qi-"] { font-size: 15px; }
-.bn-weather .bn-wx-detail i[class*="qi-"] { font-size: 12px; }
+.bn-weather .bn-wx-icon i[class*="qi-"] { font-size: var(--ui-text-body); }
+.bn-weather .bn-wx-detail i[class*="qi-"] { font-size: var(--ui-text-sm); }
 
 /* ======================================================
  * 左区胶囊：天气「图标 + 文字」一律常显（用户要求）
@@ -157,7 +157,7 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
   display: inline-flex !important;
   max-width: 280px;
   opacity: 1;
-  transition: max-width .34s cubic-bezier(.4, 0, .2, 1),
+  transition: max-width 250ms cubic-bezier(.4, 0, .2, 1),
               opacity .26s ease,
               padding .34s cubic-bezier(.4, 0, .2, 1),
               margin .34s cubic-bezier(.4, 0, .2, 1);
@@ -169,7 +169,7 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
   padding-right: 12px;
   overflow: hidden;
   justify-content: flex-start;
-  transition: width .34s cubic-bezier(.4, 0, .2, 1),
+  transition: width 250ms cubic-bezier(.4, 0, .2, 1),
               background .25s,
               transform .15s;
 }
@@ -179,8 +179,8 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
   opacity: 1;
   white-space: nowrap;
   overflow: hidden;
-  font-size: 13px;
-  transition: max-width .34s cubic-bezier(.4, 0, .2, 1), opacity .26s ease;
+  font-size: var(--ui-text-body);
+  transition: max-width 250ms cubic-bezier(.4, 0, .2, 1), opacity 250ms ease-out;
 }
 .bn-icon .bn-icon-glyph { flex: 0 0 38px; display: flex; align-items: center; justify-content: center; width: 38px; }
 /* 纯图标按钮（明暗切换）：按用户要求只留 ☀/🌙，不显示文字。
@@ -233,8 +233,8 @@ html[data-theme='light'] .biko-nav .bn-clock i { color: #6b81a3; }
 }
 .bn-menu::before { left: 0; margin-right: -18px; background: linear-gradient(to right, var(--nav-bar-bg), transparent); }
 .bn-menu::after { right: 0; margin-left: -18px; background: linear-gradient(to left, var(--nav-bar-bg), transparent); }
-html[data-theme='light'] .bn-menu::before { background: linear-gradient(to right, rgba(236, 240, 246, .92), transparent); }
-html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, rgba(236, 240, 246, .92), transparent); }
+html[data-theme='light'] .bn-menu::before { background: linear-gradient(to right, var(--rdx-slate-a2), transparent); }
+html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, var(--rdx-slate-a2), transparent); }
 
 /* 窄视口兜底：JS 未执行时 --bn-left-w/--bn-right-w 为 0，公式会退化成 100vw-56px，
  * 仍可能让菜单压到左右区。这里按分段给一个真实预算（左+右+间隙一次性扣除），
@@ -256,17 +256,17 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
   min-width: 82px; height: 42px;
   margin: 4px 3px; flex: 0 0 auto;
   border-radius: var(--r-control);
-  transition: background .3s ease, color .3s ease;
-  font-size: 15px;
+  transition: background 250ms ease-out, color 250ms ease-out;
+  font-size: var(--ui-text-body);
 }
 .bn-menu .menu-item-main > a {
   color: var(--nav-item-fg); text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
   width: 100%; height: 100%; justify-content: center;
 }
-.bn-menu .menu-item-main > a i { font-size: 14px; }
-.bn-menu .menu-item-main:hover { color: #fff; background: var(--nav-item-hover); }
-.bn-menu .menu-item-main:hover > a { color: #fff; }
+.bn-menu .menu-item-main > a i { font-size: var(--ui-text-body); }
+.bn-menu .menu-item-main:hover { color: var(--rdx-slate-1); background: var(--nav-item-hover); }
+.bn-menu .menu-item-main:hover > a { color: var(--rdx-slate-1); }
 
 /* ------------------------------------------------------
  * 子菜单（文章 / 赋闲）：悬停「推拉」展开
@@ -287,18 +287,20 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
   /* 内容从左侧对齐：静止时父项正好落在 82px 槽内，子项溢出到右侧被裁掉；
    * 悬停变宽后子项依次露出，形成从左向右的「推拉」展开。 */
   justify-content: flex-start;
-  transition: max-width .42s cubic-bezier(.4, 0, .2, 1), background .3s ease, color .3s ease;
+  transition: max-width 250ms cubic-bezier(.4, 0, .2, 1), background 250ms ease-out, color 250ms ease-out;
 }
 /* 父项：常显的按钮内容，与普通项 <a> 同构；悬停时宽度收 0 让位给子项 */
 .bn-menu .menu-item-parent {
   display: inline-flex; align-items: center; justify-content: center;
   width: 82px; height: 42px; flex: 0 0 auto;
   overflow: hidden;
-  transition: width .42s cubic-bezier(.4, 0, .2, 1), opacity .28s ease;
+  transition: width 250ms cubic-bezier(.4, 0, .2, 1), opacity 250ms ease-out;
 }
-.bn-menu .menu-item-parent > a {
+.bn-menu .menu-item-parent > a,
+.bn-menu .menu-item-parent > button {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 6px; width: 82px; height: 100%; flex: 0 0 auto;
+  padding: 0; border: 0; background: none; font: inherit; cursor: default;
   color: var(--nav-item-fg); text-decoration: none;
 }
 /* 子项：紧挨父项右侧排列，静止时被 li 的 max-width 裁掉（不占可见空间） */
@@ -307,7 +309,7 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
   gap: 6px; color: var(--nav-item-fg); text-decoration: none;
   width: 82px; min-width: 82px; height: 42px; flex: 0 0 82px;
   opacity: 0;
-  transition: opacity .3s ease;
+  transition: opacity 250ms ease-out;
   white-space: nowrap;
 }
 /* 悬停：父项收 0 让位 + li 变宽到正好容纳 4 个子项（4×82=328px） */
@@ -315,7 +317,7 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
 .bn-menu .menu-item-main.has-child:focus-within {
   max-width: 328px;
   background: var(--nav-item-hover);
-  color: #fff;
+  color: var(--rdx-slate-1);
 }
 .bn-menu .menu-item-main.has-child:hover .menu-item-parent,
 .bn-menu .menu-item-main.has-child:focus-within .menu-item-parent {
@@ -327,14 +329,14 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
 }
 /* 错峰淡入，制造「依次推入」的节奏感 */
 .bn-menu .menu-item-main.has-child:hover .menu-item-child:nth-of-type(1),
-.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(1) { transition-delay: .08s; }
+.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(1) { transition-delay: 250ms; }
 .bn-menu .menu-item-main.has-child:hover .menu-item-child:nth-of-type(2),
-.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(2) { transition-delay: .16s; }
+.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(2) { transition-delay: 250ms; }
 .bn-menu .menu-item-main.has-child:hover .menu-item-child:nth-of-type(3),
-.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(3) { transition-delay: .24s; }
+.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(3) { transition-delay: 250ms; }
 .bn-menu .menu-item-main.has-child:hover .menu-item-child:nth-of-type(4),
-.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(4) { transition-delay: .32s; }
-.bn-menu .menu-item-child:hover { background: var(--nav-item-hover); color: #fff; border-radius: var(--r-control); }
+.bn-menu .menu-item-main.has-child:focus-within .menu-item-child:nth-of-type(4) { transition-delay: 250ms; }
+.bn-menu .menu-item-child:hover { background: var(--nav-item-hover); color: var(--rdx-slate-1); border-radius: var(--r-control); }
 
 /* 右区：搜索 + 明暗 */
 /* .bn-right 整体向左挪：加大右侧留白（padding-right）并把 margin-left:auto 的
@@ -355,9 +357,9 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
 .bn-icon {
   width: 38px; height: 38px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: var(--r-control); color: #fff; cursor: pointer; text-decoration: none;
-  background: rgba(255, 255, 255, 0.08);
-  transition: background .25s, transform .15s;
+  border-radius: var(--r-control); color: var(--rdx-slate-1); cursor: pointer; text-decoration: none;
+  background: var(--rdx-slate-a2);
+  transition: background 250ms, transform 250ms;
 }
 .bn-icon:hover { background: var(--nav-item-hover); transform: translateY(-1px); }
 .bn-icon svg { fill: currentColor; }
@@ -368,7 +370,7 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
   flex: 0 0 auto;
   width: 38px; height: 38px;
   align-items: center; justify-content: center;
-  border-radius: var(--r-control); color: #fff; background: transparent; border: 0; cursor: pointer;
+  border-radius: var(--r-control); color: var(--rdx-slate-1); background: transparent; border:0; cursor: pointer;
 }
 .bn-burger:hover { background: var(--nav-item-hover); }
 .bn-page-title { display: none; }
@@ -386,37 +388,37 @@ html[data-theme='light'] .bn-menu::after { background: linear-gradient(to left, 
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--line, #54647b);
+  border:.5px solid var(--line, var(--rdx-slate-11));
   border-radius: var(--r-panel);
-  background: var(--card-bg, #1c2432);
-  color: var(--font-color, #e9ebf1);
+  background: var(--card-bg, var(--rdx-slate-12));
+  color: var(--font-color, var(--rdx-slate-4));
   font-family: var(--font-ui);
-  box-shadow: 0 16px 56px rgba(0, 0, 0, .3);
+  box-shadow: none;
 }
-#bn-mobile-nav::backdrop { background: rgba(8, 14, 24, .55); }
+#bn-mobile-nav::backdrop { background: var(--rdx-slate-a10); }
 body.biko-menu-open { overflow: hidden !important; }
 .bn-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-#bn-mobile-nav h2 { margin: 0; font-size: 19px; color: inherit; }
-#bn-mobile-nav h3 { margin: 18px 0 8px; font-size: 13px; color: inherit; opacity: .75; }
+#bn-mobile-nav h2 { margin: 0; font-size: var(--ui-text-section); color: inherit; }
+#bn-mobile-nav h3 { margin: 18px 0 8px; font-size: var(--ui-text-body); color: inherit; opacity: .75; }
 #bn-mobile-nav button, #bn-mobile-nav a {
   display: flex; align-items: center; gap: 12px;
   min-height: 44px; min-width: 44px; box-sizing: border-box;
-  padding: 10px 12px; border: 0; border-radius: var(--r-control);
+  padding: 10px 12px; border:0; border-radius: var(--r-control);
   color: inherit; background: transparent; font: inherit;
   text-decoration: none; cursor: pointer;
 }
 #bn-mobile-nav [data-nav-close] { justify-content: center; padding: 10px; }
 .bn-drawer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-#bn-mobile-nav a[aria-current="page"] { background: var(--nav-item-hover); color: #fff; font-weight: 600; }
+#bn-mobile-nav a[aria-current="page"] { background: var(--nav-item-hover); color: var(--rdx-slate-1); font-weight: 600; }
 #bn-mobile-nav a:hover, #bn-mobile-nav button:hover { background: var(--nav-item-bg); }
-#bn-mobile-nav :focus-visible, .biko-nav :focus-visible { outline: 2px solid var(--accent, #9db4d3); outline-offset: 2px; }
+#bn-mobile-nav :focus-visible, .biko-nav :focus-visible { outline:.5px solid var(--accent, var(--rdx-slate-8)); outline-offset: 2px; }
 #bn-page-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
 /* 中等宽度（769~1000px）：左区「天气 + 时钟」两枚胶囊把中区挤到只剩几十像素，
  * 表现为文字叠文字。此区间直接收起天气胶囊，只保留时钟 + 搜索/明暗。 */
 @media (max-width: 1000px) {
   .bn-weather { display: none; }
-  .bn-clock { font-size: 12px; padding: 5px 9px; }
+  .bn-clock { font-size: var(--ui-text-sm); padding: 5px 9px; }
   .bn-clock .bn-weekday { display: none; }
 }
 
@@ -429,7 +431,7 @@ body.biko-menu-open { overflow: hidden !important; }
   }
   .bn-menu { display: none; }
   .bn-weather { display: none; }
-  .bn-clock { font-size: 12px; gap: 5px; }
+  .bn-clock { font-size: var(--ui-text-sm); gap: 5px; }
   .bn-clock .bn-weekday { display: inline; }
   /* 哈飗菜单：触控目标至少 44x44 */
   .bn-burger {
@@ -453,7 +455,7 @@ body.biko-menu-open { overflow: hidden !important; }
   /* 结构件高度：移动端顶栏收窄档，归属 --layout-nav-h 体系，勿与控件令牌 --control-h 混用 */
   .biko-nav { height: 50px; padding: 0 8px; }
   .bn-clock .bn-weekday { display: none; }
-  .bn-clock { font-size: 11px; }
+  .bn-clock { font-size: var(--ui-text-sm); }
 }
 /* One shared compact header for all theme-based pages. Desktop navigation keeps its full layout. */
 @media (max-width: 768px) {
@@ -463,7 +465,7 @@ body.biko-menu-open { overflow: hidden !important; }
   #menu-container .bn-page-title {
     display: block; flex: 1 1 auto; min-width: 0;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: var(--nav-item-fg); font-size: 16px; font-weight: 600;
+    color: var(--nav-item-fg); font-size: var(--ui-text-section); font-weight: 600;
   }
   #menu-container .bn-right { flex: 0 0 auto; margin: 0; padding: 0; gap: 4px; }
   #menu-container .bn-right .bn-icon { width: 44px; height: 44px; padding: 0; justify-content: center; }
@@ -485,10 +487,10 @@ body.biko-menu-open { overflow: hidden !important; }
 #aside-content .card-widget {
   border-radius: var(--r-card) !important;
   padding: 20px 24px !important;
-  border: 0 !important;
+  border:0 !important;
   overflow: hidden !important;
   margin-top: 0 !important;
-  box-shadow: 0 3px 8px 6px rgba(7, 17, 27, .05) !important;
+  box-shadow: none;
   font-family: var(--font-ui);
 }
 /* 标题：恢复正常文档流，去掉 SAO 斜面，标题与内容之间加一条分界线 */
@@ -502,35 +504,38 @@ body.biko-menu-open { overflow: hidden !important; }
   height: auto !important;
   width: auto !important;
   top: auto !important; left: auto !important;
-  font-size: 16px !important;
+  font-size: var(--ui-text-section);
   font-weight: 700;
   padding: 0 0 8px !important;
   margin: 0 0 12px !important;
-  border-bottom: 1px solid var(--light-grey, #e3e8f7) !important;
+  border-bottom:.5px solid var(--light-grey, var(--rdx-slate-4)) !important;
   font-family: inherit !important;
 }
 #aside-content .item-headline:before,
 #aside-content .item-headline:after { display: none !important; content: none !important; }
 #aside_content .card-widget .item-headline i,
 #aside-content .card-widget .item-headline i,
-#aside-content .item-headline i { color: #7e96b8 !important; }
+#aside-content .item-headline i { color: var(--rdx-slate-9) !important; }
+/* 深色侧栏卡片：--rdx-slate-a2 在深色主题是 3.5% 透明玻璃高光令牌，
+   误当文字色会让作者名/签名/公告/时钟几乎不可见；文字改用 --font-color，
+   分隔线用 --rdx-slate-a5（P0 对比度修复，与 custom.css 同口径） */
 [data-theme="dark"] #aside_content .card-widget,
 [data-theme="dark"] #aside-content .card-widget {
-  background: #141a26 !important;
-  color: rgba(255, 255, 255, .78);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .3) !important;
+  background:var(--rdx-slate-1) !important;
+  color:var(--font-color);
+  box-shadow: none;
 }
 [data-theme="dark"] #aside-content .card-widget .item-headline,
 [data-theme="dark"] #aside-content .item-headline {
-  color: rgba(255, 255, 255, .88) !important;
-  border-bottom-color: rgba(255, 255, 255, .12) !important;
+  color:var(--font-color) !important;
+  border-bottom-color:var(--rdx-slate-a5) !important;
 }
 
 /* 分类 / 标签 / 归档：链接 hover 蓝灰 */
 #aside-content .card-categories ul.card-category-list > .card-category-list-item a:hover,
 #aside-content .card-archives ul.card-archive-list > .card-archive-list-item a:hover,
 #aside-content .card-tags .card-tag-cloud a:hover {
-  color: #7e96b8 !important;
+  color: var(--rdx-slate-9) !important;
 }
 #aside-content .card-tags .card-tag-cloud a { border-radius: 6px; }
 #aside-content .card-webinfo .webinfo .webinfo-item { padding: 6px 0; }
@@ -543,18 +548,18 @@ body.biko-menu-open { overflow: hidden !important; }
   width: 40px !important;
   height: 40px !important;
   border-radius: 8px !important;
-  background: rgba(60, 60, 66, .85) !important;
-  color: #fff !important;
-  border: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .2) !important;
+  background: var(--rdx-slate-a12) !important;
+  color: var(--rdx-slate-1) !important;
+  border:none !important;
+  box-shadow: none;
   display: flex !important;
   align-items: center; justify-content: center;
-  font-size: 16px !important;
-  transition: background .25s ease, transform .15s ease !important;
+  font-size: var(--ui-text-section);
+  transition: background 250ms ease-out, transform 250ms ease-out !important;
 }
 #rightside button:hover,
 #rightside a:hover {
-  background: rgba(126, 150, 184, .95) !important;
+  background: var(--rdx-blue-a11) !important;
   transform: translateY(-2px);
 }
 #rightside button:active,
@@ -568,14 +573,14 @@ body.biko-menu-open { overflow: hidden !important; }
   to { transform: rotate(360deg); }
 }
 /* 音乐按钮：显式补 hover 特效（此前只有播放时音符旋转，无背景反馈） */
-#music-toggle { transition: background .25s ease, transform .15s ease !important; }
+#music-toggle { transition: background 250ms ease-out, transform 250ms ease-out !important; }
 #music-toggle:hover {
-  background: rgba(126, 150, 184, .95) !important;
+  background: var(--rdx-blue-a11) !important;
   transform: translateY(-2px) !important;
 }
 
 /* 齿轮面板：日/夜按钮统一显示太阳/月亮图标（配合 nav.js 的 #modeicon） */
-#rightside-config-hide #darkmode i { font-size: 16px !important; color: #fff; }
+#rightside-config-hide #darkmode i { font-size: var(--ui-text-section); color: var(--rdx-slate-1); }
 
 @media screen and (min-width: 769px) {
   #rightside {
@@ -592,14 +597,14 @@ body.biko-menu-open { overflow: hidden !important; }
     left: 72px !important; right: auto !important; bottom: 31px !important;
     width: 150px !important; height: 300px !important;
     z-index: var(--z-live2d) !important; pointer-events: none !important;
-    transition: bottom .45s cubic-bezier(.4, 0, .2, 1) !important;
+    transition: bottom 250ms cubic-bezier(.4, 0, .2, 1) !important;
   }
   #nanaly-cat-hotspot {
     position: fixed !important; z-index: var(--z-live2d-hotspot) !important;
     left: 76px !important; bottom: 40px !important;
     width: 108px !important; height: 158px !important;
-    background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer;
-    transition: bottom .45s cubic-bezier(.4, 0, .2, 1) !important;
+    background: transparent; border:0; padding: 0; margin: 0; cursor: pointer;
+    transition: bottom 250ms cubic-bezier(.4, 0, .2, 1) !important;
   }
   body.biko-music-open #live2d-widget.live2d-widget-container { bottom: 228px !important; }
   body.biko-music-open #nanaly-cat-hotspot { bottom: 238px !important; }
@@ -638,7 +643,7 @@ body.biko-menu-open { overflow: hidden !important; }
   #rightside button {
     width: 32px !important;
     height: 32px !important;
-    font-size: 12px !important;
+    font-size: var(--ui-text-sm);
   }
 
 }
@@ -648,7 +653,7 @@ body.biko-menu-open { overflow: hidden !important; }
  * ====================================================== */
 .Cuteen_DarkSky,
 .Cuteen_DarkSky::before { content: ""; position: fixed; inset: 0; z-index: var(--z-sky); }
-.Cuteen_DarkSky { background: linear-gradient(rgb(76, 63, 109), rgb(108, 98, 187), rgb(147, 177, 237)); opacity: 1; }
+.Cuteen_DarkSky { background: linear-gradient(var(--rdx-slate-11), var(--rdx-slate-10), var(--rdx-blue-7)); opacity: 1; }
 .Cuteen_DarkPlanet {
   z-index: var(--z-sky); position: fixed;
   left: -50%; top: -50%; width: 200%; height: 200%;
@@ -662,6 +667,6 @@ body.biko-menu-open { overflow: hidden !important; }
 .Cuteen_DarkPlanet::after {
   position: absolute; left: 35%; top: 40%;
   width: 9.375rem; height: 9.375rem; border-radius: 50%; content: "";
-  background: linear-gradient(rgb(254, 254, 254), rgb(255, 251, 232));
-  box-shadow: 0 0 60px rgba(255, 251, 232, .6);
+  background: linear-gradient(var(--rdx-amber-1), var(--rdx-amber-2));
+  box-shadow: none;
 }

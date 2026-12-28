@@ -3,12 +3,13 @@
   'use strict'
   if (window.__bikoShellSample) { window.__bikoShellSample.boot(); return }
   var root, drawer, trigger, previousFocus, observer, controls, observedHub, weatherObserver
+  var fpsRaf = 0, fpsFrames = 0, fpsLast = 0
   function glyph(name) { return '<i class="fas fa-' + name + '" aria-hidden="true"></i>' }
   var pageNames = { '/': '鸭喵屋', '/archives/': '随笔', '/resources/': '百宝箱', '/calendar/': '迹寻', '/galleryGroup/': '相册', '/music/': '音乐', '/anime/': '追番', '/scholar/': '研思', '/finance/': '金库' }
   // Standalone layouts keep their own navigation. Keep this list in sync with the
   // early hint in _config.butterfly.yml (inject.head).
   // /admin/ 已从公开构建排除；访问该路径会落入通用 404，仍使用灵动岛。
-  var exemptPrefixes = ['/image-editor/', '/books/', '/nanaly/']
+  var exemptPrefixes = ['/image-editor/', '/books/', '/nanaly/', '/hexo/mods/']
   var postPath = /^\/(19|20)\d{2}\/\d{2}\/\d{2}\//
   // Only used when a page has no biko-nav menu to clone (standalone workspaces).
   var destinations = [['/', '鸭喵屋', 'home'], ['/calendar/', '迹寻', 'calendar-day'], ['/archives/', '随笔', 'list'], ['/galleryGroup/', '相册', 'images'], ['/music/', '音乐', 'music'], ['/anime/', '追番', 'heartbeat'], ['/scholar/', '研思', 'book'], ['/finance/', '金库', 'wallet'], ['/resources/', '百宝箱', 'bookmark']]
@@ -133,7 +134,7 @@
     drawer.querySelector('.bss-controls').appendChild(assistant)
     var dock = document.createElement('nav')
     dock.id = 'bss-dock'; dock.setAttribute('aria-label', '桌面快捷工具')
-    dock.innerHTML = '<button type="button" data-bss-action="search" aria-label="搜索全站" title="搜索全站">' + glyph('magnifying-glass') + '</button><button type="button" data-bss-action="music" aria-label="音乐播放器" title="音乐播放器">' + glyph('music') + '</button><span></span><button type="button" data-bss-action="controls" aria-label="打开控制中心" title="控制中心">' + glyph('sliders') + '</button><button type="button" data-bss-action="top" aria-label="回到顶部" title="回到顶部" hidden>' + glyph('arrow-up') + '</button>'
+    dock.innerHTML = '<button type="button" data-bss-action="search" aria-label="搜索全站" title="搜索全站">' + glyph('magnifying-glass') + '</button><button type="button" data-bss-action="music" aria-label="音乐播放器" title="音乐播放器">' + glyph('music') + '</button><span></span><button type="button" class="bss-fps" data-bss-action="fps" aria-label="帧率显示，点击开关" title="帧率显示（点击开关）"><span class="bss-fps-n">--</span><small>FPS</small></button><button type="button" data-bss-action="controls" aria-label="打开控制中心" title="控制中心">' + glyph('sliders') + '</button><button type="button" data-bss-action="top" aria-label="回到顶部" title="回到顶部" hidden>' + glyph('arrow-up') + '</button>'
     document.body.appendChild(dock)
     trigger.addEventListener('click', function () { open('navigation') })
     root.addEventListener('click', actions); dock.addEventListener('click', actions)
@@ -181,6 +182,46 @@
     }
     if (action === 'assistant') { close(false); (document.getElementById('biko-assistant-load') || document.getElementById('nanaly-cat-hotspot'))?.click() }
     if (action === 'top') window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    if (action === 'fps') toggleFps()
+  }
+  /* 帧率显示（参考 LYX《博客魔改日记（3）》的 rAF 采样思路）：
+     集成在下功能区的 Dock 里，点击切换开关并落盘 localStorage；
+     页面隐藏或关闭外壳时停表，避免后台标签空转。 */
+  function fpsOn() { try { return localStorage.getItem('biko-fpson') !== '0' } catch (e) { return true } }
+  function fpsRender() {
+    var btn = document.querySelector('#bss-dock .bss-fps')
+    if (!btn) return
+    var on = fpsOn()
+    btn.classList.toggle('is-off', !on)
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false')
+    var num = btn.querySelector('.bss-fps-n')
+    if (num && !on) num.textContent = '--'
+    if (on) fpsStart()
+    else fpsStop()
+  }
+  function fpsStart() {
+    if (fpsRaf || !fpsOn() || !enabled() || document.hidden) return
+    fpsFrames = 0
+    fpsLast = performance.now()
+    var tick = function (now) {
+      if (!fpsOn() || !enabled() || document.hidden) { fpsStop(); return }
+      fpsFrames++
+      if (now - fpsLast >= 1000) {
+        var btn = document.querySelector('#bss-dock .bss-fps-n')
+        if (btn) btn.textContent = Math.round(fpsFrames * 1000 / (now - fpsLast))
+        fpsFrames = 0
+        fpsLast = now
+      }
+      fpsRaf = requestAnimationFrame(tick)
+    }
+    fpsRaf = requestAnimationFrame(tick)
+  }
+  function fpsStop() {
+    if (fpsRaf) { cancelAnimationFrame(fpsRaf); fpsRaf = 0 }
+  }
+  function toggleFps() {
+    try { localStorage.setItem('biko-fpson', fpsOn() ? '0' : '1') } catch (e) { /* 隐私模式忽略 */ }
+    fpsRender()
   }
   /* The old top bar already owns a weather capsule wired to /api/weather by weather.js.
      Rather than fetching a second copy (and risking two different cities), move that
@@ -245,17 +286,28 @@
     document.body.classList.toggle('biko-shell-sample', enabled())
     if (!enabled()) {
       close()
+      fpsStop()
       if (root) { root.hidden = true; var offDock = document.getElementById('bss-dock'); if (offDock) offDock.hidden = true }
       return
     }
     if (!root && !create()) return
     mountWeather()
     update()
+    fpsRender()
   }
-  window.__bikoShellSample = { boot: boot, close: close, dispose: function () { observer?.disconnect(); weatherObserver?.disconnect(); clearInterval(controls) } }
+  window.__bikoShellSample = { boot: boot, close: close, dispose: function () { observer?.disconnect(); weatherObserver?.disconnect(); clearInterval(controls); fpsStop() } }
   document.addEventListener('pjax:send', function () { close(false) })
-  window.addEventListener('pagehide', function () { close(false) })
+  window.addEventListener('pagehide', function () { close(false); fpsStop() })
+  // BFCache 恢复：清掉抽屉/滚动锁残留并重启帧率采样（pagehide 已停表）。
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return
+    close(false)
+    document.body.classList.remove('bss-open')
+    if (trigger) trigger.setAttribute('aria-expanded', 'false')
+    boot()
+  })
   document.addEventListener('pjax:complete', boot)
+  document.addEventListener('visibilitychange', function () { document.hidden ? fpsStop() : fpsStart() })
   window.addEventListener('scroll', function () {
     var up = document.querySelector('#bss-dock [data-bss-action="top"]')
     if (up) up.hidden = window.scrollY < 400

@@ -1,24 +1,14 @@
 /* ============================================================
- * Anime library (/anime/) page-specific styles - L2 layer
- * Extracted byte-for-byte from index.md inline <style>
- * Tokens (color / radius / spacing / motion / z) come from common_layout.css
+ * Biko · 追番库（/anime/）页面样式 — L2 层
+ * ------------------------------------------------------------
+ * 唯一真源：全部颜色/圆角/字号/间距引用 common_layout.css 的 BIKO_FOUNDATIONS
+ * 语义令牌（--ui-* / --status-* / --rating-* / --gate-*），明暗双主题自适应。
+ * 背景沿用全站鲸鱼星空层，本页不另铺背景图。
  * ============================================================ */
-/* 追番库页面样式 — 与本站统一设计规范 */
 
-/* 背景：不在本页自定义。全站鲸鱼星空背景统一由 custom.css 的
-   body::before（图 + blur(6px) + fixed cover）与 body::after（主题遮罩）承担，
-   本页与其它普通页面共用同一层背景，不再单独铺 body 背景图。 */
-
-/* 隐藏主题自动生成的页面标题 */
+/* ---------- 主题壳层对齐 ---------- */
 .page-title { display: none !important; }
-
-/* 全站兜底（保留修改前行为，零回归）：隐藏原生空壳 #page-header。
-   本站真顶栏是 fixed 的 .menu-container，原生 #nav 已被 custom_nav.css 隐藏。 */
 #page-header { display: none !important; }
-
-/* 追番页专用：在兜底之上再清零主题 not-top-img header 的
-   height:60px / margin-bottom:10px 残留；选择器绑定 .page.type-anime
-   （front-matter `type: anime`），作用域不超出本页。 */
 .page.type-anime #page-header {
   height: 0 !important;
   min-height: 0 !important;
@@ -33,805 +23,887 @@
   overflow: hidden !important;
 }
 .page.type-anime #page-header #page-site-info { display: none !important; }
-
-/* 去掉 article-container 默认上间距，让首屏标题落在 --layout-pad-top(84px) 基线
-   （顶栏 60 + 规范间隙 24）。 */
 .page.type-anime #article-container { margin-top: 0 !important; }
 
-/* 页面主容器：使用公共版心规范 */
+/* 页面局部语义令牌：组件层与页面层共用同一套名字 */
+.anime-page,
+.anime-modal,
+.anime-toast-stack,
+.anime-dialog {
+  --am-surface: var(--ui-surface);
+  --am-raised: var(--ui-raised);
+  --am-inset: var(--ui-inset);
+  --am-hover: var(--ui-hover);
+  --am-border: var(--ui-border);
+  --am-strong-border: var(--ui-border-strong);
+  --am-separator: var(--ui-separator);
+  --am-ink: var(--ui-ink);
+  --am-muted: var(--ui-muted);
+  --am-action: var(--ui-action);
+  --am-action-solid: var(--ui-action-solid);
+  --am-on-action: var(--ui-on-action);
+  --am-action-soft: var(--ui-action-soft);
+  --am-selection: var(--ui-selection);
+  --am-focus: var(--ui-focus);
+  --am-control-radius: var(--ui-radius-control);
+  --am-panel-radius: var(--ui-radius-panel);
+  /* 封面遮罩与浮层衬底恒为深色，保证明暗主题下白色封面文字可读 */
+  --am-scrim: rgba(0, 0, 0, 0.72);
+  --am-scrim-soft: rgba(0, 0, 0, 0.36);
+  --am-scrim-clear: rgba(0, 0, 0, 0);
+  font-family: var(--ui-font);
+}
+[hidden] { display: none !important; }
+.anime-page [hidden], .anime-modal [hidden], .anime-discover [hidden] { display: none !important; }
+
+/* ---------- 页面版心与页头 ---------- */
 .anime-page {
   max-width: var(--layout-max);
-  margin: 0 auto; /* 顶部 16px 偏移由公共类 .page-offset-fix 统一抵消 */
-  /* 顶部/左右 padding 由祖先（--layout-pad-top/pad-x）统一提供，不再叠加 */
+  margin: 0 auto;
   padding: 0 var(--layout-pad-x) var(--layout-pad-bottom);
 }
-
-/* 页面标题区 */
 .anime-page-header {
-  margin-bottom: var(--layout-gap);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.anime-heading { min-width: 0; }
+.anime-eyebrow {
+  margin: 0 0 4px;
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--am-muted);
 }
 .anime-page-header h1 {
-  margin: 0 0 4px; /* 清掉浏览器 h1 默认上 margin，保证标题首行落在规范 84px 基线 */
-  font-size: 1.6rem;
+  margin: 0;
+  font-size: var(--ui-text-display);
   font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-strong), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  line-height: 1.3;
+  color: var(--am-ink);
 }
-.anime-page-header .subtitle {
-  font-size: 0.85rem;
-  color: var(--second-font-color);
+.anime-head-summary {
+  margin: 4px 0 0;
+  font-size: var(--ui-text-body);
+  line-height: 1.6;
+  color: var(--am-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-/* 统计栏：玻璃拟态卡片（背景/模糊/边框/圆角由 .glass-card 提供） */
-.anime-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--layout-gap);
-  margin-bottom: var(--layout-gap);
-  padding: 20px 24px;
+/* ---------- 命令栏：作用域 + 搜索 ---------- */
+.anime-command { display: flex; align-items: center; gap: 8px; flex: 0 1 520px; min-width: 0; }
+.anime-search-scope {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  padding: 3px;
+  background: var(--am-inset);
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius);
 }
-.anime-stat-item { display: flex; flex-direction: column; min-width: 88px; }
-.anime-stat-value {
-  font-size: 1.6rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-strong), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.anime-search-scope button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--am-muted);
+  font: 500 var(--ui-text-body) / 1.4 var(--ui-font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 250ms ease-out, color 250ms ease-out;
 }
-.anime-stat-label {
-  font-size: 0.75rem;
-  color: var(--second-font-color);
-  margin-top: 2px;
+.anime-search-scope button:hover { color: var(--am-ink); }
+.anime-search-scope button[aria-pressed="true"] {
+  background: var(--am-surface);
+  color: var(--am-ink);
+  font-weight: 600;
 }
-
-/* 工具栏：搜索 + 筛选 */
-.anime-toolbar {
-  display: flex;
-  gap: 12px;
-  margin-bottom: var(--layout-gap);
-  align-items: center;
-  flex-wrap: wrap;
+.anime-search-wrap { position: relative; flex: 1 1 240px; min-width: 0; display: flex; align-items: center; }
+.anime-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--am-muted); pointer-events: none;
 }
-.anime-search-wrap { position: relative; flex: 1; min-width: 200px; display: flex; align-items: center; }
 .anime-search {
   flex: 1;
   width: 100%;
   min-width: 0;
-  padding: 10px 34px 10px 16px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-panel-sm);
-  color: var(--font-color);
-  font-size: 0.9rem;
+  height: 42px;
+  padding: 0 36px 0 36px;
+  background: var(--am-surface);
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius);
+  color: var(--am-ink);
+  font: 400 var(--ui-text-body) / 1.4 var(--ui-font);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 250ms ease-out, background 250ms ease-out;
 }
-.anime-search:focus { border-color: var(--accent); }
-.anime-search::placeholder { color: var(--second-font-color); }
+.anime-search::placeholder { color: var(--am-muted); }
+.anime-search:hover { border-color: var(--am-strong-border); }
+.anime-search:focus { border-color: var(--am-focus); }
+.anime-search::-webkit-search-cancel-button { display: none; }
 .anime-search-clear {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  width: 22px; height: 22px; border-radius: 50%; border: none; background: transparent;
-  color: var(--second-font-color); cursor: pointer; font-size: 1rem; line-height: 1;
-  display: flex; align-items: center; justify-content: center; transition: color 0.15s;
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: 0; border-radius: var(--ui-radius-sm);
+  background: transparent; color: var(--am-muted);
+  font-size: var(--ui-text-section); line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 250ms ease-out, color 250ms ease-out;
 }
-.anime-search-clear:hover { color: var(--font-color); }
+.anime-search-clear:hover { background: var(--am-hover); color: var(--am-ink); }
+.anime-search-clear[hidden] { display: none !important; }
 
-.anime-filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.anime-filter-btn {
-  padding: 8px 16px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-  color: var(--font-color);
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.anime-filter-btn:hover { border-color: var(--accent); }
-.anime-filter-btn.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: transparent;
-  color: var(--accent-fg);
-}
-
-/* 排序下拉 */
-.anime-sort-select {
-  padding: 8px 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-  color: var(--font-color);
-  font-size: 0.85rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.anime-sort-select:hover, .anime-sort-select:focus { border-color: var(--accent); }
-
-/* 数据迁移：导出 / 导入 JSON（M5） */
-.anime-data-tools { display: flex; gap: 8px; margin-left: auto; }
-.anime-data-btn {
-  padding: 8px 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-  color: var(--second-font-color);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.anime-data-btn:hover { color: var(--font-color); border-color: var(--accent); }
-@media (max-width: 640px) { .anime-data-tools { margin-left: 0; } .anime-data-btn { font-size: 0.75rem; padding: 6px 10px; } }
-
-/* 工具栏第二行：状态 tab + 类型 chips */
-.anime-toolbar-row {
+/* ---------- 云端同步状态栏 ---------- */
+.anime-cloud-bar {
   display: flex;
-  gap: 12px;
-  margin-bottom: var(--layout-gap);
   align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  background: var(--am-surface);
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-panel-radius);
+  font-size: var(--ui-text-body);
+  color: var(--am-muted);
 }
-.anime-status-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.anime-status-tab {
-  padding: 7px 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-  color: var(--font-color);
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: all 0.2s;
+.anime-sync-dot {
+  width: 8px; height: 8px; flex: none; border-radius: 50%;
+  background: var(--am-strong-border);
 }
-.anime-status-tab .tab-count { opacity: 0.6; margin-left: 4px; font-size: 0.75rem; }
-.anime-status-tab:hover { border-color: var(--accent); }
-.anime-status-tab.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: transparent;
-  color: var(--accent-fg);
+.anime-cloud-bar.is-connected .anime-sync-dot { background: var(--status-watching); }
+.anime-cloud-bar.is-error .anime-sync-dot { background: var(--rdx-red-9); }
+.anime-cloud-bar.is-busy .anime-sync-dot { background: var(--rdx-amber-9); }
+.anime-cloud-bar [role="status"] { flex: 1 1 auto; min-width: 0; }
+.anime-cloud-bar button {
+  min-height: 36px; padding: 0 12px;
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius);
+  background: var(--am-inset); color: var(--am-ink);
+  font: 500 var(--ui-text-body) / 1.4 var(--ui-font);
+  cursor: pointer; transition: border-color 250ms ease-out, background 250ms ease-out;
 }
-.anime-genre-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-.anime-genre-chip {
-  padding: 5px 12px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-  color: var(--second-font-color);
-  font-size: 0.78rem;
-  cursor: pointer;
-  transition: all 0.2s;
+.anime-cloud-bar button:hover { border-color: var(--am-action); background: var(--am-hover); }
+.anime-cloud-bar button:disabled { opacity: .6; cursor: not-allowed; }
+.anime-cloud-bar form {
+  flex-basis: 100%; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding-top: 10px; border-top: .5px solid var(--am-separator);
 }
-.anime-genre-chip .chip-count { opacity: 0.55; margin-left: 3px; font-size: 0.72rem; }
-.anime-genre-chip:hover { color: var(--font-color); border-color: var(--accent); }
-.anime-genre-chip.active { color: var(--accent-fg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
-.anime-genre-chip.disabled { opacity: 0.35; cursor: not-allowed; }
+.anime-cloud-bar form label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.anime-cloud-bar form input {
+  min-width: 0; flex: 0 1 240px; height: 36px; padding: 0 10px;
+  background: var(--am-surface); border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius); color: var(--am-ink); font: inherit;
+}
+.anime-cloud-bar form button { background: var(--am-action-solid); color: var(--am-on-action); border-color: transparent; }
+.anime-cloud-bar [data-cloud-conflicts] { flex-basis: 100%; }
+.anime-cloud-conflict {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; padding: 10px 12px;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-inset); font-size: var(--ui-text-body);
+}
+.anime-cloud-conflict p { flex: 1 1 240px; margin: 0; color: var(--am-ink); }
 
-/* 番剧卡片网格 */
+/* ---------- 状态标签与筛选工具条 ---------- */
+.anime-toolbar-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: .5px solid var(--am-separator);
+}
+.anime-status-tabs { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.anime-status-tabs::-webkit-scrollbar { display: none; }
+.anime-status-tab {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 16px;
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius);
+  background: var(--am-surface); color: var(--am-muted);
+  font: 500 var(--ui-text-body) / 1.4 var(--ui-font);
+  cursor: pointer; white-space: nowrap;
+  transition: background 250ms ease-out, color 250ms ease-out, border-color 250ms ease-out;
+}
+.anime-status-tab:hover { border-color: var(--am-strong-border); color: var(--am-ink); }
+.anime-status-tab.active,
+.anime-status-tab[aria-pressed="true"] {
+  background: var(--am-action-solid); border-color: transparent; color: var(--am-on-action); font-weight: 600;
+}
+.anime-status-tab .tab-count {
+  font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums;
+  padding: 1px 6px; border-radius: var(--ui-radius-pill);
+  background: var(--am-inset); color: var(--am-muted);
+}
+.anime-status-tab.active .tab-count,
+.anime-status-tab[aria-pressed="true"] .tab-count { background: var(--am-action-hover); color: var(--am-on-action); }
+
+.anime-toolbar { display: flex; align-items: flex-start; gap: 12px 18px; flex-wrap: wrap; margin-bottom: 12px; }
+.anime-genre-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 100%; min-width: 0; }
+.anime-genre-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 36px; padding: 0 12px;
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius);
+  background: var(--am-surface); color: var(--am-muted);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font);
+  cursor: pointer; white-space: nowrap;
+  transition: background 250ms ease-out, color 250ms ease-out, border-color 250ms ease-out;
+}
+.anime-genre-chip:hover { color: var(--am-ink); border-color: var(--am-strong-border); }
+.anime-genre-chip.active {
+  background: var(--am-action-soft); border-color: var(--am-action); color: var(--am-action); font-weight: 600;
+}
+.anime-genre-chip .chip-count { opacity: .75; font-variant-numeric: tabular-nums; }
+.anime-filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: 1 1 100%; }
+.anime-sort-select {
+  height: 40px; min-width: 112px; max-width: 160px; padding: 0 10px;
+  background: var(--am-surface); border: .5px solid var(--am-border);
+  border-radius: var(--am-control-radius); color: var(--am-ink);
+  font: 400 var(--ui-text-body) / 1.4 var(--ui-font);
+  cursor: pointer; outline: none;
+  transition: border-color 250ms ease-out;
+}
+.anime-sort-select:hover, .anime-sort-select:focus { border-color: var(--am-action); }
+.anime-manage { position: relative; font-size: var(--ui-text-body); }
+.anime-manage summary {
+  height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  list-style: none; padding: 0 12px; cursor: pointer;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-surface); color: var(--am-ink);
+  font: 500 var(--ui-text-body) / 1.4 var(--ui-font);
+  transition: border-color 250ms ease-out;
+}
+.anime-manage summary::-webkit-details-marker { display: none; }
+.anime-manage summary::after { content: '⌄'; color: var(--am-muted); }
+.anime-manage[open] summary::after { content: '⌃'; }
+.anime-manage summary:hover { border-color: var(--am-action); }
+.anime-manage-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: var(--z-dropdown);
+  width: 300px; max-width: calc(100vw - 32px); padding: 14px;
+  border: .5px solid var(--am-border); border-radius: var(--am-panel-radius);
+  background: var(--am-raised);
+}
+.anime-view-switch {
+  display: flex; align-items: stretch; flex: none; height: 40px; gap: 4px; padding: 3px;
+  background: var(--am-inset); border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+}
+.anime-view-btn {
+  flex: 1; min-height: 0; padding: 0 12px; white-space: nowrap;
+  border: 0; border-radius: var(--ui-radius-sm);
+  background: transparent; color: var(--am-muted);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font);
+  cursor: pointer; transition: background 250ms ease-out, color 250ms ease-out;
+}
+.anime-view-btn:hover { color: var(--am-ink); }
+.anime-view-btn.active { background: var(--am-surface); color: var(--am-ink); font-weight: 600; }
+.anime-data-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.anime-data-btn {
+  min-height: 36px; padding: 0 10px;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-surface); color: var(--am-ink);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font);
+  cursor: pointer; white-space: nowrap;
+  transition: border-color 250ms ease-out, color 250ms ease-out, background 250ms ease-out;
+}
+.anime-data-btn:hover { border-color: var(--am-action); color: var(--am-action); }
+.anime-data-btn.active { border-color: var(--am-action); background: var(--am-action-soft); color: var(--am-action); }
+.anime-data-btn:disabled { opacity: .6; cursor: progress; }
+
+/* 结果摘要条 */
+.anime-result-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  min-height: 28px; margin-bottom: 14px;
+  font-size: var(--ui-text-sm); color: var(--am-muted);
+  font-variant-numeric: tabular-nums;
+}
+.anime-result-meta:empty { display: none; }
+.anime-result-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border: .5px solid var(--am-border);
+  border-radius: var(--ui-radius-pill); background: var(--am-inset);
+  color: var(--am-ink);
+}
+.anime-result-clear {
+  border: 0; background: transparent; color: var(--am-action);
+  font: 600 var(--ui-text-sm) / 1.4 var(--ui-font); cursor: pointer; padding: 2px 4px;
+}
+.anime-result-clear:hover { text-decoration: underline; }
+
+/* ---------- 番剧网格与卡片 ---------- */
+.anime-stage { min-height: 240px; }
 .anime-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--layout-gap);
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 20px;
 }
-@media (max-width: 480px) {
-  .anime-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-}
+.anime-grid.density-compact { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+.anime-grid.density-compact .anime-card-info { padding: 10px; gap: 5px; }
+.anime-grid.density-compact .anime-card-sub,
+.anime-grid.density-compact .anime-card-quick { display: none; }
+.anime-grid[hidden], .anime-timeline[hidden] { display: none !important; }
 
-/* 番剧卡片：玻璃拟态 */
 .anime-card {
-  background: var(--card-bg);
-  border-radius: var(--layout-radius);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s, border-color 0.28s;
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(var(--layout-blur));
-  -webkit-backdrop-filter: blur(var(--layout-blur));
-  display: flex;
-  flex-direction: column;
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--am-surface);
+  border: .5px solid var(--am-border);
+  border-radius: var(--am-panel-radius);
+  overflow: hidden; cursor: pointer;
+  transition: transform 250ms ease-out, border-color 250ms ease-out, background 250ms ease-out;
 }
-.anime-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(126, 150, 184, 0.22);
-  border-color: var(--accent);
-}
-
-/* 封面包裹层 */
+.anime-card:hover { transform: translateY(-3px); border-color: var(--am-action); }
+.anime-card:focus-visible { outline: .5px solid var(--am-focus); outline-offset: 3px; }
 .anime-cover-wrap {
-  position: relative;
-  aspect-ratio: 3/4;
-  overflow: hidden;
-  background: #1e1e2e;
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  background: var(--am-inset); border-radius: var(--am-panel-radius) var(--am-panel-radius) 0 0;
 }
 .anime-card-cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-  display: block;
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 250ms ease-out;
 }
-.anime-card:hover .anime-card-cover { transform: scale(1.06); }
-/* hover 渐变遮罩 */
+.anime-card:hover .anime-card-cover { transform: scale(1.04); }
 .anime-cover-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 45%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.22s ease;
-  pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--am-scrim-soft) 0%, var(--am-scrim-clear) 55%);
+  opacity: .2; transition: opacity 250ms ease-out;
 }
-.anime-card:hover .anime-cover-overlay { opacity: 1; }
-/* 封面右上角评分角标 */
+.anime-card:hover .anime-cover-overlay, .anime-card:focus-visible .anime-cover-overlay { opacity: 1; }
 .anime-score-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 9px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--rating-gold), var(--rating-orange));
-  color: #fff;
-  font-size: 0.74rem;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-  z-index: 2;
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  padding: 3px 8px; border-radius: var(--ui-radius-pill);
+  background: var(--rating-gold); color: var(--rdx-slate-1);
+  font-size: var(--ui-text-sm); font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-/* 封面底部 hover 浮层：年份 · 类型 */
+.anime-ai-badge {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  width: 22px; height: 22px; display: grid; place-items: center;
+  border-radius: var(--ui-radius-xs);
+  background: var(--am-action-soft); color: var(--am-action);
+  font-size: var(--ui-text-sm);
+}
+.anime-card-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  padding: 8px 14px; border-radius: var(--ui-radius-pill);
+  background: var(--am-scrim); color: var(--rdx-slate-1);
+  font-size: var(--ui-text-sm); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 250ms ease-out;
+}
+.anime-card:hover .anime-card-play, .anime-card:focus-visible .anime-card-play { opacity: 1; }
 .anime-cover-footer {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 10px 12px;
-  color: #fff;
-  font-size: 0.72rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  z-index: 2;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 26px 10px 8px;
+  background: linear-gradient(to top, var(--am-scrim) 0%, var(--am-scrim-soft) 48%, var(--am-scrim-clear) 100%);
+  color: var(--rdx-slate-1); font-size: var(--ui-text-sm);
+  text-shadow: 0 1px 2px var(--am-scrim);
+  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+  font-variant-numeric: tabular-nums;
 }
-.anime-card:hover .anime-cover-footer { opacity: 1; transform: translateY(0); }
-
-.anime-card-info { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.anime-card-info { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 12px; min-width: 0; }
 .anime-card-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--font-color);
+  font-size: var(--ui-text-body); font-weight: 600; line-height: 1.45;
+  color: var(--am-ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  overflow-wrap: anywhere;
 }
-/* 状态胶囊 */
+.anime-card-sub {
+  font-size: var(--ui-text-sm); line-height: 1.5; color: var(--am-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.anime-card-sub .am-sub-sep { margin: 0 4px; opacity: .7; }
+.anime-card-status-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
 .anime-status-pill {
-  align-self: flex-start;
-  padding: 2px 10px;
-  border-radius: var(--r-control);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.5;
+  display: inline-flex; align-items: center; flex: none;
+  padding: 2px 9px; border-radius: var(--ui-radius-pill);
+  font-size: var(--ui-text-sm); font-weight: 600; line-height: 1.5;
 }
-.anime-status-pill.s-plan     { background: var(--status-plan-bg);  color: var(--status-plan); }
 .anime-status-pill.s-watching { background: var(--status-watching-bg); color: var(--status-watching); }
-.anime-status-pill.s-completed{ background: var(--status-completed-bg); color: var(--status-completed); }
-.anime-status-pill.s-dropped  { background: var(--status-dropped-bg); color: var(--status-dropped); }
-/* 类型标签 */
-.anime-genre-line { display: flex; flex-wrap: wrap; gap: 5px; }
-.anime-genre-line .anime-genre-mini {
-  padding: 1px 8px;
-  border-radius: var(--r-card);
-  font-size: 0.7rem;
-  color: var(--second-font-color);
-  background: var(--card-border, rgba(128,128,128,0.12));
+.anime-status-pill.s-completed { background: var(--status-completed-bg); color: var(--status-completed); }
+.anime-card-eps { font-size: var(--ui-text-sm); color: var(--am-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.anime-progress {
+  width: 100%; height: 4px; overflow: hidden;
+  border-radius: var(--ui-radius-pill); background: var(--am-inset);
 }
-.anime-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--second-font-color);
-  margin-top: auto;
+.anime-progress-bar {
+  height: 100%; border-radius: var(--ui-radius-pill);
+  background: linear-gradient(90deg, var(--status-watching), var(--am-action-solid));
+  transition: width 250ms ease-out;
 }
-.anime-card-score { color: var(--rating-gold); font-weight: 600; }
-/* 进度条 */
-.anime-progress { width: 100%; height: 3px; border-radius: 2px; background: rgba(128,128,128,0.18); overflow: hidden; }
-.anime-progress-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--status-watching), var(--accent)); transition: width 0.3s ease; }
+.anime-card-quick {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 32px; padding: 0 10px;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-inset); color: var(--am-ink);
+  font: 600 var(--ui-text-sm) / 1.4 var(--ui-font);
+  cursor: pointer; transition: border-color 250ms ease-out, background 250ms ease-out, color 250ms ease-out;
+}
+.anime-card-quick:hover { border-color: var(--am-action); background: var(--am-action-soft); color: var(--am-action); }
+.anime-card-quick:focus-visible { outline: .5px solid var(--am-focus); outline-offset: 2px; }
+.anime-card-quick[disabled] { opacity: .6; cursor: not-allowed; }
 
-/* 骨架屏 */
+/* ---------- 骨架屏 / 空态 / 异常态 ---------- */
+.anime-loading-note {
+  grid-column: 1 / -1; font-size: var(--ui-text-sm); color: var(--am-muted);
+}
 .anime-skeleton {
-  background: var(--card-bg);
-  border-radius: var(--layout-radius);
-  border: 1px solid var(--card-border);
-  overflow: hidden;
+  overflow: hidden; background: var(--am-surface);
+  border: .5px solid var(--am-border); border-radius: var(--am-panel-radius);
 }
-.anime-skeleton .sk-cover { aspect-ratio: 3/4; animation: skPulse 1.4s ease-in-out infinite; background: rgba(128,128,128,0.12); }
-.anime-skeleton .sk-line { height: 12px; margin: 10px 14px 0; border-radius: 6px; animation: skPulse 1.4s ease-in-out infinite; background: rgba(128,128,128,0.12); }
-.anime-skeleton .sk-line.short { width: 55%; margin-bottom: 14px; }
-@keyframes skPulse { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .anime-skeleton .sk-cover, .anime-skeleton .sk-line { animation: none; }
-}
+.anime-skeleton .sk-cover { aspect-ratio: 3 / 4; background: var(--am-inset); animation: skPulse 1.4s ease-in-out infinite; }
+.anime-skeleton .sk-line { height: 12px; margin: 10px 12px 0; border-radius: var(--ui-radius-xs); background: var(--am-inset); animation: skPulse 1.4s ease-in-out infinite; }
+.anime-skeleton .sk-line.short { width: 55%; margin-bottom: 12px; }
+@keyframes skPulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 
-/* 空状态 */
-.anime-empty {
+.anime-state {
   grid-column: 1 / -1;
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--second-font-color);
-  font-size: 0.95rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  padding: 48px 24px;
+  background: var(--am-surface); border: .5px solid var(--am-border);
+  border-radius: var(--am-panel-radius); color: var(--am-ink);
 }
-.anime-empty--error { padding: 48px 20px; }
+.anime-state--compact { padding: 28px 16px; }
+.anime-state-icon {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--am-inset); color: var(--am-muted);
+  font-size: var(--ui-text-section); font-weight: 700;
+}
+.anime-state--error .anime-state-icon { background: var(--rdx-red-a3); color: var(--rdx-red-9); }
+.anime-state-title { margin: 4px 0 0; font-size: var(--ui-text-section); font-weight: 600; line-height: 1.4; }
+.anime-state-desc { margin: 0; max-width: 460px; font-size: var(--ui-text-body); line-height: 1.65; color: var(--am-muted); }
+.anime-state-action {
+  margin-top: 8px; min-height: 40px; padding: 0 18px;
+  border: 0; border-radius: var(--am-control-radius);
+  background: var(--am-action-solid); color: var(--am-on-action);
+  font: 600 var(--ui-text-body) / 1.4 var(--ui-font); cursor: pointer;
+  transition: background 250ms ease-out;
+}
+.anime-state-action:hover { background: var(--am-action-hover); }
+.anime-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: var(--am-muted); font-size: var(--ui-text-body); }
+.anime-empty--error { padding: 36px 20px; }
 
-/* 离线缓存提示条（接口不可达但本地有缓存时，插在网格之前） */
 .anime-offline-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: var(--layout-gap, 24px);
-  padding: 12px 16px;
-  border: 1px solid var(--accent-soft, rgba(157, 180, 211, 0.14));
-  background: var(--accent-soft, rgba(157, 180, 211, 0.14));
-  border-radius: var(--r-panel-sm, 12px);
-  color: var(--second-font-color);
-  font-size: 0.88rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  grid-column: 1 / -1; margin-bottom: 14px; padding: 10px 14px;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-action-soft); color: var(--am-ink); font-size: var(--ui-text-body);
 }
-.anime-offline-banner .anime-filter-btn { flex: 0 0 auto; padding: 6px 14px; }
+.anime-offline-banner .anime-state-action { margin-top: 0; }
 
-/* 详情模态框 */
+/* ---------- 年代时间线视图（复用同一套令牌与状态胶囊） ---------- */
+.anime-timeline { display: flex; flex-direction: column; gap: 20px; }
+.am-tl-group { position: relative; padding-left: 18px; }
+.am-tl-group::before {
+  content: ''; position: absolute; left: 4px; top: 26px; bottom: 6px; width: 2px;
+  background: var(--am-separator);
+}
+.am-tl-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.am-tl-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--am-action-solid); }
+.am-tl-head h3 { margin: 0; font-size: var(--ui-text-section); font-weight: 600; color: var(--am-ink); }
+.am-tl-count { font-size: var(--ui-text-sm); color: var(--am-muted); font-variant-numeric: tabular-nums; }
+.am-tl-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.am-tl-node {
+  flex: none; width: 150px; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; background: var(--am-surface); border: .5px solid var(--am-border);
+  border-radius: var(--am-panel-radius); text-align: left;
+  transition: transform 250ms ease-out, border-color 250ms ease-out;
+}
+.am-tl-node:hover { transform: translateY(-2px); border-color: var(--am-action); }
+.am-tl-node:focus-within { border-color: var(--am-action); }
+.am-tl-open {
+  display: flex; flex-direction: column; gap: 8px; width: 100%;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-align: left; cursor: pointer;
+}
+.am-tl-open:focus-visible { outline: .5px solid var(--am-focus); outline-offset: 3px; border-radius: var(--am-control-radius); }
+.am-tl-actions { display: flex; align-items: center; gap: 6px; margin-top: auto; min-width: 0; }
+.am-tl-actions .anime-card-quick { width: 100%; }
+.am-tl-cover { display: block; aspect-ratio: 3 / 4; border-radius: var(--am-control-radius); overflow: hidden; background: var(--am-inset); }
+.am-tl-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.am-tl-info { display: flex; flex-direction: column; gap: 4px; }
+.am-tl-name { font-size: var(--ui-text-body); font-weight: 600; color: var(--am-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-tl-meta { font-size: var(--ui-text-sm); color: var(--am-muted); font-variant-numeric: tabular-nums; }
+.am-tl-status-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+.am-tl-status { flex: none; padding: 2px 9px; border-radius: var(--ui-radius-pill); font-size: var(--ui-text-sm); }
+.am-tl-eps { font-size: var(--ui-text-sm); color: var(--am-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-tl-status.s-watching { background: var(--status-watching-bg); color: var(--status-watching); }
+.am-tl-status.s-completed { background: var(--status-completed-bg); color: var(--status-completed); }
+
+/* ---------- 发现动漫 ---------- */
+.anime-discover { margin-bottom: 20px; }
+.anime-discover-hint { margin: 0 0 14px; font-size: var(--ui-text-body); color: var(--am-muted); }
+.anime-discover [role="status"] { margin-bottom: 0; }
+.anime-discover-card {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px;
+  margin-bottom: 12px; padding: 14px;
+  border: .5px solid var(--am-border); border-radius: var(--am-panel-radius);
+  background: var(--am-surface);
+}
+.anime-discover-card img {
+  width: 96px; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: var(--am-control-radius); background: var(--am-inset);
+}
+.anime-discover-card h2 { margin: 0 0 4px; font-size: var(--ui-text-section); font-weight: 600; line-height: 1.45; color: var(--am-ink); }
+.anime-discover-card p { margin: 4px 0; font-size: var(--ui-text-body); color: var(--am-ink); }
+.anime-discover-summary {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--am-muted) !important;
+}
+.anime-discover-meta { font-size: var(--ui-text-sm) !important; color: var(--am-muted) !important; font-variant-numeric: tabular-nums; }
+.anime-discover-added { color: var(--status-watching) !important; font-weight: 600; }
+.anime-discover-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.anime-discover-card label { display: inline-flex; gap: 8px; align-items: center; font-size: var(--ui-text-body); color: var(--am-muted); }
+.anime-discover-card select {
+  min-width: 96px; height: 36px; padding: 0 8px;
+  border: .5px solid var(--am-border); border-radius: var(--am-control-radius);
+  background: var(--am-inset); color: var(--am-ink); font: inherit;
+}
+.anime-discover-card button {
+  min-height: 36px; padding: 0 14px;
+  border: 0; border-radius: var(--am-control-radius);
+  background: var(--am-action-solid); color: var(--am-on-action);
+  font: 600 var(--ui-text-body) / 1.4 var(--ui-font); cursor: pointer;
+}
+.anime-discover-card button:hover { background: var(--am-action-hover); }
+.anime-discover-card button:disabled { opacity: .6; cursor: progress; }
+.anime-discover-retry { margin-left: 8px; }
+
+/* ---------- 详情弹窗 ---------- */
 .anime-modal {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: var(--z-dialog);
-  padding: 20px;
-  backdrop-filter: blur(8px);
+  position: fixed; inset: 0; z-index: var(--z-dialog);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; background: var(--am-scrim);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
 .anime-modal.active { display: flex; }
-.anime-modal-close {
-  position: absolute;
-  top: 20px; right: 24px;
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.1);
-  border: none;
-  color: #fff;
-  font-size: 24px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-.anime-modal-close:hover { background: rgba(255,255,255,0.2); }
 .anime-modal-content {
-  background: #1e1e2e;
-  border-radius: var(--layout-radius);
-  max-width: 900px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  width: 100%; max-width: 880px; max-height: min(90dvh, 900px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--ui-surface); color: var(--ui-ink);
+  border: .5px solid var(--ui-border);
+  border-radius: var(--r-panel);
+  font-family: var(--ui-font);
 }
+.anime-modal-close {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-raised); color: var(--ui-ink);
+  font-size: var(--ui-text-section); line-height: 1; cursor: pointer;
+  transition: background 250ms ease-out, border-color 250ms ease-out;
+}
+.anime-modal-close:hover { background: var(--ui-hover); border-color: var(--ui-border-strong); }
+.anime-modal-close:focus-visible { outline: .5px solid var(--ui-focus); outline-offset: 2px; }
 .anime-modal-header {
-  display: flex;
-  gap: 20px;
-  padding: 24px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px;
+  padding: 24px 24px 20px; border-bottom: .5px solid var(--ui-separator);
 }
+.am-cover-col { min-width: 0; }
 .anime-modal-cover {
-  width: 120px;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
+  display: block; width: 132px; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: var(--ui-radius-control); background: var(--ui-inset);
 }
+.am-head-info { min-width: 0; padding-right: 44px; display: flex; flex-direction: column; gap: 14px; }
 .anime-modal-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: #fff;
+  font-size: var(--ui-text-display); font-weight: 700; line-height: 1.35;
+  color: var(--ui-ink); overflow-wrap: anywhere;
 }
-.anime-modal-meta {
-  font-size: 0.85rem;
-  color: #999;
-  line-height: 1.6;
-}
-.anime-modal-body { padding: 24px; }
-.anime-modal-section { margin-bottom: 20px; }
-.anime-modal-section h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-  color: #ccc;
-}
-.anime-modal-summary {
-  font-size: 0.85rem;
-  color: #aaa;
-  line-height: 1.7;
-}
-
-/* 播放源按钮 */
-.anime-source-list {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.anime-source-btn {
-  padding: 8px 16px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 20px;
-  color: #ccc;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.anime-source-btn:hover { border-color: var(--accent); }
-.anime-source-btn.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: transparent;
-  color: #fff;
-}
-
-/* 播放器容器 */
-.anime-player {
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-.anime-player iframe,
-.anime-player video {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* ===== M3 详情弹窗增强 ===== */
-.am-head-info { flex: 1; min-width: 0; }
-.am-original { font-size: 0.82rem; color: #888; margin: 4px 0 8px; }
-.am-meta { font-size: 0.82rem; color: #9a9aa8; line-height: 1.7; margin-bottom: 12px; }
-.am-meta .am-sep { margin: 0 6px; color: #555; }
-
-.am-status-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.am-original { margin-top: 4px; font-size: var(--ui-text-body); color: var(--ui-muted); }
+.am-meta { margin-top: 8px; font-size: var(--ui-text-body); line-height: 1.7; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.am-meta .am-sep { margin: 0 6px; color: var(--ui-border-strong); }
+.am-edit-grid { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; }
+.am-edit-block { min-width: 0; }
+.am-field-label { display: block; margin-bottom: 6px; font-size: var(--ui-text-sm); font-weight: 600; color: var(--ui-muted); }
+.am-status-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .am-status-btn {
-  padding: 5px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.16);
-  background: transparent;
-  color: #bbb;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: all 0.18s;
+  min-height: 36px; padding: 0 14px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-pill);
+  background: var(--ui-inset); color: var(--ui-muted);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font); cursor: pointer;
+  transition: background 250ms ease-out, color 250ms ease-out, border-color 250ms ease-out;
 }
-.am-status-btn:hover { border-color: var(--accent); color: #fff; }
-.am-status-btn.active.plan      { background: var(--status-plan-bg); color: #60a5fa; border-color: var(--status-plan); }
-.am-status-btn.active.watching  { background: var(--status-watching-bg); color: #4ade80; border-color: var(--status-watching); }
-.am-status-btn.active.completed{ background: var(--status-completed-bg); color: #a78bfa; border-color: var(--status-completed); }
-.am-status-btn.active.dropped  { background: var(--status-dropped-bg); color: #a1a1aa; border-color: var(--status-dropped); }
-
+.am-status-btn:hover { border-color: var(--ui-action); color: var(--ui-ink); }
+.am-status-btn.active {
+  border-color: transparent; background: var(--ui-action-solid);
+  color: var(--ui-on-action); font-weight: 600;
+}
 .am-score-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.am-score-label { font-size: 0.8rem; color: #999; margin-right: 6px; }
+.am-score-label { font-size: var(--ui-text-sm); color: var(--ui-muted); margin-right: 6px; }
+#modalScoreRow { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; flex: 1; min-width: 0; }
 .am-score-btn {
-  min-width: 28px; height: 28px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: transparent;
-  color: #aaa;
-  font-size: 0.74rem;
-  cursor: pointer;
-  transition: all 0.15s;
+  min-width: 28px; height: 32px; padding: 0 2px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-xs);
+  background: var(--ui-inset); color: var(--ui-muted);
+  font: 500 var(--ui-text-sm) / 1 var(--ui-font); cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 250ms ease-out, background 250ms ease-out, color 250ms ease-out;
 }
-.am-score-btn:hover { border-color: var(--rating-gold); color: #fbbf24; }
-.am-score-btn.active { background: linear-gradient(135deg, var(--rating-gold), var(--rating-orange)); color: #fff; border-color: transparent; font-weight: 700; }
+.am-score-btn:hover { border-color: var(--rating-gold); color: var(--ui-ink); }
+.am-score-btn.active { background: var(--rating-gold); border-color: transparent; color: var(--rdx-slate-1); font-weight: 700; }
+.am-eps-row { padding-top: 2px; }
+.am-eps-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.am-eps-label { font-size: var(--ui-text-sm); font-weight: 600; color: var(--ui-muted); }
+.am-eps-count { display: inline-flex; align-items: center; gap: 8px; font-size: var(--ui-text-body); color: var(--ui-ink); font-variant-numeric: tabular-nums; }
+.am-eps-count b { font-size: var(--ui-text-section); color: var(--ui-ink); }
+.am-eps-total { color: var(--ui-muted); font-size: var(--ui-text-sm); }
+.am-eps-step {
+  width: 32px; height: 32px; border-radius: var(--ui-radius-control);
+  border: .5px solid var(--ui-border); background: var(--ui-inset);
+  color: var(--ui-ink); cursor: pointer; font-size: var(--ui-text-section); line-height: 1;
+  transition: border-color 250ms ease-out, background 250ms ease-out;
+}
+.am-eps-step:hover { border-color: var(--ui-action); background: var(--ui-hover); }
+.am-eps-step:disabled { opacity: .5; cursor: not-allowed; }
+.am-eps-progress { height: 6px; }
+.am-eps-hint { font-size: var(--ui-text-sm); color: var(--ui-muted); }
+.am-eps-done {
+  margin-top: 10px; min-height: 36px; width: 100%; padding: 0 12px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-action-soft); color: var(--ui-action);
+  cursor: pointer; font: 600 var(--ui-text-sm) / 1.4 var(--ui-font);
+  transition: background 250ms ease-out, border-color 250ms ease-out;
+}
+.am-eps-done:hover { border-color: var(--ui-action); background: var(--ui-hover); }
 
-.am-genre-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.anime-modal-body { padding: 20px 24px 24px; }
+.anime-modal-section + .anime-modal-section { border-top: .5px solid var(--ui-separator); padding-top: 18px; margin-top: 18px; }
+.anime-modal-section h3 { margin: 0 0 10px; font-size: var(--ui-text-body); font-weight: 600; color: var(--ui-ink); }
+.anime-modal-summary { font-size: var(--ui-text-body); line-height: 1.75; color: var(--ui-ink); }
+.am-genre-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .am-genre-chip {
-  padding: 3px 11px; border-radius: 12px;
-  background: var(--accent-soft); color: var(--accent-strong);
-  font-size: 0.75rem;
+  padding: 3px 10px; border-radius: var(--ui-radius-pill);
+  background: var(--ui-inset); color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
 }
-
-/* 外链矩阵 */
 .am-link-grid { display: flex; gap: 8px; flex-wrap: wrap; }
 .am-link-btn {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 15px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.14);
-  color: #ddd;
-  font-size: 0.82rem;
-  text-decoration: none;
-  transition: all 0.18s;
+  min-height: 38px; padding: 0 14px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-inset); color: var(--ui-ink);
+  font-size: var(--ui-text-body); text-decoration: none;
+  transition: border-color 250ms ease-out, background 250ms ease-out;
 }
-.am-link-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-.am-link-btn.bili { color: #9ecbff; }
-.am-link-btn.bgm  { color: #d6b3ff; }
+.am-link-btn:hover { border-color: var(--ui-action); background: var(--ui-hover); }
+.am-link-btn.bili { color: var(--rdx-blue-11); }
+.am-link-btn.bgm { color: var(--ui-muted); }
+.anime-modal-empty { font-size: var(--ui-text-body); color: var(--ui-muted); }
 
-/* 本地面板 */
-.am-local-panel { margin-top: 12px; padding: 14px; border-radius: 12px; background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.18); }
-.am-local-tip { font-size: 0.76rem; color: #86efac; margin-bottom: 10px; line-height: 1.6; }
+/* 本地播放面板 */
+.am-local-panel {
+  margin-top: 10px; padding: 14px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-inset);
+}
+.am-local-tip { font-size: var(--ui-text-sm); color: var(--ui-muted); margin-bottom: 10px; line-height: 1.6; }
 .am-local-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .am-local-btn {
-  padding: 7px 14px; border-radius: 18px; border: none;
-  background: #16a34a; color: #fff; font-size: 0.8rem; cursor: pointer;
-  transition: filter 0.15s;
+  min-height: 36px; padding: 0 14px;
+  border: 0; border-radius: var(--ui-radius-control);
+  background: var(--ui-action-solid); color: var(--ui-on-action);
+  font: 600 var(--ui-text-sm) / 1.4 var(--ui-font); cursor: pointer;
 }
-.am-local-btn:hover { filter: brightness(1.1); }
-.am-local-btn.ghost { background: rgba(255,255,255,0.08); color: #ccc; }
+.am-local-btn:hover { background: var(--ui-action-hover); }
+.am-local-btn.ghost { border: .5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); }
+.am-local-btn.ghost:hover { background: var(--ui-hover); }
 .am-url-row { display: flex; gap: 8px; margin-bottom: 10px; }
 .am-url-row input {
-  flex: 1; padding: 8px 12px; border-radius: 8px;
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.14);
-  color: #eee; font-size: 0.8rem;
+  flex: 1; min-width: 0; height: 36px; padding: 0 10px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-xs);
+  background: var(--ui-surface); color: var(--ui-ink); font: 400 var(--ui-text-sm) / 1.4 var(--ui-font);
 }
 .am-dropzone {
-  border: 1.5px dashed rgba(255,255,255,0.25);
-  border-radius: 10px; padding: 14px;
-  text-align: center; color: #999; font-size: 0.78rem;
-  margin-top: 8px; cursor: pointer;
+  border: .5px dashed var(--ui-border-strong); border-radius: var(--ui-radius-control);
+  padding: 14px; text-align: center; color: var(--ui-muted); font-size: var(--ui-text-sm); cursor: pointer;
 }
-.am-dropzone.dragover { border-color: #22c55e; color: #86efac; background: rgba(34,197,94,0.08); }
-.am-resume-row { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
-.am-resume-btn { padding: 8px 16px; border-radius: 18px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; font-size:0.82rem; cursor:pointer; }
-.am-restart-btn { padding: 8px 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #ccc; font-size: 0.8rem; cursor: pointer; }
+.am-dropzone.dragover { border-color: var(--ui-action); background: var(--ui-selection); color: var(--ui-ink); }
+.am-resume-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.am-resume-btn {
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--ui-radius-pill);
+  background: var(--ui-action-solid); color: var(--ui-on-action);
+  font: 600 var(--ui-text-body) / 1.4 var(--ui-font); cursor: pointer;
+}
+.am-restart-btn {
+  min-height: 36px; padding: 0 12px; border: .5px solid var(--ui-border);
+  border-radius: var(--ui-radius-pill); background: var(--ui-surface); color: var(--ui-ink);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font); cursor: pointer;
+}
 .am-ep-nav { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
-.am-ep-chip { flex-shrink: 0; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,0.08); color: #bbb; font-size: 0.74rem; cursor: pointer; }
-.am-ep-chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; }
-.am-svc-down { font-size: 0.78rem; color: #fbbf24; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); padding: 10px 14px; border-radius: 10px; margin-top: 10px; line-height: 1.6; }
-
-@media (max-width: 640px) {
-  .anime-modal-header { flex-direction: column; }
-  .anime-modal-cover { width: 110px; align-self: center; }
+.am-ep-chip { flex: none; padding: 4px 12px; border-radius: var(--ui-radius-pill); background: var(--ui-surface); color: var(--ui-muted); font-size: var(--ui-text-sm); cursor: pointer; }
+.am-ep-chip.active { background: var(--ui-action-solid); color: var(--ui-on-action); }
+.anime-player { width: 100%; aspect-ratio: 16 / 9; background: var(--ui-inset); border-radius: var(--ui-radius-control); overflow: hidden; margin-top: 12px; }
+.anime-player iframe, .anime-player video { width: 100%; height: 100%; border: 0; }
+.am-svc-down {
+  font-size: var(--ui-text-sm); color: var(--ui-ink);
+  background: var(--rdx-amber-a3); border: .5px solid var(--rdx-amber-a6);
+  padding: 10px 12px; border-radius: var(--ui-radius-control); margin-top: 10px; line-height: 1.6;
 }
 
-/* M5 可选 L1 门控遮罩：视觉语言对齐相册解密门（source/css/gallery_gate.css） */
-.anime-gate[hidden] { display: none; }
+/* ---------- 口令门（对齐相册解密门视觉语言） ---------- */
 .anime-gate {
   position: fixed; top: calc(var(--layout-nav-h) + 1px); right: 0; bottom: 0; left: 0;
   z-index: var(--z-overlay, 100);
   display: grid; place-items: center; padding: 24px;
   overflow: auto; overscroll-behavior: contain;
-  color: #e9edf3;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background-color: #0d1018;
+  color: var(--rdx-slate-3); font-family: var(--ui-font);
+  background-color: var(--rdx-slate-12);
   background-image:
-    radial-gradient(760px 420px at 18% 8%, rgba(157, 180, 211, 0.16), transparent 62%),
-    radial-gradient(680px 420px at 86% 92%, rgba(126, 150, 184, 0.14), transparent 60%),
-    linear-gradient(135deg, #1a2230 0%, #26324a 55%, #32405e 100%);
-  transition: opacity var(--t-slow) ease, visibility var(--t-slow) ease;
+    radial-gradient(760px 420px at 18% 8%, var(--rdx-blue-a4), transparent 62%),
+    radial-gradient(680px 420px at 86% 92%, var(--rdx-blue-a3), transparent 60%),
+    linear-gradient(135deg, var(--rdx-slate-12) 0%, var(--rdx-blue-12) 55%, var(--rdx-blue-12) 100%);
+  transition: opacity 250ms ease-out, visibility 250ms ease-out;
 }
 .anime-gate.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
 .anime-gate-box {
   width: min(92vw, var(--gate-panel-w)); padding: clamp(28px, 5vw, 42px);
-  text-align: center;
-  border: 1px solid var(--gate-line);
-  border-radius: var(--gate-radius);
-  background: var(--gate-panel-bg);
-  box-shadow: 0 30px 90px rgba(6, 10, 18, 0.55);
+  text-align: center; border: .5px solid var(--gate-line);
+  border-radius: var(--gate-radius); background: var(--gate-panel-bg);
   -webkit-backdrop-filter: blur(var(--gate-blur)) saturate(120%);
   backdrop-filter: blur(var(--gate-blur)) saturate(120%);
 }
 .anime-gate-emblem {
   display: grid; place-items: center;
   width: 56px; height: 56px; margin: 0 auto 18px;
-  border: 1px solid rgba(157, 180, 211, 0.32);
-  border-radius: 18px;
-  background: rgba(157, 180, 211, 0.12);
-  color: #c9d8ec; font-size: 1.35rem;
+  border: .5px solid var(--rdx-blue-a6); border-radius: 999px;
+  background: var(--rdx-blue-a4); color: var(--rdx-slate-6);
 }
 .anime-gate-eyebrow {
-  margin: 0 0 12px; color: #9db4d3;
-  font-size: 0.74rem; font-weight: 750; letter-spacing: 0.22em; text-transform: uppercase;
+  margin: 0 0 12px; color: var(--rdx-slate-8);
+  font-size: var(--ui-text-sm); font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
 }
-.anime-gate-title { margin: 0; color: #fff; font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 700; }
-.anime-gate-hint { margin: 14px auto 0; color: rgba(233, 237, 243, 0.72); font-size: 0.9rem; line-height: 1.7; }
+.anime-gate-title { margin: 0; color: var(--ui-ink); font-size: var(--ui-text-display); font-weight: 700; }
+.anime-gate-hint { margin: 14px auto 0; color: var(--rdx-slate-a2); font-size: var(--ui-text-body); line-height: 1.7; }
 .anime-gate-form { display: grid; gap: 12px; margin-top: 20px; }
 .anime-gate-box input {
-  width: 100%; height: var(--control-h); text-align: center;
-  border: 1px solid rgba(157, 180, 211, 0.3); border-radius: 14px; outline: none;
-  background: rgba(255, 255, 255, 0.07); color: #fff; font: inherit; caret-color: #9db4d3;
+  width: 100%; height: var(--control-h, 42px); text-align: center;
+  border: .5px solid var(--rdx-blue-a5); border-radius: 999px; outline: none;
+  background: var(--rdx-slate-a2); color: var(--rdx-slate-1); font: inherit; caret-color: var(--rdx-slate-8);
   -webkit-text-security: disc; text-security: disc;
-  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  transition: border-color 250ms ease-out;
 }
-.anime-gate-box input::placeholder { color: rgba(233, 237, 243, 0.42); }
-.anime-gate-box input:focus { border-color: rgba(157, 180, 211, 0.85); box-shadow: 0 0 0 4px rgba(126, 150, 184, 0.18); }
+.anime-gate-box input::placeholder { color: var(--rdx-slate-a2); }
+.anime-gate-box input:focus { border-color: var(--rdx-blue-a10); }
 .anime-gate-box button {
-  width: 100%; height: var(--control-h); border: 0; border-radius: 14px;
-  color: #fff; font: inherit; font-weight: 750; cursor: pointer;
+  width: 100%; height: var(--control-h, 42px); border: 0; border-radius: 999px;
+  color: var(--rdx-slate-1); font: inherit; font-weight: 700; cursor: pointer;
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  box-shadow: 0 12px 30px rgba(126, 150, 184, 0.32);
 }
-.anime-gate-err { min-height: 1.4em; margin: 2px 0 0; color: #f0a8a8; font-size: 0.86rem; }
-.anime-gate-back { display: inline-block; margin-top: 16px; color: rgba(233, 237, 243, 0.66); font-size: 0.86rem; text-decoration: none; }
-.anime-gate-back:hover, .anime-gate-back:focus-visible { color: #fff; }
-.anime-gate-box.is-shaking { animation: anime-gate-shake var(--t-slow) ease; }
-@media (max-width: 768px) {
-  .anime-gate {
-    top: var(--layout-nav-h);
-    padding: 16px;
-    align-items: safe center;
-  }
-  .anime-gate-box {
-    width: min(100%, var(--gate-panel-w));
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 24px 20px;
-  }
-  .anime-gate-box input { font-size: 16px; }
-}
+.anime-gate-box button:disabled { opacity: .7; cursor: progress; }
+.anime-gate-err { min-height: 1.4em; margin: 2px 0 0; color: var(--rdx-red-7); font-size: var(--ui-text-body); }
+.anime-gate-back { display: inline-block; margin-top: 16px; color: var(--rdx-slate-a2); font-size: var(--ui-text-body); text-decoration: none; }
+.anime-gate-back:hover, .anime-gate-back:focus-visible { color: var(--rdx-slate-1); }
+.anime-gate-box.is-shaking { animation: anime-gate-shake 250ms ease; }
 @keyframes anime-gate-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-7px); }
   75% { transform: translateX(7px); }
 }
+
+/* ---------- 反馈组件：toast 与确认弹层 ---------- */
+.anime-toast-stack {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-modal, 99999);
+  display: flex; flex-direction: column; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.anime-toast {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-raised); color: var(--ui-ink);
+  font: 500 var(--ui-text-body) / 1.5 var(--ui-font);
+  pointer-events: auto;
+}
+.anime-toast--success { border-color: var(--status-watching); }
+.anime-toast--error { border-color: var(--rdx-red-9); }
+.anime-toast.is-leaving { opacity: 0; transition: opacity 250ms ease-out; }
+.anime-toast-text { flex: 1; min-width: 0; }
+.anime-toast-action {
+  flex: none; border: 0; background: transparent; color: var(--ui-action);
+  font: 600 var(--ui-text-body) / 1.4 var(--ui-font); cursor: pointer;
+}
+.anime-toast-close {
+  flex: none; width: 24px; height: 24px; border: 0; border-radius: var(--ui-radius-xs);
+  background: transparent; color: var(--ui-muted); font-size: var(--ui-text-section); cursor: pointer;
+}
+.anime-toast-close:hover { background: var(--ui-hover); color: var(--ui-ink); }
+.anime-dialog {
+  position: fixed; inset: 0; z-index: var(--z-modal, 99999);
+  display: grid; place-items: center; padding: 20px;
+  background: var(--am-scrim); backdrop-filter: blur(6px);
+}
+.anime-dialog-box {
+  width: min(420px, 100%); padding: 20px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-panel);
+  background: var(--ui-surface); color: var(--ui-ink);
+}
+.anime-dialog-title { margin: 0 0 8px; font-size: var(--ui-text-section); font-weight: 600; }
+.anime-dialog-message { margin: 0 0 14px; font-size: var(--ui-text-body); line-height: 1.65; color: var(--ui-muted); }
+.anime-dialog-input {
+  width: 100%; height: 40px; padding: 0 12px; margin-bottom: 14px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-inset); color: var(--ui-ink); font: inherit;
+}
+.anime-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.anime-dialog-btn {
+  min-height: 40px; padding: 0 16px;
+  border: .5px solid var(--ui-border); border-radius: var(--ui-radius-control);
+  background: var(--ui-inset); color: var(--ui-ink);
+  font: 500 var(--ui-text-body) / 1.4 var(--ui-font); cursor: pointer;
+}
+.anime-dialog-btn.primary { border: 0; background: var(--ui-action-solid); color: var(--ui-on-action); font-weight: 600; }
+.anime-dialog-btn:hover { border-color: var(--ui-action); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .anime-page { padding-inline: 24px; }
+  .anime-command { flex: 1 1 100%; }
+  .am-edit-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .anime-page { padding-inline: 16px; }
+  .anime-page-header { align-items: stretch; gap: 12px; margin-bottom: 14px; }
+  .anime-command { flex-direction: column; align-items: stretch; }
+  .anime-search-scope { width: 100%; }
+  .anime-search-scope button { flex: 1; min-height: 40px; }
+  .anime-toolbar { gap: 10px; }
+  .anime-genre-chips { flex: 1 1 100%; }
+  .anime-filter-controls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .anime-filter-controls select { width: 100%; max-width: none; min-width: 0; font-size: var(--ui-text-sm); }
+  .anime-view-switch { width: 100%; }
+  .anime-manage summary { width: 100%; padding: 0 8px; font-size: var(--ui-text-sm); }
+  .anime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .anime-grid.density-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .anime-card-info { padding: 10px; gap: 5px; }
+  .anime-card-play { display: none; }
+  .anime-cover-footer { padding: 16px 8px 6px; }
+  .anime-discover-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .anime-discover-card img { width: 76px; }
+  .anime-discover-card h2 { font-size: var(--ui-text-body); }
+  .anime-discover-actions { flex-direction: column; align-items: stretch; }
+  .anime-discover-card select, .anime-discover-card button { width: 100%; }
+  .anime-modal { align-items: flex-start; padding: 12px; }
+  .anime-modal-content { max-height: calc(100dvh - 24px); border-radius: var(--ui-radius-panel); }
+  .anime-modal-header { grid-template-columns: 1fr; gap: 14px; padding: 20px 16px 16px; }
+  .anime-modal-cover { width: 96px; }
+  .am-head-info { padding-right: 44px; }
+  .anime-modal-title { font-size: var(--ui-text-section); }
+  #modalScoreRow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .am-eps-count { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; text-align: center; }
+  .am-eps-count b { grid-column: 2; grid-row: 1; }
+  .am-eps-total { grid-column: 1 / -1; grid-row: 2; white-space: nowrap; }
+  .am-eps-step:first-child { grid-column: 1; grid-row: 1; }
+  .am-eps-step:last-child { grid-column: 3; grid-row: 1; }
+  .am-link-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .am-link-btn { justify-content: center; }
+  .anime-modal-body { padding: 16px; }
+  .anime-toast-stack { left: 16px; right: 16px; width: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .anime-gate { transition: none; }
-  .anime-gate-box.is-shaking { animation: none; }
+  .anime-skeleton .sk-cover, .anime-skeleton .sk-line,
+  .anime-gate-box.is-shaking, .anime-card, .anime-card-cover,
+  .anime-card:hover .anime-card-cover, .anime-card:hover, .anime-toast.is-leaving { animation: none; transition: none; transform: none; }
 }
-
-/* ============================================================
- * P0 增强：卡片副信息 / AI 徽标 / 总览面板 / 视图切换 /
- *          2D 年代时间线 / 紧凑密度 / 详情集数进度编辑
- * 主页面颜色一律走令牌（明暗双主题自适应）；详情弹窗内部沿用既有深色结构。
- * ============================================================ */
-
-/* hidden 守卫：显式 display 规则不能覆盖 [hidden] 属性 */
-#animeGrid[hidden], #animeTimeline[hidden] { display: none !important; }
-
-/* 卡片副信息行（年份 · 制作方） */
-.anime-card-sub {
-  font-size: 0.72rem;
-  color: var(--second-font-color);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.anime-card-sub .am-sub-sep { margin: 0 5px; opacity: 0.6; }
-.anime-ai-badge {
-  position: absolute; top: 10px; left: 10px;
-  width: 22px; height: 22px; display: grid; place-items: center;
-  font-size: 0.72rem; border-radius: var(--r-card);
-  background: var(--accent-soft); color: var(--accent-strong);
-  z-index: 2;
-}
-
-/* 网格 / 时间线视图切换 */
-.anime-view-switch {
-  display: inline-flex; gap: 4px; padding: 3px;
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  border-radius: var(--r-pill);
-}
-.anime-view-btn {
-  padding: 5px 13px; border: none; background: transparent;
-  color: var(--second-font-color); font-size: 0.8rem;
-  cursor: pointer; border-radius: var(--r-pill); transition: all 0.18s;
-}
-.anime-view-btn:hover { color: var(--font-color); }
-.anime-view-btn.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: var(--accent-fg); font-weight: 600;
-}
-.anime-data-btn.active { color: var(--accent-strong); border-color: var(--accent); }
-
-/* 紧凑密度 */
-.anime-grid.density-compact { gap: 14px; }
-.anime-grid.density-compact .anime-card-info { padding: 9px 11px; gap: 5px; }
-@media (max-width: 480px) { .anime-grid.density-compact { gap: 10px; } }
-
-/* 个人总览面板 */
-.anime-overview {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-panel);
-  backdrop-filter: blur(var(--layout-blur));
-  -webkit-backdrop-filter: blur(var(--layout-blur));
-  margin-bottom: var(--layout-gap);
-  padding: 18px 20px;
-}
-.am-ov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.am-ov-block { min-width: 0; }
-.am-ov-title { font-size: 0.78rem; color: var(--second-font-color); margin-bottom: 8px; }
-.am-ov-num { font-size: 1.4rem; font-weight: 700; color: var(--font-color); }
-.am-ov-num span { font-size: 0.78rem; font-weight: 500; color: var(--second-font-color); }
-.am-ov-sub { font-size: 0.74rem; color: var(--second-font-color); margin-top: 4px; }
-.am-ov-stack {
-  display: flex; height: 10px; gap: 2px;
-  border-radius: var(--r-card); overflow: hidden;
-  background: var(--card-border, rgba(128, 128, 128, 0.15));
-}
-.am-ov-seg { min-width: 3px; }
-.am-ov-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.am-ov-lg { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--second-font-color); }
-.am-ov-lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.am-ov-recent { display: flex; flex-direction: column; gap: 6px; }
-.am-ov-recent-row {
-  display: flex; align-items: center; gap: 8px;
-  background: transparent; border: none; text-align: left;
-  padding: 4px 6px; border-radius: var(--r-card); cursor: pointer; transition: background 0.15s;
-}
-.am-ov-recent-row:hover { background: var(--accent-soft); }
-.am-ov-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--status-plan); }
-.am-ov-dot.s-watching { background: var(--status-watching); }
-.am-ov-dot.s-completed { background: var(--status-completed); }
-.am-ov-dot.s-dropped { background: var(--status-dropped); }
-.am-ov-recent-name { flex: 1; min-width: 0; font-size: 0.78rem; color: var(--font-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.am-ov-recent-meta { font-size: 0.7rem; color: var(--second-font-color); }
-.am-ov-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.am-ov-tag {
-  padding: 4px 11px; border-radius: var(--r-pill);
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  color: var(--font-color); font-size: 0.74rem; cursor: pointer; transition: all 0.15s;
-}
-.am-ov-tag em { font-style: normal; opacity: 0.6; margin-left: 4px; font-size: 0.68rem; }
-.am-ov-tag:hover { border-color: var(--accent); color: var(--accent-strong); }
-@media (max-width: 900px) { .am-ov-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-@media (max-width: 480px) { .anime-overview { padding: 14px; } .am-ov-grid { grid-template-columns: 1fr; } }
-
-/* 2D 年代时间线 */
-.anime-timeline { display: flex; flex-direction: column; gap: var(--layout-gap); }
-.am-tl-group { position: relative; padding-left: 18px; }
-.am-tl-group::before {
-  content: ''; position: absolute; left: 4px; top: 26px; bottom: 6px; width: 2px;
-  background: var(--card-border, rgba(128, 128, 128, 0.18)); border-radius: 2px;
-}
-.am-tl-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.am-tl-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-.am-tl-head h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--font-color); }
-.am-tl-count { font-size: 0.74rem; color: var(--second-font-color); }
-.am-tl-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
-.am-tl-node {
-  flex-shrink: 0; width: 150px; display: flex; flex-direction: column; gap: 8px;
-  padding: 10px; background: var(--card-bg); border: 1px solid var(--card-border);
-  border-radius: var(--r-panel-sm); text-align: left; cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-.am-tl-node:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
-.am-tl-cover { display: block; aspect-ratio: 3/4; border-radius: var(--r-card); overflow: hidden; background: #1e1e2e; }
-.am-tl-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.am-tl-info { display: flex; flex-direction: column; gap: 3px; }
-.am-tl-name { font-size: 0.82rem; font-weight: 600; color: var(--font-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.am-tl-meta { font-size: 0.7rem; color: var(--second-font-color); }
-.am-tl-status { align-self: flex-start; padding: 1px 9px; border-radius: var(--r-control); font-size: 0.7rem; }
-.am-tl-status.s-plan { background: var(--status-plan-bg); color: var(--status-plan); }
-.am-tl-status.s-watching { background: var(--status-watching-bg); color: var(--status-watching); }
-.am-tl-status.s-completed { background: var(--status-completed-bg); color: var(--status-completed); }
-.am-tl-status.s-dropped { background: var(--status-dropped-bg); color: var(--status-dropped); }
-
-/* 详情弹窗：集数进度编辑（弹窗整体为深色结构，文字色沿用弹窗体系） */
-.am-eps-row { margin-top: 12px; }
-.am-eps-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.am-eps-label { font-size: 0.8rem; color: #999; }
-.am-eps-count { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #ddd; }
-.am-eps-count b { font-size: 0.95rem; color: #fff; }
-.am-eps-total { color: #888; font-size: 0.76rem; }
-.am-eps-step {
-  width: 26px; height: 26px; border-radius: var(--r-card);
-  border: 1px solid rgba(255, 255, 255, 0.16); background: transparent;
-  color: #ddd; cursor: pointer; font-size: 1rem; line-height: 1; transition: all 0.15s;
-}
-.am-eps-step:hover { border-color: var(--accent); color: #fff; }
-.am-eps-progress { margin-top: 4px; height: 5px; }
-.am-eps-hint { font-size: 0.78rem; color: #888; }
-.am-eps-done {
-  margin-top: 8px; width: 100%;
-  padding: 7px 10px; border-radius: var(--r-card);
-  border: 1px solid rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.10);
-  color: #c4b0ff; cursor: pointer; font-size: 0.8rem; transition: all 0.15s;
-}
-.am-eps-done:hover { border-color: var(--accent); color: #fff; background: rgba(167, 139, 250, 0.18); }

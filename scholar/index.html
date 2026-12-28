@@ -26,7 +26,7 @@
   <script defer src="/js/custom/adaptive-tools.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>答学 - 学术工作台</title>
+  <title>研思 · 只读门户</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230F766E' stroke='%230F766E' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%230F766E'/></svg>">
   <link rel="stylesheet" href="/css/academic-workbench/style.css?reader=2.2">
   <link rel="stylesheet" href="/css/academic-workbench/reader.css?paper=1">
@@ -70,8 +70,8 @@
         </svg>
       </div>
       <div class="brand-text">
-        <div class="brand-title">学术工作台</div>
-        <div class="brand-sub" id="brandSub">你的研究领域</div>
+        <div class="brand-title">研思</div>
+        <div class="brand-sub" id="brandSub">只读门户</div>
       </div>
     </div>
 
@@ -103,33 +103,14 @@
         </button>
       </div>
       <div class="nav-group">
-        <div class="nav-group-label">情报 · 日报</div>
-        <button class="nav-item" data-panel="frontier">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity="0.55"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
-          <span>前沿瞭望</span>
-          <span class="nav-badge" id="navFrontierBadge" style="display:none;">0</span>
-        </button>
-        <button class="nav-item" data-panel="hotspots">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v3H4z"/><path d="M4 9h10v11H4z"/><path d="M16 9h4v11h-4z"/><line x1="7" y1="12.5" x2="11" y2="12.5"/><line x1="7" y1="16" x2="11" y2="16"/></svg>
-          <span>热点日报</span>
-          <span class="nav-badge" id="navHotspotBadge" style="display:none;">0</span>
-        </button>
-        <button class="nav-item" data-panel="weekly">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>科技周报</span>
-          <span class="nav-badge" id="navWeeklyBadge" style="display:none;">0</span>
-        </button>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-label">资源</div>
-        <button class="nav-item" data-panel="summaries">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          <span>摘要卡片</span>
-          <span class="nav-badge" id="navSummaryBadge" style="display:none;">0</span>
+        <div class="nav-group-label">记录 · 资源</div>
+        <button class="nav-item" data-panel="journal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="21"/><line x1="6" y1="8" x2="18" y2="8"/><line x1="6" y1="14" x2="15" y2="14"/><circle cx="6" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <span>研究日志</span>
         </button>
         <button class="nav-item" data-panel="sections">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span>文件夹</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>文献分类</span>
         </button>
       </div>
     </nav>
@@ -159,7 +140,7 @@
     <!-- 顶部状态栏 -->
     <header class="topbar">
       <div class="topbar-left">
-        <p class="bss-eyebrow">Scholar · 研思</p>
+        <p class="bss-eyebrow">研思</p>
         <h1 class="panel-title" id="panelTitle">概览</h1>
         <span class="topbar-date" id="panelDate"></span>
       </div>
@@ -170,10 +151,6 @@
         <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button class="btn-refresh" id="refreshBtn" aria-label="更新资讯" title="更新资讯">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span>更新资讯</span>
         </button>
       </div>
     </header>
@@ -230,7 +207,6 @@
               <div class="grad-compact-hint">需发表 2 篇 C 刊</div>
             </div>
             <div class="grad-compact-bottom">
-              <button class="graduation-add-btn" id="pubAddBtn">+ 登记论文</button>
               <div class="pub-list" id="pubList"></div>
             </div>
           </div>
@@ -238,12 +214,12 @@
 
         <div class="grid-3">
           <div class="card stat-card">
-            <div class="stat-num" id="statFiles">0</div>
-            <div class="stat-label">文件总数</div>
+            <div class="stat-num" id="statTodos">0</div>
+            <div class="stat-label">未完成待办</div>
           </div>
           <div class="card stat-card">
-            <div class="stat-num" id="statDirs">0</div>
-            <div class="stat-label">目录数</div>
+            <div class="stat-num" id="statJournal">0</div>
+            <div class="stat-label">研究日志</div>
           </div>
           <div class="card stat-card">
             <div class="stat-num" id="statNews">0</div>
@@ -263,10 +239,7 @@
       <section class="panel" id="panel-news">
         <div class="news-filter-row">
           <div class="news-tabs" id="newsTabs"></div>
-          <button class="news-rel-toggle" id="newsRelToggle" title="只显示与你的研究领域相关的条目">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            <span>只看相关</span>
-          </button>
+          <button class="news-view-toggle" id="newsViewToggle" type="button" title="切换紧凑视图" aria-label="切换资讯视图"></button>
         </div>
         <div class="news-list" id="newsList"></div>
       </section>
@@ -277,7 +250,6 @@
           <button class="lit-tab active" data-lit="journals">期刊地图</button>
           <button class="lit-tab" data-lit="glossary">术语表</button>
           <button class="lit-tab" data-lit="queries">检索式库</button>
-          <button class="lit-tab" data-lit="arxiv">arXiv 追踪</button>
         </div>
 
         <!-- 子面板：期刊地图 -->
@@ -300,22 +272,12 @@
           <div class="query-list" id="queryList"></div>
         </div>
 
-        <!-- 子面板：arXiv 追踪 -->
-        <div class="lit-subpanel" id="lit-arxiv">
-          <div class="arxiv-head">
-            <span class="arxiv-hint">领域论文追踪 · 按提交时间倒序 · 30 分钟缓存，<a href="https://arxiv.org/" target="_blank" rel="noopener">前往 arXiv ↗</a></span>
-            <button class="hs-btn" id="arxivRefreshBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-              <span>刷新</span>
-            </button>
-          </div>
-          <div class="arxiv-list" id="arxivList"></div>
-        </div>
       </section>
 
       <!-- ===== 面板：文献阅读（只读） ===== -->
       <section class="panel scholar-ui" id="panel-reader">
-        <div class="reader-tabs" id="readerTabs">
+        <!-- P0：仅保留有效「全部文献」视图；历史译文/精读数据源待 P1 重建，标签栏先隐藏 -->
+        <div class="reader-tabs" id="readerTabs" hidden>
           <button class="reader-tab active" data-readerview="annot">全部文献</button>
           <button class="reader-tab" data-readerview="trans">历史译文</button>
           <button class="reader-tab" data-readerview="read">精读</button>
@@ -326,113 +288,23 @@
           <div class="reader-masthead">
             <div>
               <div class="reader-masthead-title">全部文献</div>
-              <div class="reader-masthead-sub">按 DOI 查看同步正文、中文译文和旧版归档。</div>
+              <div class="reader-masthead-sub">按研究方向与叶子分类只读浏览；PDF 正文与标注在桌面端。</div>
             </div>
-            <button class="hs-btn" id="readerDesktopBtnAnnot">前往桌面端编辑</button>
           </div>
-          <form id="scholar-reading-access" class="scholar-reading-access">
+          <div id="libraryCatalog" class="library-catalog"></div>
+          <form id="scholar-reading-access" class="scholar-reading-access" hidden>
             <label>同步口令 <input name="token" type="password" autocomplete="off" required></label>
             <button class="hs-btn hs-btn-primary" type="submit">读取同步文献</button>
           </form>
-          <p id="scholar-reading-status" role="status"></p>
-          <div id="scholar-reading-list" class="scholar-reading-list"></div>
+          <p id="scholar-reading-status" role="status" hidden></p>
+          <div id="scholar-reading-list" class="scholar-reading-list" hidden></div>
           <button id="scholar-reading-more" class="hs-btn" hidden>加载更多</button>
           <article id="scholar-reading-detail" hidden></article>
         </div>
 
-        <!-- 视图：译文（只读） -->
-        <div class="reader-view" id="reader-view-trans">
-      <section class="reader-sub" id="panel-translations">
-        <div id="translationsListView">
-          <div class="hs-masthead">
-            <div class="hs-masthead-left">
-              <div class="hs-masthead-title">历史译文</div>
-              <div class="hs-masthead-sub">这里保留暂时无法确认 DOI 的旧译文。</div>
-            </div>
-            <div class="hs-masthead-actions">
-              <button class="hs-btn readonly-hidden" id="transFolderBtn" title="本地目录操作由桌面端完成">保存目录</button>
-              <button class="hs-btn hs-btn-primary" id="transRefreshBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                <span>刷新列表</span>
-              </button>
-            </div>
-          </div>
-          <div class="sum-toolbar">
-            <label class="sum-search" for="transSearch">
-              <svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="transSearch" placeholder="搜索标题 / 来源 / 正文片段…" autocomplete="off" />
-            </label>
-          </div>
-          <div class="trans-list" id="transList"></div>
-          
-          <!-- 译文本地写库管理界面已移除（网页只读，增删/导出/标签在桌面端） -->
 
-          <div class="sum-empty" id="transEmpty" hidden>
-            <div class="sum-empty-icon"><svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="sum-empty-title">暂无待核对的历史译文</div>
-            <div class="sum-empty-desc">已确认 DOI 的归档可在「全部文献」查看。</div>
-          </div>
-        </div>
-        <div id="translationsDetailView" style="display:none;">
-          <div class="hs-detail-head">
-            <button class="hs-btn" id="transBackBtn">← 返回译文列表</button>
-            <div class="hs-detail-title" id="transDetailTitle"></div>
-            <button class="hs-btn readonly-hidden" id="transDeleteBtn" title="删除操作由桌面端完成">删除</button>
-          </div>
-          <div class="trans-detail-meta" id="transDetailMeta"></div>
-          <div class="xref-bar" id="transXref"></div>
-          <div class="sum-detail-body" id="transDetailContent"></div>
-        </div>
-        </section>
-        </div><!-- /reader-view-trans -->
-
-        <!-- 视图：精读（只读） -->
-        <div class="reader-view" id="reader-view-read">
-        <section class="reader-sub" id="panel-readings">
-        <div id="readingsListView">
-          <div class="hs-masthead">
-            <div class="hs-masthead-left">
-              <div class="hs-masthead-title">原文精读</div>
-              <div class="hs-masthead-sub">逐段对照的精读长文 · 原文一段、译文一段、重点处附解读 · 按生成时间排列</div>
-            </div>
-            <div class="hs-masthead-actions">
-              <button class="hs-btn readonly-hidden" id="readFolderBtn" title="本地目录操作由桌面端完成">保存目录</button>
-              <button class="hs-btn hs-btn-primary" id="readRefreshBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                <span>刷新列表</span>
-              </button>
-            </div>
-          </div>
-          <div class="sum-toolbar">
-            <label class="sum-search" for="readSearch">
-              <svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="readSearch" placeholder="搜索标题 / 来源 / 正文片段…" autocomplete="off" />
-            </label>
-          </div>
-          <div class="trans-list" id="readList"></div>
-          
-          <!-- 精读本地写库管理界面已移除（网页只读，增删/导出/标签在桌面端） -->
-
-          <div class="sum-empty" id="readEmpty" hidden>
-            <div class="sum-empty-icon"><svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-            <div class="sum-empty-title">精读库还是空的</div>
-            <div class="sum-empty-desc">在 PDF 转写的「精读」标签生成精读长文，生成完会自动归档到这里</div>
-          </div>
-        </div>
-        <div id="readingsDetailView" style="display:none;">
-          <div class="hs-detail-head">
-            <button class="hs-btn" id="readBackBtn">← 返回精读列表</button>
-            <div class="hs-detail-title" id="readDetailTitle"></div>
-            <button class="hs-btn readonly-hidden" id="readDeleteBtn" title="删除操作由桌面端完成">删除</button>
-          </div>
-          <div class="trans-detail-meta" id="readDetailMeta"></div>
-          <div class="xref-bar" id="readXref"></div>
-          <div class="sum-detail-body reading-body" id="readDetailContent"></div>
-        </div>
-        </section>
-        </div><!-- /reader-view-read -->
       </section><!-- /panel-reader -->
-      <!-- ===== 面板：文件夹 ===== -->
+      <!-- ===== 面板：文献分类（研究方向口径，只读） ===== -->
       <section class="panel" id="panel-sections">
         <div class="sections-grid" id="sectionsGrid"></div>
       </section>
@@ -440,24 +312,6 @@
       <!-- ===== 面板：研究日志 ===== -->
       <section class="panel" id="panel-journal">
         <div class="week-review" id="weekReview" hidden></div>
-        <!-- 研思只读：原「快速记录」写卡已下线（写入统一在迹寻 /calendar/），节点保留并隐藏，避免脚本选择器空引用 -->
-        <div class="card" hidden>
-          <div class="card-dot"></div>
-          <div class="card-label">快速记录</div>
-          <div class="journal-input-row">
-            <div style="display:flex;gap:10px;align-items:center;">
-              <select id="journalType" class="todo-input" style="flex:0 0 100px;cursor:pointer;">
-                <option value="日常">日常</option>
-                <option value="想法">想法</option>
-                <option value="问题">问题</option>
-                <option value="进展">进展</option>
-              </select>
-              <span style="font-size:12px;color:var(--text-muted);">选择日志类型</span>
-            </div>
-            <textarea id="journalInput" class="journal-input" placeholder="今天的研究进展、想法、卡住的地方…" rows="3" disabled></textarea>
-            <button class="btn-primary" id="journalAddBtn" disabled>记录</button>
-          </div>
-        </div>
         <div class="journal-readonly-tip">工作记录与待办请在「迹寻」页面统一录入与勾选；此处仅按日期只读展示近期记录。</div>
         <div class="journal-filters" id="journalTypeFilters"></div>
         <div class="journal-timeline" id="journalTimeline"></div>
@@ -470,44 +324,10 @@
 <!-- Toast 提示 -->
 <div class="toast" id="toast"></div>
 
-<!-- 综述草稿模态（挂在 body 直下，避免 panel 动画 stacking context 困住 z-index） -->
-<div class="review-modal" id="reviewModal" hidden>
-  <div class="review-modal-overlay" id="reviewModalOverlay"></div>
-  <div class="review-modal-content">
-    <div class="review-modal-head">
-      <div class="review-modal-title" id="reviewModalTitle">综述草稿</div>
-      <button class="pdf-file-clear" id="reviewModalClose" title="关闭">×</button>
-    </div>
-    <div class="review-modal-toolbar" id="reviewModalToolbar">
-      <input type="text" id="reviewTopicInput" placeholder="综述主题（留空则用默认主题）" maxlength="60" autocomplete="off" />
-      <button class="hs-btn hs-btn-primary" id="reviewRunBtn">生成</button>
-      <button class="hs-btn" id="reviewCopyBtn" hidden>复制全文</button>
-      <button class="hs-btn" id="reviewDownloadBtn" hidden>下载 .md</button>
-    </div>
-    <div class="review-modal-status" id="reviewModalStatus" hidden></div>
-    <div class="review-modal-body markdown-body" id="reviewModalBody" hidden></div>
-  </div>
-</div>
 
 <!-- 未完成待办只读状态条（替代旧番茄计时浮条）：整体点击跳迹寻页处理 -->
 <div class="todo-status-bar" id="todoStatusBar" hidden></div>
 
-<!-- 原文精读生成进度：浮动进度卡，任何面板都能看到（生成在服务端跑，切走/关标签都不中断） -->
-<div class="read-task" id="readTaskBar" hidden>
-  <div class="read-task-head">
-    <span class="read-task-dot" aria-hidden="true"></span>
-    <span class="read-task-title" id="readTaskTitle">原文精读生成中</span>
-    <button class="read-task-cancel" id="readTaskCancel" type="button" title="停止生成（已完成的部分不会保留）">取消</button>
-  </div>
-  <div class="read-task-bar">
-    <div class="read-task-track"><div class="read-task-fill" id="readTaskFill"></div></div>
-    <span class="read-task-pct" id="readTaskPct">0%</span>
-  </div>
-  <div class="read-task-foot">
-    <span class="read-task-count" id="readTaskSub">0 / 0 段</span>
-    <span class="read-task-eta" id="readTaskEta"></span>
-  </div>
-</div>
 
 <!-- 天气详情模态框 -->
 <div class="weather-modal" id="weatherModal">
@@ -594,119 +414,15 @@
   </div>
 </div>
 
-<!-- PDF 一键入库弹框（P0） -->
-<div class="pdf-modal" id="pdfIngestModal" hidden>
-  <div class="pdf-modal-overlay" id="pdfIngestOverlay"></div>
-  <div class="pdf-modal-content">
-    <div class="pdf-modal-header">
-      <span class="pdf-modal-title">存入文献库</span>
-      <button class="pdf-modal-close" id="pdfIngestClose" aria-label="关闭">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="pdf-modal-body">
-      <div class="pdf-ingest-hint" id="pdfIngestHint">正在提取元数据…</div>
-      <label class="pdf-field">
-        <span class="pdf-field-label">标题 <em>*</em></span>
-        <input type="text" id="piTitle" placeholder="论文标题（自动提取，可修改）">
-      </label>
-      <div class="pdf-field-row">
-        <label class="pdf-field">
-          <span class="pdf-field-label">作者</span>
-          <input type="text" id="piAuthors" placeholder="多个作者用、分隔">
-        </label>
-        <label class="pdf-field pdf-field-narrow">
-          <span class="pdf-field-label">年份</span>
-          <input type="text" id="piYear" placeholder="如 2021" inputmode="numeric">
-        </label>
-      </div>
-      <div class="pdf-field-row">
-        <label class="pdf-field">
-          <span class="pdf-field-label">期刊 / 会议 / 出版社</span>
-          <input type="text" id="piJournal">
-        </label>
-        <label class="pdf-field pdf-field-narrow">
-          <span class="pdf-field-label">DOI</span>
-          <input type="text" id="piDoi" placeholder="可空">
-        </label>
-      </div>
-      <label class="pdf-field">
-        <span class="pdf-field-label">
-          摘要
-          <button type="button" class="pdf-ai-btn" id="piAiBtn"><svg class="ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M18.5 15l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z"/></svg> AI 智能补全</button>
-        </span>
-        <textarea id="piAbstract" rows="3" placeholder="论文摘要（可点上方 AI 智能补全自动生成，约15秒；也可手动填写）"></textarea>
-      </label>
-      <label class="pdf-field">
-        <span class="pdf-field-label">关键词</span>
-        <input type="text" id="piKeywords" placeholder="多个关键词用逗号分隔">
-      </label>
-      <input type="hidden" id="piSummaryZh">
-      <div class="pdf-field-row">
-        <label class="pdf-field pdf-field-narrow">
-          <span class="pdf-field-label">分类</span>
-          <select id="piCategory">
-            <option value="精读" selected>精读</option>
-            <option value="泛读">泛读</option>
-            <option value="待读">待读</option>
-          </select>
-        </label>
-        <label class="pdf-field">
-          <span class="pdf-field-label">研究主题（可选已有，也可直接输入新建）</span>
-          <input type="text" id="piTheme" list="piThemeList" placeholder="如：可解释性">
-          <datalist id="piThemeList"></datalist>
-        </label>
-        <label class="pdf-field pdf-field-narrow">
-          <span class="pdf-field-label">优先级</span>
-          <select id="piPriority">
-            <option value="核心">核心</option>
-            <option value="参考" selected>参考</option>
-            <option value="补充">补充</option>
-          </select>
-        </label>
-      </div>
-      <label class="pdf-check">
-        <input type="checkbox" id="piMakeNotes" checked>
-        <span>同时生成读书札记骨架（02_研究笔记 / 02_读书札记）</span>
-      </label>
-      <div class="pdf-ingest-error" id="pdfIngestError" hidden></div>
-      <div class="pdf-ingest-done" id="pdfIngestDone" hidden>
-        <div class="pdf-ingest-done-title">已存入文献库</div>
-        <div class="pdf-ingest-path" id="piDonePaper"></div>
-        <div class="pdf-ingest-path" id="piDoneNote"></div>
-      </div>
-    </div>
-    <div class="pdf-modal-footer" id="pdfIngestFooter">
-      <button class="pdf-mini-btn" id="pdfIngestCancel">取消</button>
-      <button class="pdf-mini-btn pdf-mini-btn-primary" id="pdfIngestConfirm">确认入库</button>
-    </div>
-  </div>
-</div>
 
-<!-- 选中文字浮动工具栏：PDF预览中选中文字时出现 -->
-<div class="pdf-sel-toolbar" id="pdfSelToolbar" hidden>
-  <button class="pdf-sel-btn" id="pdfSelQuoteBtn" title="将选中段落作为引用追加到读书札记的「可引用段落摘录」">
-    引用到札记
-  </button>
-  <span class="pdf-sel-count" id="pdfSelCount"></span>
-</div>
 
-<!-- 图片灯箱：点击放大查看 -->
-<div class="pdf-img-lightbox" id="pdfImgLightbox" hidden>
-  <div class="pdf-img-lightbox-overlay" id="pdfImgLightboxOverlay"></div>
-  <div class="pdf-img-lightbox-content">
-    <button class="pdf-img-lightbox-close" id="pdfImgLightboxClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    <img class="pdf-img-lightbox-img" id="pdfImgLightboxImg" src="" alt="">
-    <div class="pdf-img-lightbox-caption" id="pdfImgLightboxCaption"></div>
-  </div>
-</div>
 
 <!-- ===== ⌘K 命令面板 ===== -->
 <div class="cmdk-overlay" id="cmdkOverlay" role="dialog" aria-modal="true" aria-label="命令面板">
   <div class="cmdk">
     <div class="cmdk-input-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="输入面板名或动作…" autocomplete="off" spellcheck="false">
+      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="搜索面板、动作与内容…" autocomplete="off" spellcheck="false">
     </div>
     <div class="cmdk-list" id="cmdkList"></div>
     <div class="cmdk-foot">
@@ -720,7 +436,7 @@
 
 <!-- 网页端为只读门户：本地 IndexedDB 写库（增删 / 批量操作 / 导出 / 编辑标签）由桌面端 scholar-local 承接，此处不再加载这两个管理脚本；对应 js 文件保留供桌面端复用。 -->
 <script defer src="/js/scholar/baseline.js?sync=4"></script>
-<script defer src="/js/academic-workbench/app.js?desktop=1"></script>
+<script type="module" src="/js/scholar-app/main.js"></script>
 <script defer src="/js/scholar/reading.js?desktop=1"></script>
 </body>
 </html>

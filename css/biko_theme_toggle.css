@@ -1,5 +1,5 @@
 /* ============================================================
- * Biko · 独立页共用的「昼夜切换」按钮
+ * Biko 独立页共用的「昼夜切换」按钮
  * 视觉对齐主站齿轮面板里的明暗按钮：圆形、玻璃质感、
  * 悬停泛强调色、按下有轻微回弹。
  * ============================================================ */
@@ -15,17 +15,17 @@
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid var(--line);
+  border:.5px solid var(--line);
   border-radius: var(--r-pill);
   background: var(--card);
   color: var(--fg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   cursor: pointer;
-  font-size: 15px;
+  font-size: var(--ui-text-body);
   line-height: 1;
-  transition: transform .18s ease, background .18s ease,
+  transition: transform 250ms ease-out, background 250ms ease-out,
               border-color .18s ease, color .18s ease;
 }
 
@@ -39,7 +39,7 @@
 .biko-theme-toggle:active { transform: translateY(0) scale(.96); }
 
 .biko-theme-toggle:focus-visible {
-  outline: 2px solid var(--accent);
+  outline:.5px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -51,7 +51,7 @@
   width: 18px;
   height: 18px;
   display: block;
-  transition: transform .3s ease;
+  transition: transform 250ms ease-out;
 }
 .biko-theme-toggle:hover .biko-theme-toggle__icon { transform: rotate(-18deg); }
 
@@ -89,7 +89,7 @@
   z-index: var(--z-scene);
 }
 .Cuteen_DarkSky {
-  background: linear-gradient(rgb(76, 63, 109), rgb(108, 98, 187), rgb(147, 177, 237));
+  background: linear-gradient(var(--rdx-slate-11), var(--rdx-slate-10), var(--rdx-blue-7));
   opacity: 1;
 }
 .Cuteen_DarkPlanet {
@@ -114,8 +114,8 @@
   height: 9.375rem;
   border-radius: 50%;
   content: "";
-  background: linear-gradient(rgb(254, 254, 254), rgb(255, 251, 232));
-  box-shadow: 0 0 60px rgba(255, 251, 232, .6);
+  background: linear-gradient(var(--rdx-amber-1), var(--rdx-amber-2));
+  box-shadow: none;
 }
 
 /* 尊重「减少动态效果」：只保留淡入，不做旋转（避免眩晕） */

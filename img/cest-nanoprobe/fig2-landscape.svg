@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="560" fill="#ffffff"/>
+
+  <!-- Card 1: microenvironment -->
+  <rect x="20" y="30" width="220" height="362" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="130" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">① 微环境触发</text>
+  <line x1="36" y1="72" x2="224" y2="72" stroke="#e2e8f0"/>
+  <text x="36" y="100" font-size="13" font-weight="700" fill="#0f172a">SA–PDA 纳米颗粒</text>
+  <text x="36" y="124" font-size="12" fill="#334155">· SA 的 CEST 峰 8.75 ppm</text>
+  <text x="36" y="148" font-size="12" fill="#334155">· 信号随 pH 线性变化</text>
+  <text x="36" y="172" font-size="12" fill="#334155">· 瘤内 pH 6.01–6.41</text>
+  <text x="36" y="196" font-size="12" fill="#334155">· 808 nm 光热 52.7 °C</text>
+  <text x="36" y="220" font-size="12" fill="#334155">· Materials, 2026</text>
+  <text x="36" y="256" font-size="13" font-weight="700" fill="#0f172a">Fe₃O₄@MnO₂@CMCS</text>
+  <text x="36" y="280" font-size="12" fill="#334155">· 称 T1 / CEST 双参数</text>
+  <text x="36" y="304" font-size="12" font-weight="700" fill="#b91c1c">· ⚠ 未检索到原文</text>
+  <text x="36" y="328" font-size="12" fill="#334155">· 相近工作仅 T1 / T2</text>
+  <text x="36" y="352" font-size="11.5" fill="#64748b">（Fe₃O₄@MnO₂ → Mn²⁺）</text>
+
+  <!-- Card 2: enzyme -->
+  <rect x="260" y="30" width="220" height="362" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="370" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">② 酶催化边界</text>
+  <line x1="276" y1="72" x2="464" y2="72" stroke="#e2e8f0"/>
+  <text x="276" y="100" font-size="13" font-weight="700" fill="#0f172a">NapYpSA 纳米球</text>
+  <text x="276" y="124" font-size="12" fill="#334155">· ALP 去磷酸化、内化</text>
+  <text x="276" y="148" font-size="12" fill="#334155">· → 致密 NapYSA 纤维</text>
+  <text x="276" y="172" font-size="12" fill="#334155">· 酯酶缓释水杨酸</text>
+  <text x="276" y="196" font-size="12" fill="#334155">· SA ↑ → COX-2 ↓</text>
+  <text x="276" y="220" font-size="12" fill="#334155">· SA ↑ → CEST ↑</text>
+  <text x="276" y="244" font-size="12" fill="#334155">· 3.0 T 临床机追踪</text>
+  <text x="276" y="268" font-size="12" fill="#334155">· Adv. Funct. Mater. 2026</text>
+  <text x="276" y="310" font-size="11.5" fill="#64748b">ALP 在骨、肝也有</text>
+  <text x="276" y="328" font-size="11.5" fill="#64748b">生理表达 → 边界打折</text>
+
+  <!-- Card 3: immune -->
+  <rect x="500" y="30" width="220" height="362" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="610" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">③ 自放大免疫事件</text>
+  <line x1="516" y1="72" x2="704" y2="72" stroke="#e2e8f0"/>
+  <text x="516" y="100" font-size="13" font-weight="700" fill="#0f172a">pyropCEST</text>
+  <text x="516" y="124" font-size="12" fill="#334155">· 白蛋白 + 吉西他滨</text>
+  <text x="516" y="148" font-size="12" fill="#334155">· 诱导肿瘤细胞焦亡</text>
+  <text x="516" y="172" font-size="12" fill="#334155">· 解离 → NH₂ 交换增强</text>
+  <text x="516" y="196" font-size="12" fill="#334155">· 灵敏度至 435%（≈4.35×）</text>
+  <text x="516" y="220" font-size="12" fill="#334155">· 较游离药 2.5×</text>
+  <text x="516" y="244" font-size="12" fill="#334155">· 与 CD8⁺ T 细胞相关</text>
+  <text x="516" y="268" font-size="12" fill="#334155">· Adv. Funct. Mater. 2026</text>
+  <text x="516" y="310" font-size="11.5" fill="#64748b">2.5× 来自长期蓄积 →</text>
+  <text x="516" y="328" font-size="11.5" fill="#64748b">浓度项仍在起作用</text>
+
+  <!-- Card 4: theranostics -->
+  <rect x="740" y="30" width="220" height="362" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="850" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">④ 诊疗一体化释放</text>
+  <line x1="756" y1="72" x2="944" y2="72" stroke="#e2e8f0"/>
+  <text x="756" y="100" font-size="13" font-weight="700" fill="#0f172a">GC 纳米探针</text>
+  <text x="756" y="124" font-size="12" fill="#334155">· 吉西他滨 + 光敏剂 Ce6</text>
+  <text x="756" y="148" font-size="12" fill="#334155">· pH 5.0 释放 80%</text>
+  <text x="756" y="172" font-size="12" fill="#334155">· 尾静脉注射 4 h 达峰</text>
+  <text x="756" y="196" font-size="12" fill="#334155">· ROS ↑ → IL-1β ↑</text>
+  <text x="756" y="220" font-size="12" fill="#334155">· IL-18 ↑；CRT ↑、HMGB1 ↓</text>
+  <text x="756" y="244" font-size="12" fill="#334155">· 前列腺癌皮下瘤模型</text>
+  <text x="756" y="268" font-size="12" fill="#334155">· Iran. J. Pharm. Res.</text>
+  <text x="756" y="310" font-size="11.5" font-weight="700" fill="#b91c1c">⚠ “3.0 T”摘要未载</text>
+
+  <!-- Bottom band -->
+  <rect x="20" y="412" width="940" height="130" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="40" y="442" font-size="12.5" fill="#0c4a6e">共同点：没有催化周转——435% 是单位探针可见度的约 4.35 倍；2.5× 来自长期蓄积，不是周转放大。</text>
+  <text x="40" y="468" font-size="12.5" fill="#0c4a6e">对照上一讲：铁基自旋态探针的 TON &gt; 200，才是一次真正的化学放大（一个催化剂点亮两百多个探针）。</text>
+  <text x="40" y="494" font-size="12.5" fill="#0c4a6e">留白：CEST 定量需要把浓度与可见度拆开——T1 / ¹⁹F 等浓度参考通道，加 B₀ / B₁ 校正与 R₁ 图。</text>
+  <text x="40" y="520" font-size="12.5" fill="#0c4a6e">另：Fe₃O₄@MnO₂@CMCS 未核对到原文；GC 探针的 3.0 T 未在摘要中确认。</text>
+</svg>

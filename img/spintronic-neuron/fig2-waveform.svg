@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="660" fill="#ffffff"/>
+
+  <!-- 三条时间参考线：t = 5, 10, 15 ns -->
+  <g stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="340.6" y1="48" x2="340.6" y2="620"/>
+    <line x1="571.1" y1="48" x2="571.1" y2="620"/>
+    <line x1="801.7" y1="48" x2="801.7" y2="620"/>
+  </g>
+
+  <!-- ============ 面板 1：输入电压 ============ -->
+  <text x="20" y="38" font-size="13" font-weight="700" fill="#111827">V_in (V)</text>
+  <line x1="110" y1="180" x2="940" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="110" y1="48" x2="110" y2="180" stroke="#94a3b8" stroke-width="1"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="102" y="170">3.2</text>
+    <text x="102" y="124">3.4</text>
+    <text x="102" y="78">3.6</text>
+  </g>
+  <!-- 阈值线 -->
+  <line x1="110" y1="103" x2="940" y2="103" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="935" y="98" text-anchor="end" font-size="11" fill="#b45309">V_th ≈ 3.4 V</text>
+  <!-- 输入波形：基线 3.16 V → y=160.6 -->
+  <path d="M110,160.6 H340 L343,91 L349,91 L352,160.6 H571 L574,67 L580,67 L583,160.6 H801 L804,115 L810,115 L813,160.6 H940" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <!-- 注释 -->
+  <text x="357" y="66" font-size="12" fill="#1d4ed8">3.45 V</text>
+  <text x="588" y="60" font-size="12" fill="#1d4ed8">3.55 V</text>
+  <text x="795" y="90" text-anchor="end" font-size="12" fill="#1d4ed8">3.35 V（低于阈值）</text>
+  <text x="120" y="150" font-size="11" fill="#64748b">偏置 3.16 V</text>
+
+  <!-- ============ 面板 2：相对静息位的转角 ============ -->
+  <text x="20" y="198" font-size="13" font-weight="700" fill="#111827">Δφ (°)</text>
+  <text x="20" y="214" font-size="10" fill="#64748b">相对静息位 80°</text>
+  <line x1="110" y1="340" x2="940" y2="340" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="110" y1="208" x2="110" y2="340" stroke="#94a3b8" stroke-width="1"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="102" y="344">0</text>
+    <text x="102" y="284">180</text>
+    <text x="102" y="224">360</text>
+  </g>
+  <!-- 阈值：90°-80°=10° → y=336.7 -->
+  <line x1="110" y1="336.7" x2="940" y2="336.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="935" y="332" text-anchor="end" font-size="11" fill="#b45309">阈值 90°</text>
+  <!-- 曲线 -->
+  <path d="M110,340 H335 C343,338 348,332 351,318 C356,296 362,268 371,252 C380,236 391,228 402,224 C413,220 424,220 430,222 C440,226 446,238 448,252 C450,266 449,262 448,268 L449,340 H566 C574,338 579,332 582,318 C587,298 593,274 601,258 C609,242 620,232 630,228 C640,224 649,224 654,228 C662,234 668,246 670,258 L671,340 H795 C803,340 806,338 809,334 C815,332 819,336 824,338 C830,340 836,340 842,340 H940" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <!-- 圈数标注 -->
+  <text x="326" y="256" text-anchor="end" font-size="12" fill="#0f766e">3.45 V：约 2 ns 完成 360°</text>
+  <text x="560" y="232" text-anchor="end" font-size="12" fill="#0f766e">3.55 V：约 1 ns</text>
+  <text x="792" y="306" text-anchor="end" font-size="12" fill="#0f766e">3.35 V：未越阈，回落</text>
+
+  <!-- ============ 面板 3：MTJ 电阻 ============ -->
+  <text x="20" y="358" font-size="13" font-weight="700" fill="#111827">R_MTJ (Ω)</text>
+  <line x1="110" y1="480" x2="940" y2="480" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="110" y1="368" x2="110" y2="480" stroke="#94a3b8" stroke-width="1"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="102" y="479">500</text>
+    <text x="102" y="392">1500</text>
+  </g>
+  <!-- 电阻波形：两次 500→1500→500 的鼓包 -->
+  <path d="M110,475.2 H348 C362,474 374,462 386,430 C396,402 402,380 412,379.6 C422,380 430,402 440,432 C450,460 460,474 474,475.2 H578 C592,474 604,462 616,432 C626,404 632,381 642,379.6 C652,381 660,404 670,434 C680,462 690,474 704,475.2 H940" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="476" y="410" font-size="12" fill="#6d28d9">500 → 1500 → 500 Ω</text>
+
+  <!-- ============ 面板 4：输出电压 ============ -->
+  <text x="20" y="498" font-size="13" font-weight="700" fill="#111827">V_out (V)</text>
+  <line x1="110" y1="620" x2="940" y2="620" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="110" y1="508" x2="110" y2="620" stroke="#94a3b8" stroke-width="1"/>
+  <g font-size="11" fill="#64748b" text-anchor="end">
+    <text x="102" y="606">4.85</text>
+    <text x="102" y="527">4.95</text>
+  </g>
+  <!-- 输出电压：基线 4.95 V → y=523.3，凹陷到 4.85 V → y=606.7 -->
+  <path d="M110,523.3 H352 C368,524 380,536 390,566 C398,592 404,606.7 414,606.7 C424,606.7 432,592 440,566 C450,536 462,524 478,523.3 H582 C598,524 610,538 620,568 C628,594 634,606.7 644,606.7 C654,606.7 662,594 670,568 C680,538 692,524 708,523.3 H940" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="452" y="594" font-size="12" fill="#b91c1c">≈ 4.85 V（−0.1 V）</text>
+
+  <!-- 时间轴 -->
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="110" y="644">0</text>
+    <text x="340.6" y="644">5</text>
+    <text x="571.1" y="644">10</text>
+    <text x="801.7" y="644">15</text>
+    <text x="930" y="644">t (ns)</text>
+  </g>
+</svg>

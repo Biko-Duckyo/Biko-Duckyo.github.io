@@ -1,7 +1,7 @@
 /*!
  * OG 外链卡片外挂标签 {% ogcard %} 样式（本站适配版）
  *
- * 配套脚本：scripts/og-card.js  ·  逻辑层：tools/og-card/*.mjs
+ * 配套脚本：scripts/og-card.js   逻辑层：tools/og-card/*.mjs
  * 引入方式：_config.butterfly.yml → inject.head（紧跟 tag-link.css）
  *
  * 三档结构（由 scripts 按抓取结果自动输出对应类名）：
@@ -14,28 +14,28 @@
  */
 
 #article-container .og-card {
-  --og-bg: var(--card-bg, #fff);
-  --og-fg: var(--font-color, #363636);
-  --og-gray: var(--meta-color, #999);
-  --og-border: var(--card-border, #e3e8f7);
-  --og-main: var(--main-color, #7e96b8);
+  --og-bg: var(--card-bg, var(--rdx-slate-1));
+  --og-fg: var(--font-color, var(--rdx-green-12));
+  --og-gray: var(--meta-color, var(--rdx-slate-9));
+  --og-border: var(--card-border, var(--rdx-slate-4));
+  --og-main: var(--main-color, var(--rdx-slate-9));
 
   display: flex;
   align-items: stretch;
   gap: 0;
   margin-top: 1rem;
   background: var(--og-bg);
-  border: 1px solid var(--og-border);
-  border-radius: 10px;
+  border:.5px solid var(--og-border);
+  border-radius: 12px;
   overflow: hidden;
   color: var(--og-fg);
   text-decoration: none;
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  transition: border-color 250ms, box-shadow 250ms, transform 250ms;
 }
 
 #article-container .og-card:hover {
   border-color: var(--og-main);
-  box-shadow: 0 8px 16px -4px rgba(44, 45, 48, 0.12);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -65,9 +65,9 @@
   justify-content: center;
   align-self: center;
   margin: 0.6rem;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--og-bg);
-  border: 1px solid var(--og-border);
+  border:.5px solid var(--og-border);
 }
 
 #article-container .og-card__favicon {
@@ -96,9 +96,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: var(--ui-text-sm);
   color: var(--og-gray);
-  transition: color 0.3s;
+  transition: color 250ms;
 }
 
 #article-container .og-card:hover .og-card__meta {
@@ -112,7 +112,7 @@
 }
 
 #article-container .og-card__title {
-  font-size: 0.98rem;
+  font-size: var(--ui-text-body);
   font-weight: 600;
   line-height: 1.35;
   word-break: break-word;
@@ -127,7 +127,7 @@
 }
 
 #article-container .og-card__desc {
-  font-size: 0.82rem;
+  font-size: var(--ui-text-body);
   line-height: 1.5;
   color: var(--og-gray);
   word-break: break-word;
@@ -139,7 +139,7 @@
 
 #article-container .og-card__url {
   margin-top: 2px;
-  font-size: 0.72rem;
+  font-size: var(--ui-text-sm);
   color: var(--og-gray);
   opacity: 0.8;
   overflow: hidden;
@@ -151,11 +151,11 @@
 #article-container .og-card--error {
   display: inline-block;
   padding: 2px 8px;
-  background: rgba(216, 33, 60, 0.1);
-  border: 1px dashed #d8213c;
+  background: var(--rdx-red-a3);
+  border:.5px dashed var(--rdx-red-11);
   border-radius: 6px;
-  color: #d8213c;
-  font-size: 0.85rem;
+  color: var(--rdx-red-11);
+  font-size: var(--ui-text-body);
 }
 
 /* ---------- 移动端：封面转顶部横幅 ---------- */

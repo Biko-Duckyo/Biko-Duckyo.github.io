@@ -67,6 +67,7 @@
     <p class="fin-gate-err" id="finGateErr" role="status" aria-live="polite" hidden></p>
     </div>
     <a class="fin-gate-back" href="/">&larr; 返回首页</a>
+    <a class="fin-gate-back" href="/earnings/">公开财报雷达</a>
   </div>
 </form>
 
@@ -192,6 +193,7 @@
         <div class="fin-empty"><i class="fas fa-chart-line"></i><p>选择左侧持仓查看历史净值走势</p></div>
       </div>
       <div id="fin-est-summary" class="fin-est-summary"></div>
+      <div id="fin-est-calibration" class="fin-mute"></div>
     </div>
 
     <div class="fin-card fin-detail-card">
@@ -236,7 +238,7 @@
         <li>账本口径：当前成本 = 期初快照现金流 + 买入/再投 − 赎回净额；当前份额 = 期初份额 + 买入/再投 − 赎回份额；现金分红只记录、不冲成本。</li>
         <li>清单为构建期加密发布，页面只读展示流水；调整持仓需更新账本源并重跑加密构建。</li>
         <li>盘中参考为两列“参考涨跌”，均非官方估值、更不是成交净值：<b>指数/ETF参考列</b>为直通行情（ETF 联接取母 ETF、宽基指数取跟踪指数），实时性高；<b>重仓推算列</b>按季报披露持仓加权（主动基金取股票重仓；债基纳入披露股票与可交易可转债，纯债主体以十年国债 ETF 方向代理，属低覆盖弱参考）。权重按季度披露（滞后约一季度），未披露仓位与无报价债券按 0 处理。QDII（美股夜间时差 + 披露滞后）两列均以“—”标注原因。</li>
-        <li>市场概览仅罗列公开指数 / ETF 的涨跌事实与行情时间，不做走势预测，也不构成买卖建议；非交易时段展示最近收盘行情。场外基金 15:00 前按当晚未知净值成交，盘中参考不改变成交价。</li>
+        <li>市场概览仅罗列公开指数 / ETF 的涨跌事实与行情时间，不做走势预测；非交易时段展示最近收盘行情。场外基金 15:00 前按当晚未知净值成交，盘中参考不改变成交价。</li>
       </ul>
       </details>
     </div>
@@ -265,7 +267,7 @@
 
     <div class="fin-disclaimer">
       <i class="fas fa-exclamation-triangle"></i>
-      <span>本页面仅为个人记录工具，不构成投资建议。市场有风险，投资需谨慎。</span>
+      <span>页面记录的成本、盈亏与动作倾向仅为个人记账与参考；申赎决策由你本人作出并自行承担结果。市场有风险，投资需谨慎。</span>
     </div>
   </aside>
 
@@ -275,6 +277,11 @@
 <script src="/finance/js/store.js"></script>
 <script src="/finance/js/estimate.js"></script>
 <script src="/finance/js/advisory.js"></script>
+<script src="/finance/js/holding-advisor.js"></script>
+<script src="/finance/js/fund-screen.js"></script>
+<script src="/finance/js/evidence-ledger.js"></script>
+<script src="/finance/js/screen-triage.js"></script>
+<script src="/finance/js/screener-triage.js"></script>
 <script src="/finance/js/data-state.js"></script>
 <script src="/js/custom/finance_seal.js"></script>
 <script src="/finance/js/app.js"></script>
@@ -283,6 +290,7 @@
 <script src="/finance/js/paper-engine.js"></script>
 <script src="/finance/js/paper-research.js"></script>
 <script src="/finance/js/workspace.js"></script>
+<script src="/finance/js/evidence-archive-ui.js"></script>
 <script src="/finance/js/fund-evidence.js"></script>
 <script src="/finance/js/evidence-ui.js"></script>
 <script src="/finance/js/paper-lab-ui.js"></script>

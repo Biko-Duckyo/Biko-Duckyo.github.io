@@ -16,3 +16,7 @@ body.bss-workspace .fin-main.fin-workbench{grid-template-columns:240px minmax(0,
 .fin-search-count{font-size:12px;color:var(--fin-fg-mute)}
 .fin-chips + .fin-chips{margin-top:8px}
 .fin-topbar [hidden]{display:none!important}
+.fin-ref-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fin-ref-chip{font:inherit;font-size:12px;line-height:1;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--fin-tint);color:var(--fg-dim);cursor:pointer;white-space:nowrap}
+.fin-ref-chip code,.fin-ref-chip{font-variant-numeric:tabular-nums}
+.fin-ref-chip:hover,.fin-ref-chip:focus-visible{border-color:var(--line-strong);color:var(--fg);outline:none}

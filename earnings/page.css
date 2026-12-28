@@ -1,0 +1,13 @@
+:root{color-scheme:light dark;--border:213 21% 85%;--muted-foreground:213 23% 35%;--primary:213 62% 39%;--paper:#fff;--canvas:#eef2f7;--ink:#172433}
+@media(prefers-color-scheme:dark){:root{--border:214 24% 28%;--muted-foreground:213 30% 76%;--primary:213 55% 80%;--paper:#192636;--canvas:#101822;--ink:#e5edf8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header,main{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+header{padding-block:20px;font-weight:650}
+main{padding-bottom:48px}
+a{color:hsl(var(--primary));text-underline-offset:3px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:10px 0 14px}
+select{font:inherit;padding:6px 10px;border:1px solid hsl(var(--border));border-radius:7px;background:var(--paper);color:inherit}
+#snapshot{padding:16px 20px;border:1px solid hsl(var(--border));border-radius:14px;background:var(--paper);min-height:68px}
+#snapshot .earnings-controls{margin-top:0}

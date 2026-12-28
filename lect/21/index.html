@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通 | Biko的个人小站</title><meta name="author" content="Biko"><meta name="copyright" content="Biko"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d1018"><meta name="description" content="先把“鼻腔给药”和“鼻脑递送”分开：嗅区只有 2–10 cm²、三条入脑通路快而少且不稳；再核对 POD、Onzetra Xsail 等装置的真实沉积数字（上鼻道 ≈50% ≠ 嗅上皮），说明为什么已获批的“鼻用中枢药”其实都走体循环跨血脑屏障；最后给出转化难点、监管现状与三层商业判断，以及判断一家“鼻脑”公司成色的三个硬指标。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通">
+<meta property="og:url" content="https://biko-duckyo.pages.dev/lect/21/index.html">
+<meta property="og:site_name" content="Biko的个人小站">
+<meta property="og:description" content="先把“鼻腔给药”和“鼻脑递送”分开：嗅区只有 2–10 cm²、三条入脑通路快而少且不稳；再核对 POD、Onzetra Xsail 等装置的真实沉积数字（上鼻道 ≈50% ≠ 嗅上皮），说明为什么已获批的“鼻用中枢药”其实都走体循环跨血脑屏障；最后给出转化难点、监管现状与三层商业判断，以及判断一家“鼻脑”公司成色的三个硬指标。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://biko-duckyo.pages.dev/img/banner.jpg">
+<meta property="article:published_time" content="2026-12-18T10:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:author" content="Biko">
+<meta property="article:tag" content="中枢神经系统">
+<meta property="article:tag" content="监管">
+<meta property="article:tag" content="血脑屏障">
+<meta property="article:tag" content="转化医学">
+<meta property="article:tag" content="鼻喷装置">
+<meta property="article:tag" content="鼻脑递送">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://biko-duckyo.pages.dev/img/banner.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通",
+  "url": "https://biko-duckyo.pages.dev/lect/21/",
+  "image": "https://biko-duckyo.pages.dev/img/banner.jpg",
+  "datePublished": "2026-12-18T10:00:00.000Z",
+  "dateModified": "2026-12-17T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Biko",
+      "url": "https://biko-duckyo.pages.dev"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://biko-duckyo.pages.dev/lect/21/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="manifest" href="/manifest.json"><meta name="msapplication-TileColor" content="#0d1018"><link rel="apple-touch-icon" sizes="180x180" href="/img/pwa/apple-touch-icon-180.png"><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/css/vendor/fontawesome.min.css?v=188eaf469afe"><link rel="stylesheet" href="/css/vendor/snackbar.min.css?v=a9fb1d56a55e" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/fancybox.min.css?v=0384c834d6c6" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d1018')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'f2f5fa')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#7E96B8","bgDark":"#1a2030","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script src="/js/custom/home-entry.js?v=e8c73227429d"></script><script src="/js/custom/chrome-glass.js?v=5c2fbc17cb59"></script><link rel="stylesheet" href="/css/access-gates.css?v=40d580b839a6"><script src="/js/custom/access-gates.js?v=7ee1fae5be52"></script><link rel="stylesheet" href="/css/vendor/katex/katex.min.css?v=9c9b59e92449"><link rel="stylesheet" href="/css/math-katex.css?v=74a541e30683"><link rel="stylesheet" href="/css/self-host-fonts.css?v=70074069b6cb"><link rel="stylesheet" href="/css/bili-embed.css?v=e619d883f11b"><link rel="stylesheet" href="/css/dock-read-progress.css?v=c65db3fc6099"><script src="/js/custom/beauty-boot.js?v=90f4c8a723f4"></script><script src="/js/custom/auto-daynight.js?v=78ce9792f8cb"></script><link rel="stylesheet" href="/css/beauty-panel.css?v=5b01a8d80c25"><link rel="stylesheet" href="/css/home-footer-fun.css?v=e7ca2c7fa9a8"><script>(function(){try{var p=location.pathname.replace(/\/?$/,"/");var s=new URLSearchParams(location.search).get("shell");if(s==="classic"||/^\/(image-editor|books|nanaly)\//.test(p))return;var d=document.documentElement;d.classList.add("bss-early");setTimeout(function(){if(!window.__bikoShellSample)d.classList.remove("bss-early")},3000)}catch(e){}})()</script><link rel="stylesheet" href="/css/common_layout.css?v=d6d7cc6f432f"><link rel="stylesheet" href="/css/custom.css?v=ef6a08304a91"><link rel="stylesheet" href="/css/custom_nav.css?v=8c6fcdf573e3"><link rel="stylesheet" href="/css/custom_article.css?v=01c5d7c78043"><link rel="stylesheet" href="/css/workspace-hierarchy.css?v=ba53c11e05a2"><link rel="stylesheet" href="/css/interaction-feedback.css?v=ec0ef29f5aaa"><script src="/js/custom/interaction-feedback.js?v=7360cdf2c1d3"></script><link rel="stylesheet" href="/css/home_dashboard.css?v=97041dd0c51c"><link rel="stylesheet" href="/css/biko-mood.css?v=ce12686412fc"><link rel="stylesheet" href="/css/home_hub.css?v=3054d6bae8fb"><link rel="stylesheet" href="/css/music_panel.css?v=33f1530cb6fc"><link rel="stylesheet" href="/css/music_page.css?v=3cc3c6572edf"><link rel="stylesheet" href="/css/biko_subpage.css?v=c1f65bc256bf"><link rel="stylesheet" href="/css/biko_theme_toggle.css?v=eabdb4cd8f5d"><link rel="stylesheet" href="/css/worklog_calendar.css?v=087364865b50"><link rel="stylesheet" href="/css/anime.css?v=0791264ca312"><link rel="stylesheet" href="/css/resources.css?v=51d90617cd9a"><link rel="stylesheet" href="/css/gallery_page.css?v=078a32155511"><link rel="stylesheet" href="/css/gallery_gate.css?v=3d6601a28f3a"><link rel="stylesheet" href="/css/tag-link.css?v=439c98786823"><link rel="stylesheet" href="/css/og-card.css?v=c51a9ddc09fa"><link rel="stylesheet" href="/css/rightmenu.css?v=3beb15117bfe"><link rel="stylesheet" href="/css/share-card.css?v=fa3b190888bd"><link rel="stylesheet" href="https://at.alicdn.com/t/c/font_3764468_7jp6rqh1vde.css"><script src="/js/custom/fontawesome-guard.js?v=1ecbbf4ccfe6"></script><link rel="stylesheet" href="/css/error404.css?v=f8aad872a46b"><script defer="" src="/js/error404.js?v=38276536fb44"></script><link rel="stylesheet" href="/css/site-search.css?v=53b955818e90"><link rel="stylesheet" href="/css/loading-rolling.css?v=98b8d497f74f"><meta name="apple-mobile-web-app-title" content="鸭喵屋"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Zfour/Butterfly-double-row-display@1.00/cardlistpost.min.css">
+<style>#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags:before {content:"\A";
+  white-space: pre;}#recent-posts > .recent-post-item >.recent-post-info > .article-meta-wrap > .tags > .article-meta__separator{display:none}</style>
+<link rel="stylesheet" href="/clock/clock.css?v=da21df19eae8"><link rel="stylesheet" href="/footer-beautify/runtime.min.css?v=a2c75d72ca5b" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiper.min.css?v=8087679cf0f7" media="print" onload="this.media='all'"><link rel="stylesheet" href="/swiper/swiperstyle.css?v=312c2f99bbbe" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/font-awesome-animation.min.css?v=10fa38d6f20b" media="defer" onload="this.media='all'"><link rel="stylesheet" href="/css/vendor/tag_plugins.css?v=4657dc7b7cbc" media="defer" onload="this.media='all'"><script src="/js/vendor/carousel-touch.js?v=92a0dea503b2"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/animate.min.css" media="print" onload="this.media='screen'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Biko的个人小站" type="application/atom+xml">
+<link rel="stylesheet" href="/css/adaptive-tools.css?v=1cdc4dfe135d"><script defer="" src="/js/custom/adaptive-tools.js?v=ed3e1b84047e"></script></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="eager"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Biko的个人小站</span></a><a class="nav-page-title" href="/"><span class="site-name">前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly/"><i class="fa-fw fas fa-heart"></i><span> butterfly主题</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title is-layered" data-full-title="前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通" aria-label="前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通"><span class="post-kicker"><a href="/archives/?q=%E5%89%8D%E6%B2%BF%E8%AE%B2%E4%B9%89" title="查看同系列文章">前沿讲义 21</a></span><span class="post-topic">鼻脑递送</span><span class="post-subtitle">装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通</span></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-18T10:00:00.000Z" title="发表于 2026-12-18 18:00:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-17T16:00:00.000Z" title="更新于 2026-12-18 00:00:00">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E6%B2%BF%E7%9F%A5%E8%AF%86%E8%AE%B2%E4%B9%89/">前沿知识讲义</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.6k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>“鼻脑递送（nose-to-brain）”和通常说的“鼻内给药（intranasal）”是两码事。鼻喷感冒药、鼻喷激素、偏头痛鼻喷、急救鼻喷，大多数只是<strong>经鼻黏膜吸收入血</strong>；真正谈得上“绕过血脑屏障”的，是药物经嗅神经、三叉神经或神经周围通道<strong>直接进入中枢</strong>的那一小部分。这一讲把解剖、装置、制剂、验证与商业五件事串起来，回答一个问题：这条路到底通不通。</p>
+<div class="note info flat"><p><strong>本讲要点</strong></p>
+<ul>
+<li>解剖：呼吸区占鼻黏膜 80–90%，嗅区只有 2–10 cm²（约 3–10%）；三条入脑通路“快、少、不稳”</li>
+<li>装置：传统泵到上鼻道的沉积 &lt;5%；POD 把上鼻道（UNS）沉积做到接近 50%——但 UNS 不等于嗅上皮</li>
+<li>已获批的“鼻用中枢药”没有一款靠绕过 BBB 上市，卖点都是更快吸收入血</li>
+<li>验证：物种差异、大体积给药造成的黏膜损伤、EMA/FDA 无专项指南，使神经退行性疾病无人问津</li>
+<li>商业：短期看装置 + 高活性小分子，中期看 UNS 平台的 BD，长期才是生物制品期权</li>
+</ul>
+</div>
+
+<h2 id="一、解剖：一个很小的“后门”"><a href="#一、解剖：一个很小的“后门”" class="headerlink" title="一、解剖：一个很小的“后门”"></a>一、解剖：一个很小的“后门”</h2><p><img src="/img/nose-to-brain/fig1-routes.svg?v=5e90ccf7e75c" alt="鼻腔三段与三条入脑通路" decoding="async" loading="lazy" width="980" height="600"></p>
+<p><em>图 1　鼻腔的三个分区与三条入脑通路。呼吸区占鼻黏膜 80–90%，血管床密集，是“鼻腔给药→体循环”的主场；嗅区在鼻腔顶部，面积仅 2–10 cm²，含嗅感觉神经元，轴突穿过筛板进入嗅球——只有落在这一小块上的药物，才谈得上绕过血脑屏障 [3,4,6]。</em></p>
+<p>鼻腔从外到内分三部分，功能与面积差得很远：</p>
+<table>
+<thead>
+<tr>
+<th>分区</th>
+<th>面积</th>
+<th>上皮</th>
+<th>主要功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>鼻前庭</td>
+<td>约 0.6 cm²</td>
+<td>复层鳞状上皮</td>
+<td>过滤、屏障，吸收可忽略</td>
+</tr>
+<tr>
+<td>呼吸区</td>
+<td>约 130–150 cm²（占 80–90%）</td>
+<td>假复层纤毛柱状上皮</td>
+<td>加温加湿、挡尘；血管床密集，是鼻腔吸收的主体</td>
+</tr>
+<tr>
+<td>嗅区</td>
+<td>2–10 cm²（约 3–10%，不同文献 1.25–10% 都有）</td>
+<td>嗅上皮：嗅感觉神经元、支持细胞、基底细胞、Bowman 腺</td>
+<td>嗅觉；神经元轴突穿过筛板进入嗅球</td>
+</tr>
+</tbody></table>
+<p>嗅区之所以特别，是因为嗅感觉神经元是体内少数直接暴露在体表（黏膜表面）又向中枢伸出轴突的神经元，这给了药物三条空隙可钻的“入脑路径”：</p>
+<ol>
+<li><strong>嗅神经胞内通路</strong>：药物被嗅感觉神经元内吞，囊泡沿轴突运输到嗅球。但轴突运输只有每天几十毫米量级，属于小时到天级的慢通道；小鼠研究里“几十分钟就检出”并不能改变胞内运输本身很慢这一事实 [11]。</li>
+<li><strong>神经周围—脑脊液通路</strong>：药物穿过嗅上皮进入固有层，沿嗅神经周围间隙、淋巴汇入蛛网膜下腔脑脊液，再随 CSF 对流扩散至全脑。这是<strong>最主要的快速路</strong>：动物实验里 5 min 即可在 CSF 检出，10 min 左右嗅球达峰，30 min 扩散到更远脑区 [11]。代价是流量极小、个体差异极大——遇一次鼻炎、换一个喷法，结果就能差好几倍。</li>
+<li><strong>三叉神经通路</strong>：呼吸区黏膜由筛前神经（眼支）与后鼻神经（上颌支）支配，胞体在三叉神经节，投射到脑干三叉神经核。它覆盖面积大，是“呼吸区也能入脑”的解剖基础；但证据强度弱于嗅通路 [6]。</li>
+</ol>
+<p>还有一条占大头的路常被混在“鼻脑”叙事里：<strong>呼吸区血管床 → 体循环 → 跨血脑屏障</strong>。它和“绕过 BBB”是相反的机制，却是绝大多数鼻用中枢药真正起效的方式。</p>
+<h2 id="二、装置：决定药物落在哪里"><a href="#二、装置：决定药物落在哪里" class="headerlink" title="二、装置：决定药物落在哪里"></a>二、装置：决定药物落在哪里</h2><p>鼻脑递送装置常被当成配套附件，但它直接决定沉积位置、剂量重复性与暴露量；换个装置，有时相当于换了个产品。</p>
+<p>主流的手压鼻喷泵为“大面积黏膜、系统吸收”设计：喷出的雾云主要落在鼻前庭和鼻腔前中部，<strong>只有不到 5% 到达上鼻道（UNS）</strong>[1]。改变游戏规则的是推进剂驱动与呼气驱动两条路线：</p>
+<ul>
+<li><strong>POD（Precision Olfactory Delivery，Impel）</strong>：用氢氟烷推进剂 HFA-134a 把药液以窄羽流和双相发射（先射出药滴，再用残余气体推深）送进上鼻道。代表产品 <strong>Trudhesa（双氢麦角胺）</strong> 于 2021 年 9 月 2 日获 FDA 批准 [13]；SPECT 研究显示，与传统鼻喷相比，POD 在上鼻道的沉积显著增加，<strong>接近 50%</strong> [1,2]。</li>
+<li><strong>呼气驱动的双向装置（OptiNose 技术）</strong>：患者含住吹嘴呼气，软腭闭合、封闭鼻咽，气流把干粉带进上后鼻道而不进咽部或肺。产品 <strong>Onzetra Xsail（舒马曲坦干粉，22 mg，两鼻各 11 mg）</strong> 于 2016 年 1 月 27 日获 FDA 批准 [12,14]。优点是重复性好，缺点是要求患者配合一套吹气动作——对急性发作、认知障碍或运动障碍的中枢病患者并不友好。</li>
+<li><strong>其它在研平台</strong>：Aptar 的单剂量/多剂量泵、SipNose（2024 年 10 月被 Aptar 收购其鼻腔装置资产）、各类干粉与雾化装置 [22]。常被列为“鼻脑新平台”的 Quattrii，公开资料更多是<strong>经口吸入干粉</strong>（如 GLP-1）方向，与鼻脑的关系需另核 [23]。</li>
+<li><strong>更“硬”的办法</strong>：外磁场导航铁磁微球（约 15 µm）——人体鼻腔 CFD 模拟显示，优化粒径、磁体布局与喷射角后嗅区沉积可达 45%（对照 0.7%，约 64 倍；另一篇为 65 倍）[17]；或超声 + 微泡暂时打开血脑屏障配合鼻喷——前者要外部设备、固定姿势与批次一致，后者有组织损伤风险。</li>
+</ul>
+<p><img src="/img/nose-to-brain/fig2-deposition.svg?v=e75e1cb57867" alt="不同装置与口径下的鼻腔沉积数字" decoding="async" loading="lazy" width="980" height="570"></p>
+<p><em>图 2　“沉积率”必须看口径。蓝色是上鼻道（UNS）沉积：传统泵 &lt;5%，POD 接近 50%；橙色是嗅区/嗅裂沉积：常规鼻喷在鼻铸型里只有 0.7–4.6%，优化单向干粉可到 44%，高推力 pMDI 约 42%；灰色是磁导航的 CFD 模拟（45%）[1,2,17,18,19]。</em></p>
+<p>这里要拆穿一个常见的概念滑移：<strong>POD 的“接近 50%”是上鼻道 UNS 沉积，不是嗅上皮沉积。</strong> UNS 里除了嗅上皮，还有上鼻甲的大片呼吸上皮，而嗅上皮只有约 5 cm²、占鼻腔面积约 3% [2,3]。同样是“45%”，一个来自人体 SPECT 的上鼻道沉积，一个来自 CFD 模拟的嗅区沉积，一个是鼻铸型里优化出来的嗅区沉积——口径不同，不能直接横比。</p>
+<h2 id="三、制剂：溶液、凝胶、干粉、纳米载体"><a href="#三、制剂：溶液、凝胶、干粉、纳米载体" class="headerlink" title="三、制剂：溶液、凝胶、干粉、纳米载体"></a>三、制剂：溶液、凝胶、干粉、纳米载体</h2><ul>
+<li><strong>溶液</strong>：工艺成熟、成本低、粒径可控；但纤毛不停摆动，黏液纤毛清除在 15–30 min 内就把药清走。</li>
+<li><strong>凝胶</strong>：提高黏度以延长滞留；温敏、离子响应、pH 响应都是同一思路。问题在于<strong>黏度与雾化的矛盾</strong>：太稠喷不成雾，太稀等于溶液；而且已有研究表明，黏度升高会把沉积位置<strong>推向前方</strong>——滞留与区域沉积并不是两个能独立调节的变量。</li>
+<li><strong>干粉</strong>：稳定性好、无需冷链、起效快；但对装置与呼吸配合要求更高。</li>
+<li><strong>纳米载体</strong>（脂质体、纳米乳、聚合物颗粒、细胞外囊泡）：能改变黏膜穿透与颗粒运输，例如 &lt;50 nm 的脂质纳米载体比 &gt;100 nm 者在大鼠脑与 CSF 中 AUC 更高 [9,10]。但“纳米”只是结构特征，不能直接等同于入脑优势。</li>
+</ul>
+<h2 id="四、验证为什么难：三堵墙"><a href="#四、验证为什么难：三堵墙" class="headerlink" title="四、验证为什么难：三堵墙"></a>四、验证为什么难：三堵墙</h2><p><strong>第一堵墙是物种差异。</strong> 啮齿类的嗅区约占鼻腔 50–55%，人类只有 3–10%；人的嗅区还藏在距鼻孔 4–7 cm 的鼻腔顶部；按体重归一化，大鼠嗅区沉积率可高出人数十倍到一百多倍 [6,20,21]。单纯按体重或体表面积换算剂量并不可靠，“小鼠的脑内暴露比人高两个数量级”是方向正确的量级判断，但它是解剖与沉积层面的差异，不是实测的人群暴露比较。</p>
+<p><strong>第二堵墙是动物实验本身的做法。</strong> 一篇常被引用的分析指出：人类单侧鼻腔给药体积超过 100 µL 就会造成黏膜损伤——换算到啮齿类，相当于每侧 ≥10 µL；而大量鼻脑递送文献的给药体积恰好就在这个范围，还需要麻醉、仰卧甚至倒置。<strong>局部黏膜损伤本身，可能正是大分子进入脑脊液的最主要途径</strong>；而在人身上用不造成损伤的 70 µL 给药时，小分子在 CSF 中检不出 [25]。这意味着很多“鼻脑成功”的动物数据，可能部分来自损伤后的旁路，而不是生理性的神经通路。</p>
+<p><strong>第三堵墙是监管。</strong> FDA 与 EMA 目前都没有鼻脑递送的专项指南；EMA 2024 年 4 月发布的吸入与鼻用药品质量指南草案（EMA/CHMP/20607/2024）只谈药学质量（CMC），终稿 2025 年 7 月发布、2026 年 2 月生效，并不构成“鼻脑递送评价框架”[15,16]。此外，FDA 对 Trudhesa 要求做了 24 周上鼻道重复给药安全性评估 [2]——这类成本只有商业化后期才愿意承担。</p>
+<p>三个可行的验证方向是 <strong>CFD 沉积 + PBPK 转运 + 人体影像校准（SPECT/PET/MRI）</strong>。现实结果是：开发公司理性地选择“好批的”——急症、偏头痛、麻醉前给药，终点客观、周期短、装置成熟；真正改变疾病进程的神经退行性疾病，没人愿意先碰。</p>
+<h2 id="五、商业现实：两端拥挤，中间空"><a href="#五、商业现实：两端拥挤，中间空" class="headerlink" title="五、商业现实：两端拥挤，中间空"></a>五、商业现实：两端拥挤，中间空</h2><p>把已获批的鼻用中枢药摊开看，会发现一个不太好看的事实：<strong>没有一款是靠“绕过血脑屏障”拿到适应症的。</strong></p>
+<ul>
+<li>舒马曲坦、佐米曲普坦、咪达唑仑、地西泮：经鼻黏膜血管吸收入血，再跨 BBB 起效，鼻喷卖的是“快、不用打针”。</li>
+<li>Trudhesa（POD）与 Onzetra Xsail：确实把药送到上鼻道，但临床获益主要来自上鼻道丰富的血管床吸收更强——STOP 101 对比传统鼻喷，Cmax 提高约 4 倍，绝对生物利用度 59% vs 15% [2]。</li>
+</ul>
+<p>换句话说，<strong>“鼻脑递送”目前更多是装置公司的叙事，而不是临床可验证的机制</strong>；它的商业价值暂时附着在“更好的鼻腔吸收”上。</p>
+<p>机会可以分三层看：</p>
+<ol>
+<li><strong>短期（2–3 年）最扎实</strong>：装置 + 高活性小分子，走 505(b)(2) / 2.2 类改良新药。癫痫急救、偏头痛、术前镇静——终点客观、监管熟悉，竞争在装置与 PK。</li>
+<li><strong>中期看 BD</strong>：上鼻道（UNS）递送平台本身被大药企买。Aptar 收购 SipNose 就是例证 [22]；国内缺的是装置与人体沉积数据，不是配方。</li>
+<li><strong>长期是期权</strong>：siRNA、AAV、单抗走嗅神经/神经周围途径，科学想象最大、验证成本最高。人体嗅区只有几平方厘米、没有监管路径、还要 24 周上鼻道安全性数据——短期不会出产品，只适合作为 BD 标的，而不是研发主线。</li>
+</ol>
+<p>要判断一家“鼻脑”公司成色，只盯三个硬指标：<strong>有没有直接入脑的证据</strong>（CSF、影像、PK 质量平衡）；<strong>人体上的嗅区（不是 UNS）沉积数据</strong>；<strong>上鼻道重复给药安全性</strong>。三样都没有，它就只是“更好的鼻喷”。</p>
+<h2 id="六、结论"><a href="#六、结论" class="headerlink" title="六、结论"></a>六、结论</h2><p>鼻子确实连着大脑，但那道“后门”只有 2–10 cm²，通道快而少、流量小、变异大；能规模化复制并拿到批文的，目前全是走前门（体循环跨 BBB）的改良。鼻脑递送值得押注的是<strong>装置与入脑证据</strong>，而不是概念本身：先把药真正送到嗅上皮、证明它真的绕过了屏障，再谈治疗神经退行性疾病。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><ul>
+<li>[1] W. Cooper et al., <em>Delivery of Dihydroergotamine Mesylate to the Upper Nasal Space for the Acute Treatment of Migraine: Technology in Action</em>, J. Aerosol Med. Pulm. Drug Deliv. (2022). <a target="_blank" rel="noopener" href="https://www.liebertpub.com/doi/pdf/10.1089/jamp.2022.0005">PDF</a></li>
+<li>[2] S. B. Shrewsbury, <em>The Upper Nasal Space: Option for Systemic Drug Delivery, Mucosal Vaccines and “Nose-to-Brain”</em>, Pharmaceutics 2023, 15(6), 1720. <a target="_blank" rel="noopener" href="https://www.mdpi.com/1999-4923/15/6/1720/htm">链接</a></li>
+<li>[3] <em>Anatomical and Histological Factors Affecting Intranasal Drug and Vaccine Delivery</em>, Curr. Drug Deliv. (2012). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3480721/">PMC</a></li>
+<li>[4] <em>Nanotherapeutics for Nose-to-Brain Drug Delivery: An Approach to Bypass the Blood Brain Barrier</em>, Pharmaceutics 2021, 13(12), 2049. <a target="_blank" rel="noopener" href="https://www.mdpi.com/1999-4923/13/12/2049">链接</a></li>
+<li>[5] <em>The human olfactory mucosa</em>（综述）. <a target="_blank" rel="noopener" href="https://www.neurocare.gr/pdfs/Escada.pdf">PDF</a></li>
+<li>[6] <em>Differential targeting of olfactory epithelium and respiratory epithelium in nose-to-brain drug delivery</em> (2025). <a target="_blank" rel="noopener" href="https://www.tandfonline.com/article/10.1080/17425247.2025.2568093">链接</a></li>
+<li>[7] <em>Redefining intranasal brain delivery: from nasal entry to meaningful parenchymal and cellular exposure</em> (2026). <a target="_blank" rel="noopener" href="https://www.tandfonline.com/doi/full/10.1080/10717544.2026.2738285">链接</a></li>
+<li>[8] <em>Intranasal drug delivery: opportunities and toxicologic challenges during drug development</em>, Drug Deliv. Transl. Res. (2021). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7829061/">PMC</a></li>
+<li>[9] <em>Nose to Brain Delivery of Phenytoin Sodium Loaded Nano Lipid Carriers</em>, Pharmaceutics 2021, 13(10), 1640. <a target="_blank" rel="noopener" href="https://www.mdpi.com/1999-4923/13/10/1640">链接</a></li>
+<li>[10] <em>Recent Advances in Intranasal Administration for Brain-Targeting Delivery</em>, Int. J. Nanomedicine (2024). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10898487/">PMC</a></li>
+<li>[11] <em>Evaluation of Recent Intranasal Drug Delivery Systems to the Central Nervous System</em>, Pharmaceutics 2022, 14(3), 629. <a target="_blank" rel="noopener" href="https://www.mdpi.com/1999-4923/14/3/629/html">链接</a></li>
+<li>[12] Onzetra Xsail (sumatriptan nasal powder) 处方资料，FDA 2016。 <a target="_blank" rel="noopener" href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/206099Orig1s000lbl.pdf">PDF</a></li>
+<li>[13] Impel Pharmaceuticals 424B4：Trudhesa 于 2021 年 9 月 2 日获 FDA 批准。 <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1445499/000119312521269949/d593533d424b4.htm">链接</a></li>
+<li>[14] Avanir 新闻稿：ONZETRA Xsail 2016 年 1 月获 FDA 批准并于 5 月上市。 <a target="_blank" rel="noopener" href="https://www.prnewswire.com/news-releases/avanir-pharmaceuticals-announces-us-launch-and-availability-of-onzetra-xsail-for-the-acute-treatment-of-migraine-in-adults-300268854.html">链接</a></li>
+<li>[15] EMA, <em>Pharmaceutical quality of inhalation and nasal products</em>（质量指南页面，终稿 2025-07 发布，2026-02-01 生效）. <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/pharmaceutical-quality-inhalation-nasal-products-scientific-guideline">链接</a></li>
+<li>[16] EMA 草案 <em>Guideline on the pharmaceutical quality of inhalation and nasal medicinal products</em>, EMA/CHMP/20607/2024（2024-04-12）. <a target="_blank" rel="noopener" href="https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-pharmaceutical-quality-inhalation-nasal-medicinal-products-revision-1_en.pdf">PDF</a></li>
+<li>[17] <em>Improving intranasal delivery of neurological nanomedicine to the olfactory region using magnetophoretic guidance of microsphere carriers</em>, Int. J. Nanomedicine (2015). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4334328/">PMC</a></li>
+<li>[18] <em>Laminar Fluid Ejection for Olfactory Drug Delivery: A Proof of Concept Study</em>. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11655101/">PMC</a></li>
+<li>[19] <em>Instillation of a Dry Powder in Nasal Casts: Parameters Influencing the Olfactory Deposition With Uni- and Bi-Directional Devices</em>, Front. Med. Technol. (2022). <a target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/medical-technology/articles/10.3389/fmedt.2022.924501/full">链接</a></li>
+<li>[20] <em>Correlation of regional deposition dosage for inhaled nanoparticles in human and rat olfactory</em>, Part. Fibre Toxicol. (2019). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6346518/">PMC</a></li>
+<li>[21] <em>Bdnf mRNA-LNP Drives Nasal Epithelial BDNF Production and Improves Cognition in Aged and Alzheimer’s Disease Mouse Models</em>, Adv. Sci. (2026). <a target="_blank" rel="noopener" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.78225">链接</a></li>
+<li>[22] <em>Aptar acquires SipNose nasal delivery technology</em>（2024-10）. <a target="_blank" rel="noopener" href="https://www.oindpnews.com/2024/10/aptar-acquires-sipnose-nasal-delivery-technology/">链接</a></li>
+<li>[23] <em>CHI and INTO Alliance partner to advance inhaled GLP-1 therapy with Quattrii DPI</em>（2026-12）. <a target="_blank" rel="noopener" href="https://international-biopharma.com/chi-and-into-alliance-partner-to-advance-inhaled-glp-1-therapy-with-quattrii-dpi/">链接</a></li>
+<li>[24] <em>Intranasal versus intravenous AAV delivery: a comparative analysis of brain-targeting efficiency</em>, Gene Therapy (2025). <a target="_blank" rel="noopener" href="https://www.nature.com/articles/s41434-025-00585-y">链接</a></li>
+<li>[25] <em>Blood-Brain Barrier and Delivery of Protein and Gene Therapeutics to Brain</em>（Trans-nasal 部分）, Front. Aging Neurosci. 2019. <a target="_blank" rel="noopener" href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2019.00373/full">链接</a></li>
+</ul>
+<div class="note info simple"><p><strong>「前沿讲义」系列导航</strong> · 上一篇：<a href="/lect/20/">前沿讲义 20 · CEST 纳米探针：把化学事件翻译成“单位探针的可见度”</a> ｜ <a href="/lect/01/">系列首篇</a> ｜ 下一篇：<a href="/lect/22/">前沿讲义 22 · 微滴式数字 PCR（ddPCR）：把扩增曲线换成计数——原理、边界与临床坐标</a></p>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev">Biko</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://biko-duckyo.pages.dev/lect/21/">https://biko-duckyo.pages.dev/lect/21/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://biko-duckyo.pages.dev" target="_blank">Biko的个人小站</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E8%A1%80%E8%84%91%E5%B1%8F%E9%9A%9C/">血脑屏障</a><a class="post-meta__tags" href="/tags/%E9%BC%BB%E8%84%91%E9%80%92%E9%80%81/">鼻脑递送</a><a class="post-meta__tags" href="/tags/%E9%BC%BB%E5%96%B7%E8%A3%85%E7%BD%AE/">鼻喷装置</a><a class="post-meta__tags" href="/tags/%E4%B8%AD%E6%9E%A2%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F/">中枢神经系统</a><a class="post-meta__tags" href="/tags/%E8%BD%AC%E5%8C%96%E5%8C%BB%E5%AD%A6/">转化医学</a><a class="post-meta__tags" href="/tags/%E7%9B%91%E7%AE%A1/">监管</a></div><div class="post-share"><div class="social-share" data-image="/img/banner.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer=""></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/exp/01/" title="实验笔记 01 · 1 μm 与 3 μm 磁珠的抗体偶联容量：几何上限、随机取向与实测口径"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" decoding="async" loading="lazy"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">实验笔记 01 · 1 μm 与 3 μm 磁珠的抗体偶联容量：几何上限、随机取向与实测口径</div></div><div class="info-2"><div class="info-item-1">从一份流传的“1 μm / 3 μm 磁珠抗体偶联量”计算笔记出发，逐项复核其算术，补上原笔记没算的那一半——随机 NHS 偶联的几何天花板只有端立上限的 51%；再解释为什么厂家标称常超过理论值（投料 vs 结合 vs 口径），以及密度、取向工程、粒径选择与载量测定上可操作的六条建议。</div></div></div></a><a class="pagination-related" href="/lect/20/" title="前沿讲义 20 · CEST 纳米探针：把化学事件翻译成“单位探针的可见度”"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" decoding="async" loading="lazy"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">前沿讲义 20 · CEST 纳米探针：把化学事件翻译成“单位探针的可见度”</div></div><div class="info-2"><div class="info-item-1">从 CEST 的两池交换物理讲起，核对五个常被引用的 CEST 纳米探针——SA–PDA、Fe₃O₄@MnO₂@CMCS、NapYpSA、pyropCEST 与 GC——的原始出处与数字，纠正“完全独立于弛豫机制”“信号由事件而非浓度决定”“第三代探针”这三句话，并给出一个在物理上站得住的总结。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/conf/04/" title="NCASI 2026 参会笔记（三续）· MRI 赋能 BCI、精神影像期刊、穿戴脑电与弥散脑成像"><img class="cover" src="/img/banner.jpg?v=9bdc42ccf753" alt="cover" decoding="async" loading="lazy"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-25</div><div class="info-item-2">NCASI 2026 参会笔记（三续）· MRI 赋能 BCI、精神影像期刊、穿戴脑电与弥散脑成像</div></div><div class="info-2"><div class="info-item-1">第四批照片归纳：MRI 破解侵入式 BCI 临床转化、fMRI-TMS 实时导航、FUS 微泡血脑屏障开放、术后多模态评估；Psychoradiology 期刊概况；中电云脑穿戴脑电头环与多模式神经调控图谱；单细胞电化学调控与 NO 稳态；弥散 MRI 轴突直径估计、电镜跨模态验证与 DIMOND 建模。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=ee6438cb62a8" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" decoding="async" loading="lazy"></div><div class="author-info-name">Biko</div><div class="author-info-description">一只努力学习的菜鸟甜甜圈～</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">78</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">297</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Biko-Duckyo"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Biko-Duckyo" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:1078857679@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=50&amp;fromSubId=1&amp;subcmd=all&amp;uin=1078857679" target="_blank" title="QQ"><i class="iconfont icon-qq" style="color: #12b7f5;"></i></a><a class="social-icon" href="https://www.zhihu.com/people/qin-chao-10-90" target="_blank" title="Zhihu"><i class="iconfont icon-zhihu" style="color: #0084ff;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">Biko的个人小站！
+一只全面发展的菜鸟甜甜圈~
+<span class="biko-marquee" role="marquee" aria-label="双手合十成为自己的神，自己所信念的即是信仰"><span class="biko-marquee__track"><span class="biko-marquee__item">双手合十成为自己的神，自己所信念的即是信仰</span><span class="biko-marquee__item" aria-hidden="true">双手合十成为自己的神，自己所信念的即是信仰</span></span></span>微信号：15651005256
+QQ号：1078857679</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%A7%A3%E5%89%96%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%BE%88%E5%B0%8F%E7%9A%84%E2%80%9C%E5%90%8E%E9%97%A8%E2%80%9D"><span class="toc-number">1.</span> <span class="toc-text">一、解剖：一个很小的“后门”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%A3%85%E7%BD%AE%EF%BC%9A%E5%86%B3%E5%AE%9A%E8%8D%AF%E7%89%A9%E8%90%BD%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="toc-number">2.</span> <span class="toc-text">二、装置：决定药物落在哪里</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%88%B6%E5%89%82%EF%BC%9A%E6%BA%B6%E6%B6%B2%E3%80%81%E5%87%9D%E8%83%B6%E3%80%81%E5%B9%B2%E7%B2%89%E3%80%81%E7%BA%B3%E7%B1%B3%E8%BD%BD%E4%BD%93"><span class="toc-number">3.</span> <span class="toc-text">三、制剂：溶液、凝胶、干粉、纳米载体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%AA%8C%E8%AF%81%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9A%BE%EF%BC%9A%E4%B8%89%E5%A0%B5%E5%A2%99"><span class="toc-number">4.</span> <span class="toc-text">四、验证为什么难：三堵墙</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%95%86%E4%B8%9A%E7%8E%B0%E5%AE%9E%EF%BC%9A%E4%B8%A4%E7%AB%AF%E6%8B%A5%E6%8C%A4%EF%BC%8C%E4%B8%AD%E9%97%B4%E7%A9%BA"><span class="toc-number">5.</span> <span class="toc-text">五、商业现实：两端拥挤，中间空</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%BB%93%E8%AE%BA"><span class="toc-number">6.</span> <span class="toc-text">六、结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-number">7.</span> <span class="toc-text">参考文献</span></a></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/img/banner.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2022 - 2026 By Biko</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">Welcome to <a href="/">YaMiaoWu</a>!<span class="footer-welcome-heart" aria-hidden="true">♥</span><p><a target="_blank" href="https://hexo.io/"><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" title="博客框架为Hexo" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://butterfly.js.org/"><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" title="主题采用butterfly" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://www.jsdelivr.com/"><img src="https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&amp;logo=jsDelivr" title="本站使用JsDelivr为静态资源提供CDN加速" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="https://github.com/"><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" title="本站项目由Gtihub托管" decoding="async" loading="lazy"></a>&nbsp;<a target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=Claris" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可" decoding="async" loading="lazy"></a></p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/js/tw_cn.js?v=5.7.0"></script><script src="/js/vendor/fancybox.umd.min.js?v=d4a6e2d6f476"></script><script src="/js/vendor/instantpage.min.js?v=8e4c6f7c8015" type="module"></script><script src="/js/vendor/snackbar.min.js?v=34eaac416486"></script><div class="js-pjax"></div><script defer="" data-pjax="">(function(){function rm(){var n=document.getElementById('nav');if(n&&n.parentNode)n.parentNode.removeChild(n)}if(document.readyState!=='loading')rm();else document.addEventListener('DOMContentLoaded',rm);document.addEventListener('pjax:complete',rm)})()</script><script defer="" data-pjax="" src="/js/custom/footer_butterfly.js?v=efac2e01dd43"></script><script defer="" data-pjax="" src="/js/custom/fireflies.js?v=ffb55c2208cc"></script><div id="menu-container" class="menu-container"><div class="biko-nav"><button class="bn-burger" type="button" onclick="Navvisible()" aria-label="打开菜单" aria-controls="bn-mobile-nav" aria-expanded="false"><i class="fas fa-bars"></i></button><span class="bn-page-title">前沿讲义 21 · 鼻脑递送：装置、证据与商业现实——绕过血脑屏障的那条路，到底通不通</span><div class="bn-left"><span class="bn-weather" id="he-plugin-simple"></span><span class="bn-clock" id="message-date-box"></span></div><ul class="bn-menu"><li class="menu-item-main"><a class="site-page" href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a></li><li class="menu-item-main"><a class="site-page" href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a></li><li class="menu-item-main"><a class="site-page" href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a></li><li class="menu-item-main has-child"><span class="menu-item-parent"><button type="button" class="site-page" role="button" aria-expanded="false"><i class="fas fa-heartbeat fa-fw"></i><span>闲趣</span></button></span><a class="site-page menu-item-child" href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a class="site-page menu-item-child" href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a class="site-page menu-item-child" href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a></li><li class="menu-item-main"><a class="site-page" href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a></li><li class="menu-item-main"><a class="site-page" href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a></li><li class="menu-item-main"><a class="site-page" href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></li></ul><div class="bn-right"><div id="search-button"><a class="bn-icon social-icon search" title="搜索" role="button" tabindex="0" aria-label="搜索" data-bn-label="搜索"><i class="fas fa-search"></i></a></div><a class="bn-icon icon-V" data-bn-no-label="true" onclick="switchNightMode()" title="浅色/深色模式切换" role="button" tabindex="0" aria-label="明暗切换" data-bn-label="明暗"><svg width="23" height="23" viewBox="0 0 1024 1024" aria-hidden="true"><use id="modeicon" xlink:href="#icon-sun"></use></svg><svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 1024 1024"><path d="M960 512l-128 128v192h-192l-128 128-128-128H192v-192l-128-128 128-128V192h192l128-128 128 128h192v192z" fill="#FFD878"></path><path d="M736 512a224 224 0 1 0-448 0 224 224 0 1 0 448 0z" fill="#FFE4A9"></path><path d="M512 320c105.888 0 192 86.112 192 192s-86.112 192-192 192-192-86.112-192-192 86.112-192 192-192m0-32a224 224 0 1 0 0 448 224 224 0 0 0 0-448z" fill="#4D5152"></path></symbol><symbol id="icon-moon" viewBox="0 0 1024 1024"><path d="M611.37 167.08a445.01 445.01 0 0 1-38.4 161.83 477.82 477.82 0 0 1-244.74 244.4 445.14 445.14 0 0 1-161.1 38.06 85.08 85.08 0 0 0-65.07 135.72A462.08 462.08 0 1 0 747.09 102.06 85.08 85.08 0 0 0 611.37 167.08z" fill="#FFB531"></path></symbol></defs></svg></a></div></div></div><dialog id="bn-mobile-nav" aria-labelledby="bn-mobile-nav-title"><header class="bn-drawer-head"><h2 id="bn-mobile-nav-title">网站导航</h2><button type="button" data-nav-close="" aria-label="关闭菜单"><i class="fas fa-times" aria-hidden="true"></i></button></header><nav class="bn-drawer-links" aria-label="全站导航"><a href="/"><i class="fas fa-home fa-fw"></i><span>鸭喵屋</span></a><a href="/calendar/"><i class="fas fa-calendar-day fa-fw"></i><span>迹录</span></a><a href="/archives/"><i class="fas fa-list fa-fw"></i><span>随笔</span></a><a href="/galleryGroup/"><i class="fas fa-images fa-fw"></i><span>相册</span></a><a href="/music/"><i class="fas fa-music fa-fw"></i><span>音乐</span></a><a href="/anime/"><i class="fas fa-tv fa-fw"></i><span>追番</span></a><a href="/scholar/"><i class="fas fa-book fa-fw"></i><span>研思</span></a><a href="/finance/"><i class="fas fa-wallet fa-fw"></i><span>金库</span></a><a href="/resources/"><i class="fas fa-bookmark fa-fw"></i><span>百宝箱</span></a></nav><section class="bn-drawer-tools" aria-label="页面工具"><h3>页面工具</h3><div id="bn-page-tools"></div></section></dialog><script defer="" data-pjax="" src="/js/custom/nav.js?v=c3e4f7a08c2d"></script><link rel="stylesheet" href="/css/desktop-shell-sample.css?v=08507df9a0df"><link rel="stylesheet" href="/css/desktop-shell-pages.css?v=945201570e3b"><link rel="stylesheet" href="/css/desktop-shell-media.css?v=78eb766ca75c"><link rel="stylesheet" href="/css/desktop-shell-workspaces.css?v=2607aa27ee45"><link rel="stylesheet" href="/css/visual-foundations.css?v=17ef00efcd9f"><link rel="stylesheet" href="/css/chrome-glass.css?v=03d7a841a9d1"><link rel="stylesheet" href="/css/qrcode-electric.css?v=a2dd3cb2f0bb"><script defer="" data-pjax="" src="/js/custom/tool-electric.js?v=2e882b6277aa"></script><link rel="stylesheet" href="/css/private-workspaces.css?v=cd5530ce7529"><link rel="stylesheet" href="/css/ui-controls.css?v=4370dc749ed2"><script defer="" data-pjax="" src="/js/custom/desktop-shell-sample.js?v=a4507d81e256"></script><script defer="" data-pjax="" src="/js/custom/site-search.js?v=9e5231775ae5"></script><link rel="stylesheet" href="/css/code-image.css?v=a6b79d12778c"><script defer="" data-pjax="" src="/js/custom/code-image.js?v=15172ee558ae"></script><script defer="" data-pjax="" src="/js/custom/article-reading.js?v=e35c8cdbb5da"></script><script defer="" data-pjax="" src="/js/custom/music_button.js?v=a0478c111163"></script><script defer="" data-pjax="" src="/js/custom/page_footer.js?v=3f1476b66eef"></script><script defer="" data-pjax="" src="/js/custom/music_page.js?v=2fcce2f6668c"></script><script defer="" data-pjax="" src="/js/custom/worklog_calendar.js?v=467bc6d05227"></script><script defer="" data-pjax="" src="/js/custom/gallery_seal.js?v=60c724a36cfb"></script><script defer="" data-pjax="" src="/js/custom/gallery_page.js?v=bd3f225f51d6"></script><script defer="" data-pjax="" src="/js/custom/home_hub.js?v=eedc35c702a5"></script><script defer="" data-pjax="" src="/js/custom/banner_parallax.js?v=72e7f2c0aac0"></script><script>function endStalledPreloader(){var lb=document.querySelector('#loading-box:not(.loaded)');if(lb){lb.classList.add('loaded');document.body.style.overflow='';}}setTimeout(endStalledPreloader,3000);document.addEventListener('pjax:complete',function(){setTimeout(endStalledPreloader,1500);});</script><script defer="" data-pjax="" src="/js/custom/loading_rolling.js?v=725eea86c5d9"></script><script data-pjax="" defer="" src="/js/custom/fixed_card_widget.js?v=05efec571ba4"></script><script data-pjax="" defer="" src="/js/custom/title_hover.js?v=779ec4e8c707"></script><script>function injectWechatCapsule(){var icons=document.getElementById('site_social_icons');if(icons&&!document.getElementById('wechat-capsule')){var w=document.createElement('div');w.id='wechat-capsule';w.innerHTML='<i class=\"fab fa-weixin\"></i><span>微信：15651005256</span>';icons.parentNode.insertBefore(w,icons.nextSibling);}}if(document.readyState!=='loading'){injectWechatCapsule();}else{document.addEventListener('DOMContentLoaded',injectWechatCapsule);}document.addEventListener('pjax:complete',function(){setTimeout(injectWechatCapsule,300);});</script><script data-pjax="" defer="" src="/js/custom/runtime_fallback.js?v=d4020843a29c"></script><link rel="stylesheet" href="/css/vendor/qweather-icons.css?v=2e83ca49dc74"><script defer="" src="/js/vendor/katex/copy-tex.min.js?v=c571c49b520c"></script><script defer="" data-pjax="" src="/js/custom/weather.js?v=128dc2b1c743"></script><script defer="" data-pjax="" src="/js/custom/article_title_move.js?v=7d80c2438748"></script><script defer="" data-pjax="" src="/js/custom/auto_cover.js?v=b5169e86f8b1"></script><script defer="" data-pjax="" src="/js/custom/zh-history.js?v=1d9353be537b"></script><script defer="" data-pjax="" src="/js/custom/history.js?v=6d9f6baa7f8c"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script defer="" src="https://cdn.jsdelivr.net/npm/aplayer@1/dist/APlayer.min.js"></script><script defer="" src="/js/custom/aplayer_wrap.js?v=9a2442d869c8"></script><script>window.meting_api='https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><script defer="" src="https://cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script><div class="aplayer no-destroy" data-id="2120966270" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-autoplay="false" data-preload="none" data-listfolded="true"> </div><script src="/nanaly/js/nanaly-backup-entry.js?v=6425a2fdf4c2"></script><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward" title="后退"><i class="fas fa-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward" title="前进"><i class="fas fa-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh" title="刷新"><i class="fas fa-arrow-rotate-right"></i></div><div class="rightMenu-item" id="menu-home" title="回首页"><i class="fas fa-house"></i></div></div><div class="rightMenu-group rightMenu-line"><div class="rightMenu-item" id="menu-radompage"><i class="fas fa-shoe-prints"></i><span>随便逛逛</span></div><div class="rightMenu-item" id="menu-copyurl"><i class="fas fa-link"></i><span>复制本文地址</span></div><div class="rightMenu-item" id="menu-darkmode"><i class="fas fa-moon"></i><span>切换模式</span></div><div class="rightMenu-item" id="menu-translate"><i class="fas fa-earth-asia"></i><span>繁简切换</span></div></div></div><div id="rightmenu-mask"></div><script defer="" src="/js/custom/rightmenu.js?v=7f414d8b3eff"></script><script defer="" src="/js/custom/share-card.js?v=7d159ffb16c6"></script><script defer="" src="/js/custom/dock-read-progress.js?v=c53de381488c"></script><script defer="" src="/js/custom/beauty-panel.js?v=0fda692bc5a1"></script><script defer="" src="/js/custom/home-footer-fun.js?v=0794aa9576d2"></script><script defer="" src="/js/custom/biko-mood-slots.js?v=254fb65b5c20"></script><script defer="" src="/js/custom/runtime-check.js?v=92156460d26a"></script><script defer="" src="/js/home_dashboard.js?v=3d062627fac0"></script><script src="/js/vendor/pjax.min.js?v=c9819844d18c" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox]):not([href="/scholar/"]):not([href="/books/"]):not([href="/admin/"]):not([href="/finance/"]):not([href="/image-editor/"]):not([href="/tools/qrcode/"]):not([href="/tools/images/"]):not([href="/tools/knowledge/"]):not([href="/tools/math/"]):not([href="/tools/periodic/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async="" data-pjax="" src="/js/vendor/busuanzi-local.js?v=d55de7ff7338"></script></div><!-- hexo injector body_end start --><script data-pjax="">
+  function butterfly_clock_injector_config(){/*biko-guard*/if(!document.getElementsByClassName('sticky_layout').length)return;
+    var parent_div_git = document.getElementsByClassName('sticky_layout')[0];
+    var item_html = '<div class="card-widget card-clock"><div class="card-glass"><div class="card-background"><div class="card-content"><div id="hexo_electric_clock"><img class="entered loading" id="card-clock-loading" src="/clock/loading.gif" style="height: 120px; width: 100%;" data-ll-status="loading"/></div></div></div></div></div>';
+    console.log('已挂载butterfly_clock')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = '/posts/'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_clock_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_clock_injector_config();
+  }
+  </script><script src="/js/vendor/noop.js?v=89ad880bb506"></script><script data-pjax="" src="/clock/clock.js?v=dbe65add9be4"></script><script data-pjax="">
+  function butterfly_footer_beautify_injector_config(){/*biko-guard*/if(!document.getElementById('footer-wrap'))return;
+    var parent_div_git = document.getElementById('footer-wrap');
+    var item_html = '<div id="workboard"></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为 Hexo" title=""><img src="https://img.shields.io/badge/Frame-Hexo-blue?style=flat&amp;logo=hexo" alt=""/></a><a class="github-badge" target="_blank" href="https://butterfly.js.org/" style="margin-inline:5px" data-title="主题 Butterfly" title=""><img src="https://img.shields.io/badge/Theme-Butterfly-6513df?style=flat&amp;logo=bitdefender" alt=""/></a><a class="github-badge" target="_blank" href="https://pages.github.com/" style="margin-inline:5px" data-title="本站托管于 GitHub Pages" title=""><img src="https://img.shields.io/badge/Hosted-GitHub_Pages-181717?style=flat&amp;logo=github" alt=""/></a><a class="github-badge" target="_blank" href="https://github.com/Biko-Duckyo/Biko-Duckyo.github.io" style="margin-inline:5px" data-title="本站项目由 GitHub 托管" title=""><img src="https://img.shields.io/badge/Source-Github-d021d6?style=flat&amp;logo=GitHub" alt=""/></a><a class="github-badge" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用 CC BY-NC-SA 4.0 协议" title=""><img src="https://img.shields.io/badge/Copyright-BY--NC--SA%204.0-d42328?style=flat&amp;logo=creativecommons" alt=""/></a></p>';
+    console.log('已挂载butterfly_footer_beautify')
+    parent_div_git.insertAdjacentHTML("beforeend",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_footer_beautify_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_footer_beautify_injector_config();
+  }
+  </script><script async="" src="/footer-beautify/runtime.js?v=65c2bad2478d"></script><script data-pjax="">
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/start/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-03</span><a class="blog-slider__title" href="/hexo/start/" alt="">这个站怎么用：一览、功能与全部指令</a><div class="blog-slider__text">鸭喵屋的页面入口与常用操作：网页和本地工作台分工、文献与追番同步、文章写作、统一预览及候选包发布流程。</div><a class="blog-slider__button" href="/hexo/start/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/github/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-06</span><a class="blog-slider__title" href="/hexo/github/" alt="">Hexo + GitHub 搭建个人博客完整指南</a><div class="blog-slider__text">区分源码管理、静态托管与本站 Cloudflare 发布流程，给出新建和维护两条路径及常见排查。</div><a class="blog-slider__button" href="/hexo/github/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/hexo/mods/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-25</span><a class="blog-slider__title" href="/hexo/mods/" alt="">博客魔改总览：所有定制功能一览</a><div class="blog-slider__text">基于 Butterfly 的鸭喵屋组件美化与功能定制导航：魔改效果、设计原则、源码位置与教程跳转入口。</div><a class="blog-slider__button" href="/hexo/mods/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/phd/conf-trip/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/phd/conf-trip/" alt="">东南大学 · 境外参加国际会议办理清单</a><div class="blog-slider__text">境外参会的会前审批、行前准备和归国报销清单；附官方来源与核验边界，未出境费用须单独确认。</div><a class="blog-slider__button" href="/phd/conf-trip/" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="/res/vpn/" alt=""><img width="48" height="48" src="/img/banner.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-10-11</span><a class="blog-slider__title" href="/res/vpn/" alt="">VPN &amp; 机场笔记（资料备份）</a><div class="blog-slider__text">网络连接排查与资料归档：区分网络、TLS、Git 认证和本地服务，不再保留过时的套餐与服务商排名。</div><a class="blog-slider__button" href="/res/vpn/" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer="" src="/swiper/swiper.min.js?v=f2ce7eb089bb"></script><script defer="" data-pjax="" src="/swiper/swiper_init.js?v=9f0814c4ab99"></script><script async="" src="https://at.alicdn.com/t/font_2032782_8d5kxvn09md.js"></script><div class="js-pjax"><script async="async">var arr = document.getElementsByClassName('recent-post-item');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__zoomIn');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script><script async="async">var arr = document.getElementsByClassName('card-widget');
+for(var i = 0;i<arr.length;i++){
+    arr[i].classList.add('wow');
+    arr[i].classList.add('animate__slideInRight');
+    arr[i].setAttribute('data-wow-duration', '1s');
+    arr[i].setAttribute('data-wow-delay', '');
+    arr[i].setAttribute('data-wow-offset', '');
+    arr[i].setAttribute('data-wow-iteration', '');
+  }</script></div><!-- hexo injector body_end end --><script type="application/json" id="biko-optional-assets">{"chat":[{"css":"/nanaly/css/noimpty-ai.css?v=8013747c1eaf"},{"css":"/nanaly/css/nanaly-workspace.css?v=aff49c810c39"},{"css":"/nanaly/css/nanaly-notes.css?v=292bbd903418"},{"css":"/nanaly/css/nanaly-delight.css?v=aa17e83e4625"},{"css":"/nanaly/css/nanaly-voice.css?v=fc9bad4184b2"},{"css":"/nanaly/css/nanaly-agent.css?v=dc885c80d503"},{"css":"/nanaly/css/nanaly-shell.css?v=d307e7c1dcb5"},{"css":"/nanaly/css/nanaly-biko-theme.css?v=e166a42fbda3"},{"src":"/nanaly/js/nanaly-identity.js?v=c87436d34ca3"},{"src":"/nanaly/js/nanaly-knowledge.js?v=6fada32a632d"},{"src":"/nanaly/js/nanaly-provider.js?v=05dc61255020"},{"src":"/nanaly/js/nanaly-agent.js?v=15a9f2752f22"},{"src":"/nanaly/js/nanaly-workspace.js?v=17dfff6e219f"},{"src":"/nanaly/js/nanaly-files.js?v=41adfba03a53"},{"src":"/nanaly/js/nanaly-vision.js?v=20c48faa459d"},{"src":"/nanaly/js/nanaly-research.js?v=55f94d964d68"},{"src":"/nanaly/js/nanaly-tasks.js?v=6203ae099d2f"},{"src":"/nanaly/js/nanaly-audio.js?v=918da14f3454"},{"src":"/nanaly/js/nanaly-prosody.js?v=beeaae9626a7"},{"src":"/nanaly/js/nanaly-voice.js?v=7807eaa90c79"},{"src":"/nanaly/js/nanaly-shell.js?v=32b743356927"},{"src":"/nanaly/js/noimpty-ai.js?v=276f4257085f"},{"src":"/nanaly/js/nanaly-agent-ui.js?v=943853d39e8d"},{"src":"/nanaly/js/nanaly-cat-trigger.js?v=1a50ad02bba8"}],"model":[{"src":"https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-heart.min.js","attrs":{"id":"click-heart","mobile":"true"}},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow.min.js"},{"src":"https://cdn.jsdelivr.net/npm/hexo-butterfly-wowjs/lib/wow_init.js"},{"src":"https://cdn.jsdelivr.net/npm/live2d-widget@^3.1.3/lib/L2Dwidget.min.js"},{"code":"L2Dwidget.init({\"pluginRootPath\":\"live2dw/\",\"pluginModelPath\":\"assets/\",\"tagMode\":false,\"log\":false,\"model\":{\"jsonPath\":\"/live2dw/assets/hijiki.model.json\"},\"display\":{\"position\":\"left\",\"width\":150,\"height\":300},\"mobile\":{\"show\":false},\"pluginJsPath\":\"lib/\"});"}]}</script></body></html>

@@ -1,0 +1,151 @@
+/* ============================================================
+ * 分享本页：文章页触发按钮 + 可视化分享卡片弹窗
+ * 配合 source/js/custom/share-card.js 与 rightmenu.js「复制本文地址」
+ * ============================================================ */
+.post-share-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border: .5px solid var(--line, var(--rdx-blue-a6));
+  border-radius: var(--r-pill, 999px);
+  background: var(--card-3, var(--rdx-blue-a3));
+  color: var(--ui-ink, var(--fg-strong));
+  font-family: var(--font-ui, inherit);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.post-share-trigger:hover {
+  background: var(--card-hover, var(--rdx-blue-a5));
+  border-color: var(--accent, var(--rdx-blue-7));
+  color: var(--accent, var(--ui-ink));
+}
+.post-share-trigger:focus-visible { outline: .5px solid var(--accent); outline-offset: 3px; }
+
+.post-share { position: fixed; inset: 0; z-index: 9500; }
+.post-share[hidden] { display: none !important; }
+.post-share__mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 16, .55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.post-share__dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 32px));
+  border: .5px solid var(--line, var(--rdx-slate-a5));
+  border-radius: var(--r-card, 16px);
+  background: var(--ui-surface, var(--card));
+  background: color-mix(in srgb, var(--ui-surface, var(--rdx-slate-1)) 96%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  padding: 16px;
+  color: var(--ui-ink);
+  font-family: var(--font-ui, inherit);
+}
+.post-share__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--ui-text-body, 14px);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.post-share__x {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+.post-share__x:hover { background: var(--card-hover); color: var(--ui-ink); }
+
+.post-share__card {
+  border: .5px solid var(--line, var(--rdx-slate-a5));
+  border-radius: 12px;
+  overflow: hidden;
+  /* 与弹窗同用 --ui-surface 自适应衬底：深色下深底配浅字，避免 --card
+     在深色主题是浅底导致标题(--ui-ink)白底浅字不可见 */
+  background: var(--ui-surface, var(--card));
+  background: color-mix(in srgb, var(--ui-surface, var(--rdx-slate-1)) 90%, transparent);
+}
+.post-share__cover { aspect-ratio: 16 / 8; overflow: hidden; background: var(--card-3); }
+.post-share__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-share__body { padding: 14px 16px 16px; }
+.post-share__brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  /* --accent 在深色主题是深蓝（用于浅底强调），在深底上不可读；固定中蓝两主题都清晰 */
+  color: #5eb1ef;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.post-share__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ui-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-share__desc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ui-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-share__url {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: .5px solid var(--line);
+  font-size: 11px;
+  color: var(--ui-muted);
+  word-break: break-all;
+  font-family: var(--font-mono, monospace);
+}
+.post-share__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.post-share__actions button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: .5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-3);
+  color: var(--ui-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.post-share__actions button:hover { background: var(--card-hover); border-color: var(--accent); }
+.post-share__actions button[hidden] { display: none; }
+@media (max-width: 480px) {
+  .post-share__dialog { padding: 12px; }
+  .post-share__actions button { flex: 1 1 100%; }
+}

@@ -1,16 +1,30 @@
-/* Same-origin authenticated D1 library. No credentials in persistent JS storage. */
+/* Same-origin authenticated D1 library. No credentials in persistent JS storage.
+ * UI 反馈统一走 BikoAnimeUI（存在时），同时保持既有 DOM 契约与测试语义。 */
 ;(function () {
   if (window.BikoAnimeCloud) return
   window.BikoAnimeCloud = { create: function (hooks) {
     var root=document.querySelector('.anime-page'), bar=document.getElementById('anime-cloud-bar'), status=bar.querySelector('[role="status"]'), loginForm=bar.querySelector('form'), loginInput=loginForm.querySelector('input');
     var input=document.getElementById('searchInput'), clear=document.getElementById('searchClearBtn'), results=document.getElementById('anime-discover-results'), scope='library', found=[], rows=[], connected=false, alive=true, loading=false, flushing=false, timer, searchTimer, searchController, searchEpoch=0, connectionEpoch=0, authenticating=false;
     var queueKey='biko-anime-sync:preview:v1', queue={}, conflicts={}, controllers=new Set(), lastSyncError='';
+    var ui=window.BikoAnimeUI||null;
     try { queue=JSON.parse(localStorage.getItem(queueKey)||'{}') || {} } catch(_) {}
     function save() { localStorage.setItem(queueKey,JSON.stringify(queue)) }
-    function message(text) { if(status.textContent!==text)status.textContent=text }
+    function setBarState(state) {
+      bar.classList.toggle('is-connected',state==='connected');
+      bar.classList.toggle('is-error',state==='error');
+      bar.classList.toggle('is-busy',state==='busy');
+    }
+    function message(text,state) {
+      if(status.textContent!==text)status.textContent=text;
+      if(state)setBarState(state);
+    }
     function notice() {
       var n=Object.keys(queue).length;
-      message(Object.keys(conflicts).length ? '其他设备有新修改，请处理下方冲突' : !connected ? '连接云端后可跨设备同步' : n ? (navigator.onLine===false?'离线 · ':'')+n+' 项修改等待同步'+(lastSyncError?' · '+lastSyncError:'') : '已同步 · 多设备共享');
+      var text=Object.keys(conflicts).length ? '其他设备有新修改，请处理下方冲突'
+        : !connected ? '连接云端后可跨设备同步'
+        : n ? (navigator.onLine===false?'离线 · ':'')+n+' 项修改等待同步'+(lastSyncError?' · '+lastSyncError:'')
+        : '已同步 · 多设备共享';
+      message(text,Object.keys(conflicts).length||lastSyncError?'error':connected?'connected':'');
       bar.querySelector('[data-cloud-connect]').hidden=connected;
       bar.querySelector('[data-cloud-retry]').hidden=!n;
       renderConflicts();
@@ -53,11 +67,11 @@
         rows=Array.from(merged.values());migrateLocal();publish();notice();flush();
         if(scope==='discover'&&found.length)renderResults();
         return true;
-      } catch(error){if(!alive||epoch!==connectionEpoch)return false;if(error.status===401){connected=false;notice()}else message(navigator.onLine===false?'离线 · 修改将保留，联网后续传':error.message+'，本机记录仍可查看');return false;}
+      } catch(error){if(!alive||epoch!==connectionEpoch)return false;if(error.status===401){connected=false;notice()}else message(navigator.onLine===false?'离线 · 修改将保留，联网后续传':error.message+'，本机记录仍可查看','error');return false;}
       finally {if(epoch===connectionEpoch)loading=false}
     }
     async function login(password) {
-      message('正在连接云端…');var epoch=++connectionEpoch;authenticating=true;loading=false;
+      message('正在连接云端…','busy');var epoch=++connectionEpoch;authenticating=true;loading=false;
       try {
         var seal=window.AnimeSeal.create(),meta=await seal.fetch(),encoder=new TextEncoder();
         var base=await crypto.subtle.importKey('raw',encoder.encode(String(password).trim()),'PBKDF2',false,['deriveBits']);
@@ -68,7 +82,7 @@
         await request('auth',{method:'POST',body:JSON.stringify({derivedKey:hex(bits),envelopeId:envelopeId})});
         if(!alive||epoch!==connectionEpoch)return false;loginInput.value='';loginForm.hidden=true;connected=true;authenticating=false;await load();if(scope==='discover'&&input.value.trim())search();return true
       }
-      catch(error){message(error.message);return false}
+      catch(error){message(error.message,'error');return false}
       finally{if(epoch===connectionEpoch)authenticating=false}
     }
     function setQueue(id,patch,version,isCloudRecord) {
@@ -91,7 +105,7 @@
           } catch(error){
             if(error.status===409){conflicts[id]=error.item;continue;}
             if(error.status===401)connected=false;
-            lastSyncError=error.message;message('已保留本机修改，稍后重试：'+error.message);break;
+            lastSyncError=error.message;message('已保留本机修改，稍后重试：'+error.message,'error');break;
           }
         }
       }finally{flushing=false;if(alive){notice();if(connected&&!lastSyncError&&navigator.onLine!==false&&Object.keys(queue).some(function(id){return !conflicts[id]}))setTimeout(flush,0)}}
@@ -100,8 +114,9 @@
       var box=bar.querySelector('[data-cloud-conflicts]');box.textContent='';
       Object.keys(conflicts).forEach(function(id){
         var remote=conflicts[id],local=queue[id]?.patch||{},line=document.createElement('div'),text=document.createElement('p');
+        line.className='anime-cloud-conflict';
         text.textContent=remote.title+'：云端 '+(remote.status==='completed'?'已看完':'还在看')+' / 已看 '+remote.episodes_watched+' 集；本机待同步 '+(local.status?(local.status==='completed'?'已看完':'还在看')+' ':'')+(local.episodes_watched!==undefined?'已看 '+local.episodes_watched+' 集':'');line.appendChild(text);
-        [['采用云端',false],['保留本机',true]].forEach(function(item){var button=document.createElement('button');button.type='button';button.textContent=item[0];button.onclick=function(){rows=rows.map(function(r){return String(r.id)===id?remote:r});if(item[1]&&queue[id]){queue[id].version=remote.version;queue[id].operationId=crypto.randomUUID()}else delete queue[id];delete conflicts[id];save();publish();notice();flush()};line.appendChild(button)});box.appendChild(line);
+        [['采用云端',false],['保留本机',true]].forEach(function(item){var button=document.createElement('button');button.type='button';button.textContent=item[0];button.className='anime-data-btn';button.onclick=function(){rows=rows.map(function(r){return String(r.id)===id?remote:r});if(item[1]&&queue[id]){queue[id].version=remote.version;queue[id].operationId=crypto.randomUUID()}else delete queue[id];delete conflicts[id];save();publish();notice();flush()};line.appendChild(button)});box.appendChild(line);
       });
     }
     function setScope(value) {
@@ -111,31 +126,51 @@
       input.placeholder=scope==='discover'?'搜索其他动漫，加入追番库':'搜索番剧、题材或制作方';
       if(scope==='discover')search();else input.dispatchEvent(new Event('input',{bubbles:true}));
     }
-    function hint(text) {results.textContent='';var p=document.createElement('p');p.className='anime-discover-hint';p.setAttribute('role','status');p.textContent=text;results.appendChild(p)}
+    function hint(text,opts) {
+      var o=opts||{};
+      results.textContent='';
+      if(ui&&o.tone){
+        var box=ui.state({tone:o.tone,icon:o.icon,title:text,desc:o.desc,actionLabel:o.actionLabel,onAction:o.onAction,compact:true});
+        box.classList.remove('anime-state--compact');results.appendChild(box);
+      }else{
+        var p=document.createElement('p');p.className='anime-discover-hint';p.setAttribute('role','status');p.textContent=text;results.appendChild(p);
+        if(o.actionLabel){var b=document.createElement('button');b.type='button';b.className='anime-discover-retry anime-data-btn';b.textContent=o.actionLabel;b.onclick=o.onAction;results.appendChild(b)}
+      }
+    }
+    function openLogin() { loginForm.hidden=false;loginInput.focus() }
     async function search() {
       clearTimeout(searchTimer);searchController?.abort();var epoch=++searchEpoch,q=input.value.trim();
       if(!q){found=[];hint('输入动漫名称，找到后选择观看状态加入。');return;}
-      if(!connected){hint('请先连接云端，再搜索和加入其他动漫。');return;}
-      hint('正在搜索…');searchController=new AbortController();var thisSearch=searchController;controllers.add(thisSearch);
+      if(!connected){hint('请先连接云端，再搜索和加入其他动漫。',{tone:'empty',icon:'○',desc:'连接后可从 Bangumi 搜索未收录的动漫，并同步到你的追番库。',actionLabel:'连接云端',onAction:openLogin});return;}
+      hint('正在搜索…');
+      if(ui)results.insertAdjacentHTML('beforeend',ui.skeleton(2));
+      searchController=new AbortController();var thisSearch=searchController;controllers.add(thisSearch);
       try {
         var data=await request('search?q='+encodeURIComponent(q),{signal:thisSearch.signal});if(!alive||epoch!==searchEpoch||scope!=='discover')return;
         found=data.items;renderResults();
-      }catch(error){if(alive&&epoch===searchEpoch&&error.name!=='AbortError'){hint('搜索未完成：'+error.message);var retry=document.createElement('button');retry.type='button';retry.textContent='重试搜索';retry.onclick=search;results.appendChild(retry)}}
+      }catch(error){if(alive&&epoch===searchEpoch&&error.name!=='AbortError'){hint('搜索未完成：'+error.message,{tone:'error',icon:'!',desc:'请检查网络后重试。',actionLabel:'重试搜索',onAction:search})}}
       finally{controllers.delete(thisSearch)}
     }
     function renderResults() {
-      results.textContent='';if(!found.length){hint('没有找到匹配动漫，换个名称试试。');return;}
+      results.textContent='';if(!found.length){hint('没有找到匹配动漫，换个名称试试。',{tone:'empty',icon:'◇'});return;}
       var note=document.createElement('p');note.className='anime-discover-hint';note.textContent='结果来自 Bangumi · 加入后同步到你的追番库';results.appendChild(note);
       found.forEach(function(subject){
         var card=document.createElement('article');card.className='anime-discover-card';
         if(subject.cover){var img=document.createElement('img');img.className='no-lightbox';img.src=subject.cover;img.alt=subject.title;img.loading='lazy';img.referrerPolicy='no-referrer';card.appendChild(img)}
         var body=document.createElement('div'),title=document.createElement('h2'),meta=document.createElement('p'),summary=document.createElement('p');
-        title.textContent=subject.title;meta.textContent=(subject.year||'年份未提供')+' · '+(subject.totalEpisodes?'共 '+subject.totalEpisodes+' 集':'集数待确认');summary.textContent=subject.summary||'暂无简介';summary.className='anime-discover-summary';body.append(title,meta,summary);
+        title.textContent=subject.title;meta.textContent=(subject.year||'年份未提供')+' · '+(subject.totalEpisodes?'共 '+subject.totalEpisodes+' 集':'集数待确认');meta.className='anime-discover-meta';
+        summary.textContent=subject.summary||'暂无简介';summary.className='anime-discover-summary';body.append(title,meta,summary);
         var existing=rows.find(function(row){return String(row.bangumi_id)===subject.subjectId});
-        if(existing){var label=document.createElement('p');label.textContent='已在追番库 · '+(existing.status==='completed'?'已看完':'还在看');body.appendChild(label)}
-        else {var label=document.createElement('label');label.textContent='加入状态 ';var select=document.createElement('select');select.setAttribute('aria-label',subject.title+'加入状态');[['watching','还在看'],['completed','已看完']].forEach(function(o){var option=document.createElement('option');option.value=o[0];option.textContent=o[1];select.appendChild(option)});label.appendChild(select);body.appendChild(label);
+        if(existing){var label=document.createElement('p');label.className='anime-discover-added';label.textContent='已在追番库 · '+(existing.status==='completed'?'已看完':'还在看');body.appendChild(label)}
+        else {
+          var actions=document.createElement('div');actions.className='anime-discover-actions';
+          var label=document.createElement('label');label.textContent='加入状态 ';
+          var select=document.createElement('select');select.setAttribute('aria-label',subject.title+'加入状态');
+          [['watching','还在看'],['completed','已看完']].forEach(function(o){var option=document.createElement('option');option.value=o[0];option.textContent=o[1];select.appendChild(option)});
+          label.appendChild(select);actions.appendChild(label);
           var add=document.createElement('button');add.type='button';add.textContent='加入追番';add.setAttribute('aria-label','将'+subject.title+'加入追番');
-          add.onclick=async function(){add.disabled=true;add.textContent='正在加入…';try{var data=await request('library',{method:'POST',body:JSON.stringify({subjectId:subject.subjectId,status:select.value})});if(!alive)return;await load();renderResults();message(data.existing?'这部动漫已在追番库，没有重复加入':'已加入并同步，可在「我的追番」查看')}catch(error){add.disabled=false;add.textContent='重试加入';message(error.message)}};body.appendChild(add);
+          add.onclick=async function(){add.disabled=true;add.textContent='正在加入…';try{var data=await request('library',{method:'POST',body:JSON.stringify({subjectId:subject.subjectId,status:select.value})});if(!alive)return;await load();renderResults();var msg=data.existing?'这部动漫已在追番库，没有重复加入':'已加入并同步，可在「我的追番」查看';message(msg,'connected');if(ui&&ui.toast)ui.toast(msg,{type:'success'})}catch(error){add.disabled=false;add.textContent='重试加入';message(error.message,'error');if(ui&&ui.toast)ui.toast(error.message,{type:'error'})}};
+          actions.appendChild(add);body.appendChild(actions);
         }
         card.appendChild(body);results.appendChild(card);
       });

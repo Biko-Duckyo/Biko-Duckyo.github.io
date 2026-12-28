@@ -1,0 +1,40 @@
+/* ============================================================
+ * 下功能区外圈彩虹阅读进度条
+ * 仅博客文章页（body.bss-read-progress）启用：
+ *   给 #bss-dock 圆角框加一圈外环，从左上角（315deg）顺时针，
+ *   随 --read-progress (0~1) 铺开彩虹，转满一圈即读完。
+ * 纯 CSS + 一个 CSS 变量，无运行时动画帧，滚动时只改一个变量。
+ * ============================================================ */
+body.bss-read-progress #bss-dock {
+  position: fixed;
+}
+
+body.bss-read-progress #bss-dock::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--ui-radius-panel, 16px) + 3px);
+  padding: 2.5px;
+  pointer-events: none;
+  /* 从左上角顺时针铺开彩虹，截止角随阅读进度推进，其余透明 */
+  background: conic-gradient(
+    from 315deg,
+    #ff3b30 0deg,
+    #ff9500 calc(var(--read-progress, 0) * 60deg),
+    #ffcc00 calc(var(--read-progress, 0) * 120deg),
+    #34c759 calc(var(--read-progress, 0) * 180deg),
+    #00c7be calc(var(--read-progress, 0) * 240deg),
+    #5856d6 calc(var(--read-progress, 0) * 300deg),
+    #af52de calc(var(--read-progress, 0) * 360deg),
+    transparent calc(var(--read-progress, 0) * 360deg)
+  );
+  /* 只保留 padding 环：content-box 与整块做 xor，挖空内部 */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.bss-read-progress #bss-dock::before { transition: none; }
+}

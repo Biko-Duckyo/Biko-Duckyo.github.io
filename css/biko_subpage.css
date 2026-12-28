@@ -1,5 +1,5 @@
 /* ============================================================
- * Biko · 独立页（/music/ · /books/）共享视觉底座
+ * Biko 独立页（/music/ /books/）共享视觉底座
  * ------------------------------------------------------------
  * 这两个页面 layout: false，不经过主题渲染，因此拿不到主题的
  * --card-bg / --font-color / btf.activateDarkMode 等能力。
@@ -20,22 +20,22 @@ html[data-theme='light'] {
   --bg-image: url('https://s2.loli.net/2022/04/11/oDZPBRxHn59rbYO.jpg');
   /* 背景上的遮罩：浅色下用亮蓝灰纱，压住星空图的对比度，保证正文可读 */
   --bg-scrim:
-    linear-gradient(rgba(232, 238, 246, 0.86), rgba(226, 233, 243, 0.92));
-  --bg-fallback: #e8edf4;
+    linear-gradient(var(--rdx-slate-a2), var(--rdx-slate-a2));
+  --bg-fallback: var(--rdx-slate-3);
 
-  --fg: #22303f;
-  --fg-strong: #16202c;
-  --fg-dim: #55657a;
-  --fg-mute: #7b8a9c;
+  --fg: var(--rdx-green-12);
+  --fg-strong: var(--rdx-slate-12);
+  --fg-dim: var(--rdx-slate-11);
+  --fg-mute: var(--rdx-slate-9);
 
-  --card: rgba(255, 255, 255, 0.86);
-  --card-solid: #f6f8fb;
-  --card-2: rgba(255, 255, 255, 0.72);
-  --card-3: rgba(126, 150, 184, 0.10);
-  --card-hover: rgba(126, 150, 184, 0.16);
+  --card: var(--rdx-slate-a2);
+  --card-solid: var(--rdx-slate-2);
+  --card-2: var(--rdx-slate-a2);
+  --card-3: var(--rdx-blue-a3);
+  --card-hover: var(--rdx-blue-a3);
 
-  --line: rgba(126, 150, 184, 0.26);
-  --line-strong: rgba(126, 150, 184, 0.42);
+  --line: var(--rdx-blue-a6);
+  --line-strong: var(--rdx-blue-a7);
 
   /* --accent/-2/-fg、--shadow/-sm 与 --r-* 由 common_layout.css 统一提供；
      独立页（/books/ /finance/ 等）head 已补引该文件，此处不再复刻。 */
@@ -43,23 +43,22 @@ html[data-theme='light'] {
 
 /* ---------- 2. 深色令牌 ---------- */
 html[data-theme='dark'] {
-  --bg-scrim:
-    linear-gradient(rgba(9, 12, 20, 0.90), rgba(7, 10, 17, 0.94));
-  --bg-fallback: #0d1018;
+  --bg-scrim:linear-gradient(var(--rdx-slate-a12), var(--rdx-slate-a12));
+  --bg-fallback:var(--rdx-slate-1);
 
-  --fg: #e9edf3;
-  --fg-strong: #f5f8fc;
-  --fg-dim: #b9c5d6;
-  --fg-mute: #8497b0;
+  --fg:var(--rdx-slate-10);
+  --fg-strong:var(--rdx-blue-2);
+  --fg-dim:var(--rdx-slate-8);
+  --fg-mute:var(--rdx-slate-9);
 
-  --card: rgba(22, 28, 40, 0.82);
-  --card-solid: #161c28;
-  --card-2: rgba(28, 36, 51, 0.72);
-  --card-3: rgba(157, 180, 211, 0.10);
-  --card-hover: rgba(157, 180, 211, 0.16);
+  --card:var(--rdx-slate-a12);
+  --card-solid:var(--rdx-slate-1);
+  --card-2:var(--rdx-slate-a11);
+  --card-3:var(--rdx-blue-a3);
+  --card-hover:var(--rdx-blue-a4);
 
-  --line: rgba(157, 180, 211, 0.20);
-  --line-strong: rgba(157, 180, 211, 0.36);
+  --line:var(--rdx-blue-a4);
+  --line-strong:var(--rdx-blue-a6);
 
   /* --accent/-2/-fg、--shadow/-sm 已由 common_layout.css 统一提供。 */
 }

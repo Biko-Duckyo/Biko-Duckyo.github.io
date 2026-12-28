@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>财报雷达 · 鸭喵屋</title>
+  <link rel="stylesheet" href="/earnings/shared/earnings-view.css">
+  <link rel="stylesheet" href="/earnings/page.css">
+</head>
+<body>
+  <header><a href="/">鸭喵屋</a></header>
+  <main>
+    <div class="page-heading"><h1>财报雷达</h1>
+      <label hidden>报告期 <select id="period"></select></label>
+    </div>
+    <section id="snapshot" aria-live="polite">正在读取财报…</section>
+  </main>
+  <script type="module" src="/earnings/page.mjs"></script>
+</body>
+</html>

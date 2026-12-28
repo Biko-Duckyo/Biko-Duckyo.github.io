@@ -1,0 +1,164 @@
+/* ============================================================
+ * BikoMood 五插槽统一徽章样式（首页全卡 + 内页侧栏卡）
+ * ------------------------------------------------------------
+ * 强调色分两档（对齐参考站 --cal-accent / --cal-strong）：
+ *   --mood-accent       原色，用于边框 / 进度条 / 装饰
+ *   --mood-accent-text  按主题提亮(深)/压深(浅)一档，专用于文字，保证对比度
+ *                       （深色主题下 --accent 默认是灰蓝 #5a6169，原色当字太暗）
+ * 首页玻璃卡取 --dash-accent，内页侧栏回退 --accent，随美化面板主题色联动。
+ * ============================================================ */
+/* 第一行是老浏览器回退值（不支持 color-mix 时自定义属性若存了函数，
+   使用处的 color 会失效并回退继承色，故必须显式给字面值兜底）。 */
+body.home-dashboard,
+#aside-content {
+  --mood-accent-text: #a9adb1;
+  --mood-accent-text: color-mix(in srgb, var(--dash-accent, var(--accent, #5eb1ef)) 52%, #ffffff);
+}
+[data-theme='light'] body.home-dashboard,
+[data-theme='light'] #aside-content {
+  --mood-accent-text: #2f5f8a;
+  --mood-accent-text: color-mix(in srgb, var(--dash-accent, var(--accent, #2f6ba8)) 76%, #000000);
+}
+
+.biko-mood-badge {
+  --mood-accent: var(--dash-accent, var(--accent, #5eb1ef));
+  --mood-ink: var(--dash-ink, var(--font-color, #1f2937));
+  --mood-line: var(--dash-line, var(--rdx-slate-a5, rgba(128, 128, 128, .25)));
+  --mood-bg: var(--dash-glass-strong, transparent);
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: calc(.86em * var(--mood-scale, 1));
+  border-radius: 6px;
+  overflow: hidden;
+  border: .5px solid var(--mood-line);
+  cursor: default;
+}
+.biko-mood-badge__site,
+.biko-mood-badge__state {
+  padding: 2px 9px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.biko-mood-badge__site {
+  color: var(--mood-ink);
+  background: var(--mood-bg);
+}
+.biko-mood-badge__state {
+  color: var(--mood-accent-text, var(--mood-accent));
+  border-left: .5px solid var(--mood-line);
+}
+
+/* 迷你状态胶囊：首页身份带 / 内页作者卡，与两段式徽章统一语言 */
+.biko-mood-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: calc(.8em * var(--mood-scale, 1));
+  font-weight: 500;
+  color: var(--mood-accent-text, var(--dash-accent, var(--accent, #5eb1ef)));
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(90, 97, 105, .12);
+  background: color-mix(in srgb, var(--dash-accent, var(--accent, #5eb1ef)) 12%, transparent);
+  border: .5px solid rgba(90, 97, 105, .28);
+  border: .5px solid color-mix(in srgb, var(--dash-accent, var(--accent, #5eb1ef)) 28%, transparent);
+  cursor: default;
+}
+.biko-mood-mini--identity {
+  margin-top: 8px;
+  --mood-scale: .95;
+}
+.biko-mood-mini--info {
+  margin: 2px 0 10px;
+  font-size: 12px;
+}
+
+/* 内页公告卡文末徽章容器 */
+.biko-mood-aside {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: .5px dashed var(--mood-line, var(--rdx-slate-a5));
+  --mood-scale: 1.04;
+}
+
+/* 网站信息卡 KPI 行（小站资讯并入）：三格紧凑，承压件内高度可控 */
+body.home-dashboard .dash-siteinfo__kpi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 4px 0 8px;
+  border-bottom: .5px solid var(--rdx-slate-a2);
+}
+body.home-dashboard .dash-siteinfo__kpi-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  /* 自适应微衬底：深浅主题下都与插画拉开层次，不透明到抢数字 */
+  background: rgba(255, 255, 255, .1);
+  background: color-mix(in srgb, var(--rdx-slate-1) 10%, transparent);
+}
+body.home-dashboard .dash-siteinfo__kpi-num {
+  font-size: 1.18em;
+  font-weight: 700;
+  color: var(--rdx-slate-1);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+body.home-dashboard .dash-siteinfo__kpi-label {
+  font-size: .74em;
+  color: var(--rdx-slate-1);
+  opacity: .72;
+}
+/* 键值行 key：原 --rdx-slate-a2 在深色主题是 3.5% 透明浅色，浅插画底上几乎不可见；
+   改为与 val 同色系、降透明度，深浅主题都清晰且有主次 */
+body.home-dashboard .dash-siteinfo__key {
+  color: var(--rdx-slate-1);
+  opacity: .62;
+}
+body.home-dashboard .dash-siteinfo__row[data-biko-mood-slot="siteinfo"] .dash-siteinfo__val {
+  color: var(--rdx-slate-1);
+}
+
+/* 日历卡底部假期倒计时行（方案 A）
+   自带半透明深色衬底，避免浅色插画 + 深色主题下文字被淹没；
+   填充色用固定青蓝，不依赖会被访客美化面板改动的 --dash-accent。 */
+body.home-dashboard .dash-calendar__holiday {
+  margin-top: 8px;
+  padding: 8px 11px 9px;
+  border-radius: 8px;
+  background: rgba(18, 24, 36, .66);
+  border: .5px solid rgba(255, 255, 255, .12);
+}
+body.home-dashboard .dash-calendar__holiday-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--ui-text-sm);
+  color: #dfe6f2;
+  margin-bottom: 6px;
+}
+/* 自带深色衬底，不受浅插画影响，用固定青蓝点缀保持视觉焦点 */
+body.home-dashboard .dash-calendar__holiday-name {
+  color: #7ad7cf;
+  font-weight: 600;
+}
+body.home-dashboard .dash-calendar__holiday-bar {
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .16);
+  overflow: hidden;
+}
+body.home-dashboard .dash-calendar__holiday-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #5eb1ef;
+  transition: width .6s ease;
+}

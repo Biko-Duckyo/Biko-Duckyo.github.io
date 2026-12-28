@@ -1,0 +1,35 @@
+/* ============================================================
+ * B站视频 16:9 响应式容器（配合 {% bili %} 外挂标签）
+ * 参考 xlang《Butterfly 主题魔改 · b 站视频适配》的 aspect-ratio 方案，
+ * 改为本站变量与深色主题适配，纯 CSS、无运行时脚本。
+ * ============================================================ */
+.bili-aspect {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.25rem auto;
+  border-radius: var(--r-card, 12px);
+  overflow: hidden;
+  background: #000;
+  border: .5px solid var(--line, rgba(255, 255, 255, .12));
+}
+
+.bili-aspect iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* 参数写错时的可见提示，方便在文章里直接定位 */
+.tag-bili--error {
+  display: inline-block;
+  padding: 4px 10px;
+  border: .5px dashed var(--line-strong, var(--rdx-red-9));
+  border-radius: var(--r-pill, 6px);
+  color: var(--fg-dim, var(--rdx-red-9));
+  font-size: 12px;
+}

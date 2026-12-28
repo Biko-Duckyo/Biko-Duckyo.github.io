@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="520" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="17" font-weight="700" fill="#0f172a">1 μm 与 3 μm 磁珠的抗体载量阶梯（ρ = 1.5 g/cm³，端立投影 40 nm²）</text>
+
+  <!-- legend -->
+  <rect x="720" y="22" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="740" y="34" font-size="12.5" fill="#1e293b">1 μm</text>
+  <rect x="800" y="22" width="14" height="14" rx="3" fill="#d97706"/>
+  <text x="820" y="34" font-size="12.5" fill="#1e293b">3 μm</text>
+
+  <!-- tiers labels -->
+  <text x="30" y="118" font-size="13.5" font-weight="700" fill="#0f172a">端立几何上限</text>
+  <text x="30" y="136" font-size="11.5" fill="#64748b">每颗珠排满端立单层</text>
+
+  <text x="30" y="238" font-size="13.5" font-weight="700" fill="#0f172a">随机取向几何上限</text>
+  <text x="30" y="256" font-size="11.5" fill="#64748b">三取向等概率，平均 78.7 nm²</text>
+
+  <text x="30" y="358" font-size="13.5" font-weight="700" fill="#0f172a">推荐起始投料带</text>
+  <text x="30" y="376" font-size="11.5" fill="#64748b">端立上限的 30–50%，再走梯度</text>
+
+  <!-- alternating bands -->
+  <rect x="270" y="76" width="680" height="100" fill="#f8fafc"/>
+  <rect x="270" y="196" width="680" height="100" fill="#f8fafc"/>
+  <rect x="270" y="316" width="680" height="100" fill="#f8fafc"/>
+
+  <!-- gridlines: scale 22 px per ug/mg, x0=280 -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="390" y1="70" x2="390" y2="428"/>
+    <line x1="500" y1="70" x2="500" y2="428"/>
+    <line x1="610" y1="70" x2="610" y2="428"/>
+    <line x1="720" y1="70" x2="720" y2="428"/>
+    <line x1="830" y1="70" x2="830" y2="428"/>
+    <line x1="940" y1="70" x2="940" y2="428"/>
+  </g>
+
+  <!-- Tier 1: end-on ceiling -->
+  <rect x="280" y="92" width="547.8" height="24" rx="4" fill="#2563eb"/>
+  <text x="836" y="109" font-size="12.5" font-weight="700" fill="#1e3a8a">24.9 μg/mg</text>
+  <rect x="280" y="128" width="182.6" height="24" rx="4" fill="#d97706"/>
+  <text x="470" y="145" font-size="12.5" font-weight="700" fill="#92400e">8.30 μg/mg</text>
+
+  <!-- Tier 2: random ceiling -->
+  <rect x="280" y="212" width="279.4" height="24" rx="4" fill="#2563eb"/>
+  <text x="567" y="229" font-size="12.5" font-weight="700" fill="#1e3a8a">12.7 μg/mg</text>
+  <rect x="280" y="248" width="92.8" height="24" rx="4" fill="#d97706"/>
+  <text x="380" y="265" font-size="12.5" font-weight="700" fill="#92400e">4.22 μg/mg</text>
+
+  <!-- Tier 3: recommended feed band 30-50% -->
+  <rect x="445" y="332" width="110" height="24" rx="4" fill="#60a5fa"/>
+  <text x="563" y="349" font-size="12.5" font-weight="700" fill="#1e3a8a">7.5–12.5 μg/mg</text>
+  <rect x="335" y="368" width="37.4" height="24" rx="4" fill="#fbbf24"/>
+  <text x="380" y="385" font-size="12.5" font-weight="700" fill="#92400e">2.5–4.2 μg/mg</text>
+
+  <!-- x axis -->
+  <line x1="280" y1="428" x2="940" y2="428" stroke="#334155" stroke-width="1.5"/>
+  <g font-size="11.5" fill="#475569" text-anchor="middle">
+    <text x="280" y="446">0</text>
+    <text x="390" y="446">5</text>
+    <text x="500" y="446">10</text>
+    <text x="610" y="446">15</text>
+    <text x="720" y="446">20</text>
+    <text x="830" y="446">25</text>
+    <text x="940" y="446">30</text>
+  </g>
+  <text x="940" y="466" font-size="12" fill="#475569" text-anchor="end">抗体载量（μg / mg 磁珠）</text>
+
+  <!-- footnote -->
+  <line x1="30" y1="480" x2="950" y2="480" stroke="#e2e8f0"/>
+  <text x="30" y="498" font-size="11.5" fill="#64748b">注：光滑球面单层密堆模型。ρ 取 1.8 时全部数值 ×0.83（24.9→20.8，8.30→6.9），1 μm / 3 μm = 3.00 的比值与密度无关。</text>
+  <text x="30" y="514" font-size="11.5" fill="#64748b">推荐起始带仅为经验起点（端立上限的 30–50%），不是活性最优值；最优值需按抗原结合活性做投料梯度确定。</text>
+</svg>

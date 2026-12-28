@@ -11,33 +11,37 @@
 
 /* ---------- 令牌 ---------- */
 #body-wrap.type-404 {
-  --e4-bg: rgba(244, 245, 245, .90);
-  --e4-line: rgba(0, 0, 0, .06);
-  --e4-shadow: 0 20px 48px -24px rgba(0, 0, 0, .18);
-  --e4-title: #1b1f1d;
-  --e4-desc: rgba(27, 31, 29, .62);
-  --e4-foot: rgba(27, 31, 29, .42);
+  --e4-bg: var(--rdx-slate-a2);
+  --e4-line: var(--rdx-slate-a4);
+  --e4-shadow: 0 20px 48px -24px var(--rdx-slate-a7);
+  --e4-title: var(--rdx-gray-12);
+  --e4-desc: var(--rdx-slate-a11);
+  --e4-foot: var(--rdx-slate-a9);
   /* 数字与碎片：参考图取色。暗色下蓝、红需要提亮，见下面覆盖 */
-  --e4-c1: #f7770a;
-  --e4-c2: #ff0e0a;
-  --e4-c3: #0832fc;
-  --e4-c4: #3fa35c;
-  --e4-btn: #1b1f1d;
-  --e4-btn-ink: #fff;
+  --e4-c1: var(--rdx-amber-8);
+  --e4-c2: var(--rdx-red-11);
+  --e4-c3: var(--rdx-blue-11);
+  --e4-c4: var(--rdx-green-9);
+  --e4-btn: var(--rdx-gray-12);
+  --e4-btn-ink: var(--rdx-slate-1);
 }
 
 [data-theme="dark"] #body-wrap.type-404 {
-  --e4-bg: rgba(20, 30, 26, .60);
-  --e4-line: rgba(255, 255, 255, .08);
-  --e4-shadow: 0 24px 64px -24px rgba(0, 0, 0, .55);
-  --e4-title: #fff;
-  --e4-desc: rgba(255, 255, 255, .62);
-  --e4-foot: rgba(255, 255, 255, .38);
-  /* #0832FC 在深底上对比度只有 2.5:1，会陷进背景；红同理 */
-  --e4-c2: #ff3b30;
-  --e4-c3: #3a63ff;
-  --e4-btn: rgba(255, 255, 255, .92);
-  --e4-btn-ink: #16211c;
+  /* Radix alpha 色阶数字越大越亮：原先把 --e4-bg 设成 a11(71% 白) 而文字用
+     a2(3.5% 白)，形成「浅灰卡片 + 近透明文字」。暗色下统一走深底 + 亮字。 */
+  --e4-bg: var(--rdx-slate-a2);
+  --e4-line: var(--rdx-slate-a4);
+  --e4-shadow: 0 24px 64px -24px var(--rdx-slate-a11);
+  --e4-title: var(--ui-ink);
+  --e4-desc: var(--rdx-slate-a11);
+  --e4-foot: var(--rdx-slate-a11);
+  /* 数字色在深底上提亮，保证 ≥4.5:1 */
+  --e4-c1: var(--rdx-amber-10);
+  --e4-c2: var(--rdx-red-10);
+  --e4-c3: var(--rdx-blue-10);
+  --e4-c4: var(--rdx-green-10);
+  --e4-btn: var(--rdx-slate-a2);
+  --e4-btn-ink: var(--ui-ink);
 }
 
 /* ---------- 版面容器：让卡片在视口内真正垂直居中 ---------- */
@@ -67,30 +71,30 @@
   margin: 40px auto;
   padding: 56px 48px 40px;
   overflow: visible;
-  border-radius: 28px;
+  border-radius: var(--ui-radius-panel);
   background: var(--e4-bg);
-  border: 1px solid var(--e4-line);
-  box-shadow: var(--e4-shadow);
+  border:.5px solid var(--e4-line);
+  box-shadow: none;
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   backdrop-filter: blur(18px) saturate(1.25);
   text-align: center;
   /* 主题给 .error-content 加了 cardHover 上浮动效，404 页不需要 */
   transform: none !important;
-  transition: box-shadow .2s ease;
+  transition: box-shadow 250ms ease-out;
 }
 
 /* 原 h1「404」保留语义、视觉隐藏，避免无障碍与 SEO 只看到图形 */
 #body-wrap.type-404 .error-content[data-biko404="1"] .error_title {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width:.5px;
+  height:.5px;
   padding: 0;
   margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
+  border:0;
   font-size: 0;
 }
 
@@ -147,7 +151,7 @@
 /* ---------- 文案 ---------- */
 .biko-404__title {
   margin: 34px 0 0;
-  font-size: 22px;
+  font-size: var(--ui-text-display);
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: .01em;
@@ -157,7 +161,7 @@
 .biko-404__desc {
   max-width: 520px;
   margin: 12px 0 0;
-  font-size: 14px;
+  font-size: var(--ui-text-body);
   line-height: 1.9;
   color: var(--e4-desc);
 }
@@ -175,7 +179,7 @@
   align-items: center;
   gap: 14px;
   padding: 0;
-  border: 0;
+  border:0;
   background: none;
   text-decoration: none;
   cursor: pointer;
@@ -190,7 +194,7 @@
   height: 64px;
   border-radius: 50%;
   background: var(--e4-btn);
-  transition: transform .18s ease, box-shadow .18s ease;
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out;
 }
 
 .biko-404__homeIcon svg {
@@ -204,7 +208,7 @@
 }
 
 .biko-404__homeText {
-  font-size: 15px;
+  font-size: var(--ui-text-body);
   font-weight: 600;
   color: var(--e4-title);
 }
@@ -212,28 +216,28 @@
 .biko-404__home:hover .biko-404__homeIcon,
 .biko-404__home:focus-visible .biko-404__homeIcon {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5);
+  box-shadow: none;
 }
 
 /* 焦点环必须带 #body-wrap.type-404 前缀：主题对 a:focus-visible 的特异性
    (0,1,1) 高于 .biko-404__home:focus-visible (0,1,0)，否则会被主题的默认环覆盖 */
 #body-wrap.type-404 .biko-404__home:focus-visible {
-  outline: 2px solid var(--e4-c3);
+  outline:.5px solid var(--e4-c3);
   outline-offset: 6px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-panel);
 }
 
 .biko-404__back {
   margin-top: 14px;
   padding: 6px 10px;
-  border: 0;
+  border:0;
   background: none;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--ui-text-body);
   color: var(--e4-foot);
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color .15s ease;
+  transition: color 250ms ease-out;
 }
 
 .biko-404__back:hover {
@@ -241,7 +245,7 @@
 }
 
 #body-wrap.type-404 .biko-404__back:focus-visible {
-  outline: 2px solid var(--e4-c3);
+  outline:.5px solid var(--e4-c3);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -252,9 +256,9 @@
   width: 100%;
   margin: 34px 0 0;
   padding-top: 16px;
-  border-top: 1px solid var(--e4-line);
+  border-top:.5px solid var(--e4-line);
   text-align: center;
-  font-size: 12px;
+  font-size: var(--ui-text-sm);
   line-height: 1.7;
   color: var(--e4-foot);
 }
@@ -273,7 +277,7 @@
     min-height: 0;
     margin: 16px auto;
     padding: 40px 16px 28px;
-    border-radius: 20px;
+    border-radius: var(--ui-radius-panel);
   }
 
   /* 768 档卡片内宽 708，art 若取 100% 会让碎片贴到卡片边，收到 620 留出边距 */
@@ -283,7 +287,7 @@
 
   .biko-404__title {
     margin-top: 24px;
-    font-size: 19px;
+    font-size: var(--ui-text-section);
   }
 
   .biko-404__actions {
@@ -312,6 +316,6 @@
 
 @media (max-width: 480px) {
   .biko-404__desc {
-    font-size: 13px;
+    font-size: var(--ui-text-body);
   }
 }

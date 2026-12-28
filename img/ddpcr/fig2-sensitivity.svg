@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 570" width="980" height="570" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="980" height="570" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="17" font-weight="700" fill="#0f172a">稀有突变检测灵敏度：不同平台与不同 ddPCR 口径（对数坐标）</text>
+
+  <!-- legend -->
+  <circle cx="595" cy="30" r="6" fill="#94a3b8"/>
+  <text x="608" y="34" font-size="12" fill="#334155">其他技术</text>
+  <circle cx="680" cy="30" r="6" fill="#2563eb"/>
+  <text x="693" y="34" font-size="12" fill="#334155">常规 / 注册 ddPCR</text>
+  <circle cx="808" cy="30" r="6" fill="#d97706"/>
+  <text x="821" y="34" font-size="12" fill="#334155">优化体系 ddPCR</text>
+
+  <!-- plot geometry: x0=260 (0.0001%), 113.33 px per decade, log10(v%) from -4 to 2 -->
+  <rect x="260" y="80" width="680" height="382" fill="#f8fafc"/>
+
+  <!-- gridlines & x ticks -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="373.3" y1="80" x2="373.3" y2="462"/>
+    <line x1="486.7" y1="80" x2="486.7" y2="462"/>
+    <line x1="600" y1="80" x2="600" y2="462"/>
+    <line x1="713.3" y1="80" x2="713.3" y2="462"/>
+    <line x1="826.7" y1="80" x2="826.7" y2="462"/>
+    <line x1="940" y1="80" x2="940" y2="462"/>
+  </g>
+
+  <!-- row labels and rows -->
+  <g font-size="12.5" fill="#0f172a">
+    <text x="30" y="116">一代测序（Sanger）</text>
+    <text x="30" y="160">常规 NGS（组织 / 液体活检）</text>
+    <text x="30" y="204">ARMS-qPCR</text>
+    <text x="30" y="248">ddPCR 临床验证（ctDNA 5 项，LOQ）</text>
+    <text x="30" y="292">多重 ddPCR（EGFR 三联，研究）</text>
+    <text x="30" y="336">注册 RT-ddPCR（BCR-ABL，MR4.7）</text>
+    <text x="30" y="380">ddPCR 优化单 assay（T790M）</text>
+    <text x="30" y="424">ddPCR 优化单 assay（L858R）</text>
+  </g>
+  <g font-size="11" fill="#64748b">
+    <text x="30" y="132">灵敏度 ~20%</text>
+    <text x="30" y="176">报告下限 ~1–5%</text>
+    <text x="30" y="220">~0.1–1%</text>
+    <text x="30" y="264">0.41–0.7% VAF</text>
+    <text x="30" y="308">0.01%</text>
+    <text x="30" y="352">LOD 0.002% IS</text>
+    <text x="30" y="396">1 / 13,000 ≈ 0.0077%</text>
+    <text x="30" y="440">1 / 180,000 ≈ 0.00056%</text>
+  </g>
+
+  <!-- Row 1: Sanger 20% -->
+  <circle cx="860.5" cy="118" r="7" fill="#94a3b8"/>
+  <text x="875" y="122" font-size="11.5" fill="#475569">~20%</text>
+
+  <!-- Row 2: NGS 1-5% -->
+  <rect x="713.3" y="150" width="79.2" height="16" rx="8" fill="#94a3b8" fill-opacity="0.55"/>
+  <text x="801" y="163" font-size="11.5" fill="#475569">1–5%</text>
+
+  <!-- Row 3: ARMS 0.1-1% -->
+  <rect x="600" y="194" width="113.3" height="16" rx="8" fill="#94a3b8" fill-opacity="0.55"/>
+  <text x="722" y="207" font-size="11.5" fill="#475569">0.1–1%</text>
+
+  <!-- Row 4: ddPCR clinical LOQ 0.41-0.7 -->
+  <rect x="669.5" y="238" width="26.0" height="16" rx="8" fill="#2563eb" fill-opacity="0.85"/>
+  <text x="704" y="251" font-size="11.5" fill="#1e3a8a">0.41–0.7%</text>
+  <line x1="682.5" y1="256" x2="682.5" y2="262" stroke="#94a3b8"/>
+
+  <!-- Row 5: multiplex ddPCR 0.01% -->
+  <circle cx="486.7" cy="286" r="7" fill="#d97706"/>
+  <text x="500" y="290" font-size="11.5" fill="#92400e">0.01%</text>
+
+  <!-- Row 6: BCR-ABL 0.002% -->
+  <circle cx="407.5" cy="330" r="7" fill="#2563eb"/>
+  <text x="421" y="334" font-size="11.5" fill="#1e3a8a">0.002%</text>
+
+  <!-- Row 7: T790M 0.0077% -->
+  <circle cx="473.7" cy="374" r="7" fill="#d97706"/>
+  <text x="487" y="378" font-size="11.5" fill="#92400e">0.0077%</text>
+
+  <!-- Row 8: L858R 0.00056% -->
+  <circle cx="344.8" cy="418" r="7" fill="#d97706"/>
+  <text x="358" y="422" font-size="11.5" fill="#92400e">0.00056%</text>
+
+  <!-- x axis -->
+  <line x1="260" y1="462" x2="940" y2="462" stroke="#334155" stroke-width="1.5"/>
+  <g font-size="11.5" fill="#475569" text-anchor="middle">
+    <text x="260" y="480">0.0001%</text>
+    <text x="373.3" y="480">0.001%</text>
+    <text x="486.7" y="480">0.01%</text>
+    <text x="600" y="480">0.1%</text>
+    <text x="713.3" y="480">1%</text>
+    <text x="826.7" y="480">10%</text>
+    <text x="940" y="480">100%</text>
+  </g>
+  <text x="940" y="500" font-size="12" fill="#475569" text-anchor="end">突变等位基因频率 VAF（对数坐标）</text>
+
+  <!-- footnotes -->
+  <line x1="30" y1="510" x2="950" y2="510" stroke="#e2e8f0"/>
+  <text x="30" y="528" font-size="11.5" fill="#64748b">注：LOQ（定量下限）、LOD（检出下限）与不同研究体系不能直接横比；数值来自对应文献的报道，且都以足够投入的基因组当量为前提。</text>
+  <text x="30" y="546" font-size="11.5" fill="#64748b">灵敏度上限由投入拷贝数决定：100 ng 人基因组 ≈ 3.3 万单倍体当量；要稳定看到 1×10⁻⁵ 的突变，需要约 3×10⁵ 个野生型拷贝作底。</text>
+</svg>

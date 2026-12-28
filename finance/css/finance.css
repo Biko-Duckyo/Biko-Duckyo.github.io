@@ -1131,6 +1131,33 @@ html[data-theme='dark'] .fin-page-body {
 }
 .fin-draft-del:hover { color: var(--fin-profit); }
 
+/* 动作倾向徽标（持有 / 停止加仓 / 再平衡 / 分步减仓 / 退出 / 附条件补仓 / 待核对） */
+.fin-adv-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--fin-tint);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.fin-adv-tag.adv-hold { background: var(--fin-tint); color: var(--fg-dim); }
+.fin-adv-tag.adv-conditional-add,
+.fin-adv-tag.adv-rebalance { color: var(--accent-2); background: var(--fin-tint-strong); }
+.fin-adv-tag.adv-stop-add { color: var(--fg); background: var(--fin-tint-strong); }
+.fin-adv-tag.adv-trim-step,
+.fin-adv-tag.adv-exit { color: var(--fin-profit); background: var(--fin-tint-strong); }
+.fin-adv-tag.adv-exit { font-weight: 700; }
+.fin-adv-tag.adv-insufficient { color: var(--fin-fg-mute); background: transparent; }
+
+/* 估算时间位折叠：摘要只留行情时间，明细进 details */
+.fin-est-times-fold { margin-top: 6px; font-size: 11px; }
+.fin-est-times-fold summary { cursor: pointer; }
+.fin-est-times-fold .fin-est-times { margin-top: 4px; }
+
 .fin-fund-item.flash, tr.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 @media (max-width: 768px) {
@@ -1193,3 +1220,32 @@ html body #finGateBox .fin-gate-input-wrap input{padding-left:50px;padding-right
 html body #finGateBox .fin-gate-reveal{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--access-muted,var(--fg-dim));cursor:pointer}
 html body #finGateBox .fin-gate-reveal:hover,html body #finGateBox .fin-gate-reveal[aria-pressed=true]{color:var(--access-active,var(--accent));background:var(--access-input,var(--fin-tint))}
 html body #finGateBox .fin-gate-reveal:focus-visible{outline:2px solid var(--access-active,var(--accent));outline-offset:0}
+
+/* ================= P2 分组 / 置顶 / 备注 / 对比 ================= */
+.fin-fund-item-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fin-pin-mark{color:var(--fin-fg-mute);font-size:.72em}
+.fin-fund-item.is-pinned{border-left:2px solid var(--accent,#2f6fed)}
+.fin-fund-item.is-compare,.fin-table-body tr.is-compare td{background:var(--fin-tint)}
+.fin-fund-item-note{font-size:.76rem;color:var(--fin-fg-mute);margin-top:2px;overflow-wrap:anywhere}
+.fin-td-note{margin-top:2px;color:var(--fin-fg-mute)}
+
+.fin-row-menu{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--fin-fg-mute);cursor:pointer;flex:0 0 auto}
+.fin-row-menu:hover{background:var(--fin-tint-hover);color:inherit}
+.fin-row-menu i{pointer-events:none}
+
+.fin-row-menu-pop{position:fixed;z-index:1200;min-width:168px;padding:4px;background:var(--fin-bg-3);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(18,32,54,.18)}
+.fin-row-menu-list{display:flex;flex-direction:column}
+.fin-row-menu-list [data-action]{display:block;width:100%;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:inherit;text-align:left;font-size:.86rem;cursor:pointer}
+.fin-row-menu-list [data-action]:hover{background:var(--fin-tint-hover)}
+.fin-row-menu-sub{padding:7px 10px 3px;font-size:.74rem;color:var(--fin-fg-mute)}
+
+.fin-compare-bar .fin-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fin-compare-clear{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 10px;font-size:.8rem;color:var(--fin-fg-mute);cursor:pointer}
+.fin-compare-clear:hover{background:var(--fin-tint-hover)}
+.fin-compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.fin-compare-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--fin-bg-2)}
+.fin-compare-name{display:flex;align-items:center;gap:6px;font-weight:600}
+.fin-compare-code{font-size:.74rem;margin:2px 0 8px}
+.fin-compare-metrics{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.82rem}
+.fin-compare-metrics dt{color:var(--fin-fg-mute)}
+.fin-compare-metrics dd{margin:0;text-align:right}

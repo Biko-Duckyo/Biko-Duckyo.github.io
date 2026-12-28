@@ -254,9 +254,25 @@
   }
 
   /* ---------------- 自检报告：只打一次，任何一页都能用 F12 复现 ---------------- */
+  // 本站品牌欢迎语（随自检报告只打一次，纯装饰、不参与守卫逻辑）
+  function welcomeBanner () {
+    var art = '  ____  _  ____  _  __   鸭喵屋\n' +
+      ' | __ )(_)/ ___|| |/ /   biko-duckyo\n' +
+      ' |  _ \\| | |  _|| \' /    实验 · 记录 · 阅读\n' +
+      ' | |_) | | |_| ||   \\    https://biko-duckyo.pages.dev\n' +
+      ' |____/|_|\\____||_|\\_\\'
+    console.log('%c' + art, 'color:#378add;font-weight:700;line-height:1.35')
+    console.log(
+      '%c 鸭喵屋 %c 保持好奇，也保持怀疑 · 控制台执行 __BIKO_FA__.selfTest() 可自检图标字形',
+      'color:#fff;background:#0f766e;padding:1px 6px;border-radius:3px',
+      'color:#0f766e'
+    )
+  }
+
   function report(note) {
     if (state.reported) return
     state.reported = true
+    welcomeBanner()
     console.log(
       '%c' + TAG + '%c FontAwesome 可用 · 类名链路正常 ' + (note || ''),
       'color:#fff;background:#6513df;padding:1px 6px;border-radius:3px',

@@ -8,6 +8,8 @@
 (function () {
   'use strict'
 
+  var win = window
+  var doc = document
   var seal = null
   var unlocked = false
   var gateComposing = false
@@ -168,6 +170,22 @@
       .replace(/"/g, '&quot;')
   }
 
+  /* 动作倾向徽标：取持仓建议模块的短标签前置到行内；依据/触发/失效/风险仍在「持仓建议」视图折叠展开。
+     倾向为参考，申赎由本人决策执行；缺成本/份额/净值时返回「资料待核对」，不臆造结论。 */
+  function advisorTag (row, summary) {
+    var A = window.FinanceHoldingAdvisor
+    if (!A || !row || !row.code) return ''
+    var total = summary && Number.isFinite(summary.value) ? summary.value : 0
+    var weight = total > 0 && Number.isFinite(row.value) ? row.value / total * 100 : 0
+    var adv
+    try { adv = A.adviseHolding(row, { weight: weight, complete: summary ? summary.complete : true, profile: {} }) }
+    catch (e) { return '' }
+    if (!adv) return ''
+    var cls = adv.insufficientData ? 'adv-insufficient' : ('adv-' + adv.action)
+    var title = adv.basis ? '依据：' + adv.basis : '动作倾向参考'
+    return '<span class="fin-adv-tag ' + cls + '" title="' + esc(title) + '">' + esc(adv.label) + '</span>'
+  }
+
   /* 净值新鲜度角标：分级口径与 store.freshnessOf 一致，仅展示提示 */
   function freshnessTag (row) {
     var map = {
@@ -180,6 +198,37 @@
     }
     var m = map[row.freshness] || map.unknown
     return '<span class="fin-nav-tag ' + m.cls + '" title="' + esc(m.title) + '">' + esc(m.label) + '</span>'
+  }
+
+  /* ===== 本地偏好（置顶 / 备注 / 自定义分组 / 对比集）：仅存浏览器 localStorage，不改写加密账本 ===== */
+  var PIN_KEY = 'finance-pinned:v1', NOTE_KEY = 'finance-notes:v1',
+      GROUP_KEY = 'finance-groups:v1', CMP_KEY = 'finance-compare:v1'
+  function prefRead (key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v } catch (e) { return fallback }
+  }
+  function prefWrite (key, value) { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) {} }
+  function pinnedList () { var v = prefRead(PIN_KEY, []); return Array.isArray(v) ? v : [] }
+  function noteMap () { var v = prefRead(NOTE_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} }
+  function groupStore () {
+    var v = prefRead(GROUP_KEY, { groups: [], assign: {} })
+    return v && Array.isArray(v.groups) && v.assign && typeof v.assign === 'object' ? v : { groups: [], assign: {} }
+  }
+  function compareList () { var v = prefRead(CMP_KEY, []); return Array.isArray(v) ? v : [] }
+  function isPinned (code) { return pinnedList().indexOf(code) !== -1 }
+  function noteOf (code) { return String(noteMap()[code] || '') }
+  function groupOf (code) { return groupStore().assign[code] || null }
+  function groupName (id) { var g = groupStore().groups.find(function (x) { return x.id === id }); return g ? g.name : null }
+  function togglePin (code) { var list = pinnedList(); var i = list.indexOf(code); if (i === -1) list.push(code); else list.splice(i, 1); prefWrite(PIN_KEY, list) }
+  function setNote (code, text) { var m = noteMap(); if (text) m[code] = text; else delete m[code]; prefWrite(NOTE_KEY, m) }
+  function setGroup (code, groupId) { var g = groupStore(); if (groupId) g.assign[code] = groupId; else delete g.assign[code]; prefWrite(GROUP_KEY, g) }
+  function addGroup (name) { var g = groupStore(); var id = 'g' + Date.now().toString(36); g.groups.push({ id: id, name: name }); prefWrite(GROUP_KEY, g); return id }
+  function toggleCompare (code) { var list = compareList(); var i = list.indexOf(code); if (i === -1) { if (list.length >= 3) list.shift(); list.push(code) } else list.splice(i, 1); prefWrite(CMP_KEY, list) }
+  function rowMenuHtml (code) {
+    return '<span class="fin-row-menu" role="button" tabindex="0" data-menu="' + esc(code) + '" aria-label="更多操作"><i class="fas fa-ellipsis-v" aria-hidden="true"></i></span>'
+  }
+  function rowNoteLine (code) {
+    var note = noteOf(code)
+    return note ? '<div class="fin-fund-item-note">' + esc(note) + '</div>' : ''
   }
 
   /* 快照已落档的阶段回报 / 规模 / 回撤 / 管理费，只读上屏；字段缺失整段不显，不补造 */
@@ -208,6 +257,7 @@
     renderLedger()
     renderNavMeta()
     renderMarket()
+    renderCompare()
     document.dispatchEvent(new CustomEvent('finance:updated'))
   }
 
@@ -216,6 +266,7 @@
     renderList()
     renderTable()
     renderMarket()
+    renderCompare()
     document.dispatchEvent(new CustomEvent('finance:updated'))
   }
 
@@ -276,7 +327,14 @@
 
   function filteredRows () {
     var rows = FinanceStore.list()
-    if (state.category !== 'all') rows = rows.filter(function (r) { return r.category === state.category })
+    if (state.category !== 'all') {
+      if (state.category.indexOf('group:') === 0) {
+        var gid = state.category.slice(6)
+        rows = rows.filter(function (r) { return groupOf(r.code) === gid })
+      } else {
+        rows = rows.filter(function (r) { return r.category === state.category })
+      }
+    }
     if (state.search) rows = rows.filter(function(r){return (r.name+' '+r.code).toLowerCase().includes(state.search)})
     if (state.profitFilter === 'profit') rows = rows.filter(function (r) { return r.profit > 0 })
     else if (state.profitFilter === 'loss') rows = rows.filter(function (r) { return r.profit < 0 })
@@ -289,6 +347,11 @@
       if (state.sort === 'cost') return b.cost - a.cost
       return b.value - a.value
     })
+    rows.sort(function (a, b) {
+      var pa = isPinned(a.code) ? 0 : 1
+      var pb = isPinned(b.code) ? 0 : 1
+      return pa - pb
+    })
     return rows
   }
 
@@ -300,12 +363,18 @@
     all.forEach(function (r) { cats[r.category] = (cats[r.category] || 0) + 1 })
     var order = ['equity', 'bond', 'index', 'gold', 'qdii']
     var list = order.filter(function (k) { return cats[k] }).map(function (k) {
-      return [k, FinanceStore.categoryLabel(k), cats[k]]
+      return [k, FinanceStore.categoryLabel(k), cats[k], 'cat']
     })
-    var defs = [['all', '全部', all.length]].concat(list)
+    var gStore = groupStore()
+    var groupList = gStore.groups.map(function (g) {
+      var n = all.filter(function (r) { return gStore.assign[r.code] === g.id }).length
+      return ['group:' + g.id, g.name, n, 'group']
+    })
+    var defs = [['all', '全部', all.length, 'cat']].concat(list, groupList)
     wrap.innerHTML = defs.map(function (d) {
       var active = state.category === d[0] ? ' active' : ''
-      return '<button type="button" class="fin-chip' + active + '" data-cat="' + d[0] + '">' +
+      var attr = d[3] === 'group' ? 'data-group="' + esc(d[0].slice(6)) + '"' : 'data-cat="' + esc(d[0]) + '"'
+      return '<button type="button" class="fin-chip' + active + '" ' + attr + '>' +
         esc(d[1]) + '<span class="fin-chip-count">' + d[2] + '</span></button>'
     }).join('')
   }
@@ -325,10 +394,97 @@
     if (el) el.textContent = '共 ' + filteredRows().length + ' 只'
   }
 
+  /* 对比小节：对比集 ≥2 只时在内容区顶部并列关键指标；仅本地标记，不生成走势预测 */
+  function renderCompare () {
+    var bar = document.getElementById('fin-compare-bar')
+    var codes = compareList()
+    var rows = FinanceStore.list().filter(function (r) { return codes.indexOf(r.code) !== -1 })
+    if (rows.length < 2) { if (bar) bar.remove(); return }
+    var content = document.querySelector('.fin-content')
+    if (!content) return
+    if (!bar) {
+      bar = document.createElement('div')
+      bar.id = 'fin-compare-bar'
+      bar.className = 'fin-card fin-compare-bar'
+      var first = content.querySelector('.fin-card')
+      if (first && first.nextSibling) content.insertBefore(bar, first.nextSibling)
+      else content.appendChild(bar)
+    }
+    var order = codes.filter(function (c) { return rows.some(function (r) { return r.code === c }) })
+    var items = order.map(function (c) {
+      var r = rows.find(function (x) { return x.code === c })
+      var rate = r.profitRate == null ? '—' : fmtRate(r.profitRate)
+      var value = r.priced ? '¥' + fmtMoney(r.value) : '暂不计价'
+      var nav = r.priced ? r.nav.toFixed(4) : '未知'
+      var day = r.changePct == null ? '—' : fmtRate(r.changePct)
+      return '<article class="fin-compare-item">' +
+        '<div class="fin-compare-name">' + esc(r.name) + rowMenuHtml(r.code) + '</div>' +
+        '<div class="fin-compare-code fin-mute">' + esc(r.code) + '</div>' +
+        '<dl class="fin-compare-metrics">' +
+          '<dt>收益率</dt><dd class="' + (r.profitRate == null ? 'fin-mute' : signClass(r.profitRate)) + '">' + rate + '</dd>' +
+          '<dt>市值</dt><dd>' + value + '</dd>' +
+          '<dt>净值</dt><dd>' + nav + '</dd>' +
+          '<dt>日涨跌</dt><dd class="' + (r.changePct == null ? 'fin-mute' : signClass(r.changePct)) + '">' + day + '</dd>' +
+        '</dl></article>'
+    }).join('')
+    bar.innerHTML = '<div class="fin-section-head"><h3>对比 ' + rows.length + ' 只</h3>' +
+      '<button type="button" class="fin-compare-clear" data-compare-clear>清空对比</button></div>' +
+      '<div class="fin-compare-grid">' + items + '</div>'
+  }
+
+  /* 行内操作菜单：单例浮层；动作（置顶/备注/分组/对比）只写本地偏好，不改账本 */
+  function closeRowMenu () { var p = document.getElementById('fin-row-menu-pop'); if (p) p.remove() }
+  function openRowMenu (code, anchor) {
+    closeRowMenu()
+    var gStore = groupStore()
+    var pinned = isPinned(code)
+    var inCompare = compareList().indexOf(code) !== -1
+    var note = noteOf(code)
+    var groupItems = gStore.groups.map(function (g) {
+      var current = groupOf(code) === g.id
+      return '<button type="button" data-action="group" data-code="' + esc(code) + '" data-group-id="' + esc(g.id) + '">' + (current ? '✓ ' : '') + esc(g.name) + '</button>'
+    }).join('')
+    var pop = document.createElement('div')
+    pop.id = 'fin-row-menu-pop'
+    pop.className = 'fin-row-menu-pop'
+    pop.dataset.code = code
+    pop.innerHTML =
+      '<div class="fin-row-menu-list">' +
+        '<button type="button" data-action="pin" data-code="' + esc(code) + '">' + (pinned ? '取消置顶' : '置顶') + '</button>' +
+        '<button type="button" data-action="note" data-code="' + esc(code) + '">' + (note ? '编辑备注' : '备注') + '</button>' +
+        '<button type="button" data-action="compare" data-code="' + esc(code) + '">' + (inCompare ? '移出对比' : '加入对比') + '</button>' +
+        '<div class="fin-row-menu-sub">移入分组</div>' +
+        '<button type="button" data-action="group" data-code="' + esc(code) + '" data-group-id="">未分组</button>' +
+        groupItems +
+        '<button type="button" data-action="group-new" data-code="' + esc(code) + '">＋ 新建分组</button>' +
+      '</div>'
+    document.body.appendChild(pop)
+    var rect = anchor.getBoundingClientRect()
+    var ph = pop.offsetHeight || 120, pw = pop.offsetWidth || 160
+    pop.style.top = Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - ph - 8)) + 'px'
+    pop.style.left = Math.max(8, Math.min(rect.right - pw, window.innerWidth - pw - 8)) + 'px'
+  }
+  function handleRowAction (code, action, btn) {
+    if (action === 'pin') { togglePin(code) }
+    else if (action === 'note') {
+      var text = window.prompt('备注（留空清除）：', noteOf(code))
+      if (text != null) setNote(code, text.trim())
+    }
+    else if (action === 'compare') { toggleCompare(code) }
+    else if (action === 'group') { setGroup(code, btn.dataset.groupId || null) }
+    else if (action === 'group-new') {
+      var name = window.prompt('新分组名称：', '').trim()
+      if (name) { var id = addGroup(name); setGroup(code, id) }
+    }
+    closeRowMenu()
+    renderChips(); renderList(); renderTable(); renderCompare(); renderCount(); renderHistory()
+  }
+
   function renderList () {
     var container = document.getElementById('fin-fund-list')
     if (!container) return
     var rows = filteredRows()
+    var summary = FinanceStore.summary()
     var quoteTime = FinanceStore.getQuoteMeta().quoteTimeEnd
     var stamp = quoteTime ? quoteTime.slice(0,4)+'-'+quoteTime.slice(4,6)+'-'+quoteTime.slice(6,8)+' '+quoteTime.slice(8,10)+':'+quoteTime.slice(10,12) : '时间待核对'
     setText('fin-hold-basis',state.display==='reference'?'非基金净值 · 源行情 '+stamp:'已公布净值与市值')
@@ -348,12 +504,6 @@
         ? (estimate ? basis + (estimate.lowCoverage ? ' · 低覆盖' : '') + blockedNote : '暂无参考')
         : (r.priced ? '净值 ' + r.nav.toFixed(4) + (r.navDate ? ' · ' + r.navDate.slice(5) : '') : '净值未知')
       var metric = refMode ? (estimate ? fmtRate(estimate.pct) : '—') : (r.profitRate == null ? '—' : fmtRate(r.profitRate))
-      var docBits = []
-      docBits.push('净值日 ' + (r.navDate || '未知'))
-      docBits.push('行情 ' + fmtQuoteTime(r.estQuoteTime))
-      if (r.estDoc && r.estDoc.reportDate) docBits.push('报告日 ' + r.estDoc.reportDate)
-      if (r.estDoc && r.estDoc.source) docBits.push('来源 ' + esc(r.estDoc.source))
-      var docLine = '<div class="fin-fund-item-doc">' + docBits.join('<span class="fin-mute"> · </span>') + '</div>'
       var metricClass = refMode ? (estimate ? signClass(estimate.pct) : 'fin-mute') : (r.profitRate == null ? 'fin-mute' : signClass(r.profitRate))
       var dayRow = ''
       if (r.dayEst != null) {
@@ -364,9 +514,16 @@
       }
       var valueTxt = r.priced ? '¥' + fmtMoney(r.value) : '暂不计价'
       var profitTxt = r.profit == null ? '—' : signedMoney(r.profit)
-      return '<button type="button" class="fin-fund-item' + active + '" data-code="' + esc(r.code) + '" aria-pressed="'+String(!!active)+'">' +
-        '<div class="fin-fund-item-name">' + esc(r.name) + tag + '</div>' +
-        '<div class="fin-fund-item-code">' + esc(r.code) + ' · ' + esc(FinanceStore.categoryLabel(r.category)) + ' ' + freshnessTag(r) + '</div>' +
+      var pinned = isPinned(r.code)
+      var inCompare = compareList().indexOf(r.code) !== -1
+      var cls = ['fin-fund-item', active.trim()].concat(pinned ? ['is-pinned'] : [], inCompare ? ['is-compare'] : []).join(' ')
+      var pinMark = pinned ? '<i class="fas fa-thumbtack fin-pin-mark" title="已置顶" aria-hidden="true"></i>' : ''
+      var grp = groupOf(r.code)
+      var grpTxt = grp ? ' · ' + esc(groupName(grp) || '未分组') : ''
+      return '<button type="button" class="' + cls + '" data-code="' + esc(r.code) + '" aria-pressed="'+String(!!active)+'">' +
+        '<div class="fin-fund-item-name">' + pinMark + esc(r.name) + tag + ' ' + advisorTag(r, summary) + rowMenuHtml(r.code) + '</div>' +
+        '<div class="fin-fund-item-code">' + esc(r.code) + ' · ' + esc(FinanceStore.categoryLabel(r.category)) + grpTxt + ' ' + freshnessTag(r) + '</div>' +
+        rowNoteLine(r.code) +
         '<div class="fin-fund-item-meta">' +
           '<span class="fin-fund-item-price">' + esc(line) + '</span>' +
           '<span class="fin-fund-item-profit ' + metricClass + '">' + metric + '</span>' +
@@ -376,7 +533,6 @@
           '<span class="fin-fund-item-total ' + (r.profit == null ? 'fin-mute' : signClass(r.profit)) + '">' + profitTxt + '</span>' +
         '</div>' +
         dayRow +
-        docLine +
         fundEvidence(r.code) +
       '</button>'
     }).join('')
@@ -386,6 +542,7 @@
     var tbody = document.getElementById('fin-table-body')
     if (!tbody) return
     var rows = filteredRows()
+    var summary = FinanceStore.summary()
     if (!rows.length) {
       tbody.innerHTML = '<tr><td colspan="10" class="fin-table-empty">没有符合筛选条件的持仓</td></tr>'
       return
@@ -395,10 +552,19 @@
         : '<span class="' + signClass(r.changePct) + '">' + fmtRate(r.changePct) + '</span>' +
           (r.dayEst != null ? '<div class="fin-td-sub ' + signClass(r.dayEst) + '">' + signedMoney(r.dayEst) + '</div>' : '')
       var active = state.selectedCode === r.code ? ' active' : ''
-      return '<tr data-code="' + esc(r.code) + '" class="' + active.trim() + '">' +
-        '<td class="fin-td-name"><button type="button" data-code="'+esc(r.code)+'">' + esc(r.name) + '</button>' +
-          '<div class="fin-td-sub">' + esc(r.code) + ' · ' + esc(FinanceStore.categoryLabel(r.category)) +
-          (r.tag ? ' · ' + esc(r.tag) : '') + '</div></td>' +
+      var pinned = isPinned(r.code)
+      var inCompare = compareList().indexOf(r.code) !== -1
+      var rowCls = [active.trim(), pinned ? 'is-pinned' : '', inCompare ? 'is-compare' : ''].filter(Boolean).join(' ')
+      var pinMark = pinned ? '<i class="fas fa-thumbtack fin-pin-mark" title="已置顶" aria-hidden="true"></i>' : ''
+      var grp = groupOf(r.code)
+      var note = noteOf(r.code)
+      var subParts = [esc(r.code) + ' · ' + esc(FinanceStore.categoryLabel(r.category))]
+      if (grp) subParts.push(esc(groupName(grp) || '未分组'))
+      if (r.tag) subParts.push(esc(r.tag))
+      var noteSub = note ? '<div class="fin-td-sub fin-td-note">' + esc(note) + '</div>' : ''
+      return '<tr data-code="' + esc(r.code) + '" class="' + rowCls + '">' +
+        '<td class="fin-td-name"><button type="button" data-code="'+esc(r.code)+'">' + pinMark + esc(r.name) + '</button> ' + advisorTag(r, summary) + rowMenuHtml(r.code) +
+          '<div class="fin-td-sub">' + subParts.join(' · ') + '</div>' + noteSub + '</td>' +
         '<td class="fin-td-num ' + (r.profitRate == null ? 'fin-mute' : signClass(r.profitRate)) + '">' + (r.profitRate == null ? '—' : fmtRate(r.profitRate)) + '</td>' +
         '<td class="fin-td-num ' + (r.profit == null ? 'fin-mute' : signClass(r.profit)) + '">' + (r.profit == null ? '—' : signedMoney(r.profit)) + '</td>' +
         '<td class="fin-td-num"><b>' + (r.priced ? '¥' + fmtMoney(r.value) : '<span class="fin-mute">暂不计价</span>') + '</b></td>' +
@@ -489,6 +655,30 @@
       .then(function (r) { return r.ok ? r.json() : null })
       .then(function (doc) { researchSnapshot = doc || null; renderAllocation(); renderList(); renderTable() })
       .catch(function () { researchSnapshot = null })
+  }
+
+  var calibrationRequested = false
+  function loadCalibration () {
+    if (calibrationRequested) return
+    calibrationRequested = true
+    if (typeof fetch !== 'function') { renderCalibration(null); return }
+    fetch('/finance/data/research/calibration.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null })
+      .then(function (doc) { renderCalibration(doc || null) })
+      .catch(function () { renderCalibration(null) })
+  }
+  function renderCalibration (doc) {
+    var box = document.getElementById('fin-est-calibration')
+    if (!box) return
+    if (!doc || !(Number(doc.compared) > 0)) {
+      box.innerHTML = '<span class="fin-mute">暂无离线校准归档样本，历史偏差未回算；当前盘中参考估算未经校准验证。</span>'
+      return
+    }
+    var all = (doc.overall && doc.overall.all) || {}
+    var line = '离线校准样本 ' + doc.compared + ' 条' + (doc.skipped != null ? ' · 跳过 ' + doc.skipped : '')
+    if (all.insufficient || all.meanErrPct == null) line += ' · 样本不足，不出平均偏差/MAE'
+    else line += ' · 平均偏差 ' + all.meanErrPct + '% · MAE ' + all.maePct + '%'
+    box.innerHTML = '<span class="fin-mute">' + esc(line) + '</span><details class="fin-support"><summary>校准口径</summary><p class="fin-mute">仅离线回算，不提供置信区间；盘中到收盘的市场自然波动不计为模型误差；不用后续披露回填历史估算。</p></details>'
   }
 
   function renderAllocation () {
@@ -590,9 +780,9 @@
     })
   }
 
-  /* 选中基金的双口径盘中参考摘要（走势卡下方事实说明，不做买卖建议） */
+  /* 选中基金的双口径盘中参考摘要（走势卡下方事实说明；估算口径边界见折叠） */
   function renderEstSummary (row) {
-    var box = document.getElementById('fin-est-summary')
+    var box = doc.getElementById('fin-est-summary')
     if (!box) return
     var er = row.estRef, eh = row.estHold
     if (!er && !eh) { box.innerHTML = '<span class="fin-mute">盘中行情加载中…</span>'; return }
@@ -623,7 +813,7 @@
         '<span class="fin-est fin-est-hold' + ((eh.lowCoverage || row.estNavBlocked) ? ' fin-est-weak' : '') + ' ' + signClass(eh.pct) + '">' + fmtRate(eh.pct) + '</span>' +
         '<span class="fin-mute">· ' + ehBasis + dayTxt + '</span>'
     }
-    html += '<span class="fin-mute">（非官方估值，不代表成交净值）</span>'
+    html += '<span class="fin-mute">（非官方估值，不代表成交净值；不提供未来净值预测）</span>'
 
     var timeBits = [
       '官方净值日 ' + (row.navDate || '未知'),
@@ -632,9 +822,12 @@
       row.estGeneratedAt != null ? '估算生成 ' + fmtEpoch(row.estGeneratedAt) : '估算生成 未生成',
       row.estDoc && row.estDoc.reportDate ? '持仓报告日 ' + row.estDoc.reportDate : '持仓报告日 未知',
       row.estDoc && row.estDoc.source ? '来源 ' + esc(row.estDoc.source) : '来源 未提供',
-      row.estDoc && row.estDoc.method ? '方法 ' + esc(row.estDoc.method) : '方法 未提供'
+      row.estDoc && row.estDoc.method ? '方法 ' + esc(row.estDoc.method) : '方法 未提供',
+      '版本 ' + ((window.FinanceEstimate && window.FinanceEstimate.ESTIMATE_VERSION) || '未知')
     ]
-    html += '<div class="fin-est-times fin-mute">' + timeBits.join('<span class="fin-mute"> · </span>') + '</div>'
+    var timeLine = timeBits.join('<span class="fin-mute"> · </span>')
+    html += '<details class="fin-est-times-fold fin-mute"><summary>' + esc('行情 ' + fmtQuoteTime(row.estQuoteTime)) +
+      '</summary><div class="fin-est-times">' + timeLine + '</div></details>'
     box.innerHTML = html
   }
 
@@ -933,7 +1126,7 @@
     var stateTxt = open ? '盘中实时参考' : '非交易时段 · 最近收盘行情'
     box.innerHTML = '<div class="fin-mkt-groups">' + groupsHtml + '</div>' + breadth +
       '<div class="fin-mkt-meta">' + stateTxt + timeTxt +
-      '<span class="fin-mkt-note">仅展示公开指数 / ETF 涨跌事实，不作走势预测与买卖建议</span></div>'
+      '<span class="fin-mkt-note">仅罗列公开指数 / ETF 涨跌事实与行情时间，不做走势预测</span></div>'
   }
 
   function marketChip (c) {
@@ -1005,9 +1198,11 @@
     })
 
     document.getElementById('fin-filter-chips').addEventListener('click', function (e) {
-      var btn = e.target.closest('.fin-chip')
+      var gbtn = e.target.closest('.fin-chip[data-group]')
+      var cbtn = e.target.closest('.fin-chip[data-cat]')
+      var btn = gbtn || cbtn
       if (!btn) return
-      state.category = btn.dataset.cat
+      state.category = gbtn ? 'group:' + gbtn.dataset.group : cbtn.dataset.cat
       state.selectedCode = null
       renderChips()
       renderList()
@@ -1037,6 +1232,8 @@
 
     var fundList = document.getElementById('fin-fund-list')
     if (fundList) fundList.addEventListener('click', function (e) {
+      var menu = e.target.closest('[data-menu]')
+      if (menu) { e.stopPropagation(); openRowMenu(menu.dataset.menu, menu); return }
       if (e.target.closest('[data-fin-reset]')) {
         state.category = 'all'; state.search = ''; state.profitFilter = 'all'; state.selectedCode = null
         var search = document.getElementById('fin-fund-search'); if (search) search.value = ''
@@ -1048,6 +1245,8 @@
 
     var tableBody = document.getElementById('fin-table-body')
     if (tableBody) tableBody.addEventListener('click', function (e) {
+      var menu = e.target.closest('[data-menu]')
+      if (menu) { e.stopPropagation(); openRowMenu(menu.dataset.menu, menu); return }
       var tr = e.target.closest('tr[data-code]')
       if (tr) selectCode(tr.dataset.code)
     })
@@ -1101,6 +1300,13 @@
     }
 
     document.addEventListener('click', function (e) {
+      var act = e.target.closest('[data-action]')
+      if (act) { handleRowAction(act.dataset.code, act.dataset.action, act); return }
+      var clear = e.target.closest('[data-compare-clear]')
+      if (clear) { prefWrite(CMP_KEY, []); renderList(); renderTable(); renderCompare(); return }
+      var menu = e.target.closest('[data-menu]')
+      if (menu) { openRowMenu(menu.dataset.menu, menu); return }
+      if (!e.target.closest('#fin-row-menu-pop')) closeRowMenu()
       var del = e.target.closest('[data-draft-index]')
       if (del) { FinanceStore.draftRemove(Number(del.dataset.draftIndex)); renderLedger(); return }
       var tx = e.target.closest('[data-tx-code]')
@@ -1109,6 +1315,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        closeRowMenu()
         var gate = document.getElementById('finGate')
         if (gate && !gate.hidden) gate.querySelector('#finGatePass') && gate.querySelector('#finGatePass').focus()
       }
@@ -1136,5 +1343,6 @@
   /* 启动 */
   bindEvents()
   syncThemeUI()
+  loadCalibration()
   bootUnlock()
 })()

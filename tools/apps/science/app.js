@@ -28,7 +28,7 @@
     for(const el of document.querySelectorAll('[data-for]'))el.hidden=!el.dataset.for.split(' ').includes(s.topic)
     for(const el of document.querySelectorAll('[data-topic]'))el.setAttribute('aria-pressed',String(el.dataset.topic===s.topic))
     const [text,formula,boundary]=explanations[s.topic];$('#explanation').textContent=text;$('#formula').textContent=formula;$('#boundary').textContent=boundary
-    $('#article-link').href=s.topic==='moment'||s.topic==='precession'?'/2026/10/31/NMR-01-原子核自旋与静磁场基础/':'/2026/10/31/NMR-02-共振激发射频脉冲与弛豫/'
+    $('#article-link').href=s.topic==='moment'||s.topic==='precession'?'/nmr/01/':'/nmr/02/'
     if(announce){$('#reading').textContent=s.topic==='moment'?`计算布居极化：${(M.polarization(s.b0)*1e6).toFixed(2)} ppm（310 K）`:s.topic==='precession'?`真实频率 ${M.frequencyMHz(s.b0).toFixed(2)} MHz；画面为慢放`:`t / ${s.topic==='t1'?'T1':'T2'} = ${s.u.toFixed(2)}；归一化幅度 ${(s.topic==='t1'?M.recovery(s.u,s.initial):M.transverse(s.u)).toFixed(3)}`}
   }
   function tick(now){if(!playing||!visible||document.hidden)return pause();if(last)s.u=Math.min(5,s.u+(now-last)/1000*.35);last=now;paint(false);if(s.u>=5){pause();paint();return}raf=requestAnimationFrame(tick)}

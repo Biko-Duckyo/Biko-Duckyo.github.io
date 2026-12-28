@@ -1,17 +1,18 @@
 /*
- * 文章合并页（/archives/）：时间轴 + 分类 + 标签
+ * 文章合并页（/archives/）：时间轴 × 专题 × 标签 × 图谱
  *
- * 数据来自构建期产物 /json/post-index.json（见 scripts/biko-index.js），
- * 每行是 [路径, 标题, 描述, 发布时间, 更新, 缩略图, [分类], [标签], 展示元数据]。
+ * 数据来自构建期产物 /json/post-index.json（见 scripts/biko-index.js），每行是
+ * [路径, 标题, 描述, 发布时间, 更新, 缩略图, [分类], [标签], { cover, kind, excerpt, links, series }]。
  *
- * 交互设计：
- *   - 三个视图：时间轴 / 分类 / 标签，切视图只换渲染，不刷新
- *   - 时间轴上方是一排分类筛选条；卡片上的分类、标签按钮点一下就就地筛选
- *   - 筛选状态同步到地址栏（?view=&cat=&tag=），刷新、分享、后退都能还原
+ * 交互模型（v1.1 设计稿）：
+ *   - 两个正交轴：视图 view = timeline|categories|tags|graph；显示密度 density = compact|standard|grid
+ *   - 吸顶工具条两行：第 1 行视图 tabs + 密度分段 + 排序；第 2 行搜索 + 已选条件胶囊 + 摘要 + 更多筛选
+ *   - 筛选面板默认收起，点「更多筛选」推挤展开（统计 + 分类 / 年份 / 标签 + 计数）
+ *   - 关键词 / 分类 / 年份 / 标签 四维交叉过滤；排序 updated|published；全部状态进地址栏
+ *   - 图谱视图懒创建 archives_graph.js 的画布实例，离开视图即销毁（rAF / 监听不泄漏）
  *
- * ⚠️ pjax：本文件在 inject.bottom 里，pjax 换页时该脚本不会重新执行。
- *    所以这里自己监听 pjax:complete 重新 boot，并且在离开本页时
- *    把 document 级监听摘掉（与 nav.js 的写法一致），避免重复绑定。
+ * ⚠️ pjax：本文件带 data-pjax，每次进入会重新执行；文件头用 window.BikoArchives 单例
+ *    拦成一次 refresh。document 级监听（click / keydown）由 attachOnce/detach 成对管理。
  */
 ;(function () {
   'use strict'
@@ -19,15 +20,42 @@
 
   var ROOT_SEL = '#ar-root'
   var DATA_URL = '/json/post-index.json'
-  var PAGE_SIZE = 20 // 一次渲染多少条，避免一口气插上百个卡片
-  var DENSITIES = ['compact', 'standard', 'grid'] // 紧凑 / 标准 / 网格
-  var DEFAULT_DENSITY = 'standard' // 默认展示封面与摘要，仍尊重已保存的密度选择。
-  var LS_DENSITY = 'ar-density' // 记住上次选的密度
+  var PAGE_SIZE = 24
+  var VIEWS = ['timeline', 'categories', 'tags', 'graph']
+  var DENSITIES = ['compact', 'standard', 'grid']
+  var SORTS = ['updated', 'published']
+  var DEFAULT_DENSITY = 'grid'
+  var DEFAULT_SORT = 'updated'
+  var LS_DENSITY = 'ar-density'
+  var LS_SORT = 'ar-sort'
+  var GROUP_PREVIEW = 6 // 专题视图每组默认展示条数，其余点「展开」
+  var VISIBLE_TAGS = 3 // 卡片上最多直接露出的标签数
 
-  // 用户的「密度」是否来自本次主动点击（点到默认值也要能进地址栏）
-  var densityTouched = false
-  // 已经点开「+N」的文章路径：重渲染（切密度/筛选）后保持展开状态
-  var expandedTags = {}
+  var CAT_COLORS = {
+    '前沿知识讲义': { fg: '#0f766e', bg: '#e3f3ef' },
+    '会议笔记': { fg: '#2563eb', bg: '#e7effe' },
+    'NMR知识图谱': { fg: '#7c3aed', bg: '#f0e9fe' },
+    'MRI对比剂与分子影像': { fg: '#be185d', bg: '#fce8f1' },
+    '磁性纳米材料与磁学基础': { fg: '#b45309', bg: '#fbf0dc' },
+    'Hexo 教程': { fg: '#475569', bg: '#eaeef3' },
+    'PhD之路': { fg: '#b91c1c', bg: '#fbe9e9' },
+    '实验方法笔记': { fg: '#15803d', bg: '#e4f3e8' },
+    '资源备份': { fg: '#6b7280', bg: '#eef0f3' }
+  }
+  var FALLBACK_COLORS = [
+    { fg: '#0f766e', bg: '#e3f3ef' }, { fg: '#2563eb', bg: '#e7effe' },
+    { fg: '#7c3aed', bg: '#f0e9fe' }, { fg: '#be185d', bg: '#fce8f1' },
+    { fg: '#b45309', bg: '#fbf0dc' }, { fg: '#475569', bg: '#eaeef3' }
+  ]
+
+  function colorFor (cat) {
+    if (cat && CAT_COLORS[cat]) return CAT_COLORS[cat]
+    var name = String(cat || '')
+    var hash = 0
+    for (var i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0
+    return FALLBACK_COLORS[hash % FALLBACK_COLORS.length]
+  }
+
   var indexTask
   function loadIndex () {
     if (!indexTask) {
@@ -45,15 +73,33 @@
   var state = {
     view: 'timeline',
     density: DEFAULT_DENSITY,
+    sort: DEFAULT_SORT,
+    q: '',
     cat: '',
     tag: '',
-    year: '', // 月份链路点的年份，'' 表示不限
-    month: '', // 月份链路点的月份（1~12 的字符串），'' 表示不限
+    year: '',
+    limit: PAGE_SIZE,
     posts: [],
     topics: {},
-    limit: PAGE_SIZE,
+    stats: null,
+    tagExpanded: false,
+    cloudExpanded: false,
+    expandedCats: {},
+    panelOpen: false,
+    sortOpen: false,
+    loading: false,
+    graph: null,
+    gLinks: true,
+    gSeries: true,
+    gIsolated: false,
     root: null
   }
+
+  var densityTouched = false
+  var expandedTags = {}
+  var searchTimer = 0
+  var lastGraphSig = ''
+  var navItem = null
 
   var escapeHTML = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -61,109 +107,136 @@
     })
   }
 
-  // 与主题一致的「YYYY-MM-DD」展示
-  var fmtDate = function (ms) {
+  function pad2 (n) { return n < 10 ? '0' + n : String(n) }
+  function fmtDate (ms) {
     var d = new Date(ms)
-    var p = function (n) { return n < 10 ? '0' + n : String(n) }
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
   }
+  function fmtShortDate (ms) {
+    var d = new Date(ms)
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+  }
+  function yearOf (p) { return String(new Date(p[3]).getFullYear()) }
 
-  /* ---------------- 地址栏同步 ---------------- */
-
-  // 上次选的密度记在 localStorage，刷新后保持一致（查询串没写 density 时用它）
   function savedDensity () {
     try {
       var d = window.localStorage.getItem(LS_DENSITY)
       return DENSITIES.indexOf(d) === -1 ? DEFAULT_DENSITY : d
-    } catch (e) {
-      return DEFAULT_DENSITY // 隐私模式等禁用 localStorage 的情况
-    }
+    } catch (e) { return DEFAULT_DENSITY }
   }
-
   function rememberDensity (d) {
     try { window.localStorage.setItem(LS_DENSITY, d) } catch (e) { /* 忽略 */ }
+  }
+  function savedSort () {
+    try {
+      var s = window.localStorage.getItem(LS_SORT)
+      return SORTS.indexOf(s) === -1 ? DEFAULT_SORT : s
+    } catch (e) { return DEFAULT_SORT }
+  }
+  function rememberSort (s) {
+    try { window.localStorage.setItem(LS_SORT, s) } catch (e) { /* 忽略 */ }
+  }
+
+  /* ---------------- 地址栏同步 ---------------- */
+
+  function graphFlagString () {
+    return [state.gLinks ? 'l' : '', state.gSeries ? 's' : '', state.gIsolated ? 'i' : ''].filter(Boolean).join(',')
   }
 
   function readQuery () {
     var q = new URLSearchParams(location.search)
     var view = q.get('view')
     var density = q.get('density')
-    state.view = view === 'categories' || view === 'tags' ? view : 'timeline'
+    var sort = q.get('sort')
+    state.view = VIEWS.indexOf(view) === -1 ? 'timeline' : view
     state.density = DENSITIES.indexOf(density) === -1 ? savedDensity() : density
     if (DENSITIES.indexOf(density) !== -1) densityTouched = true
+    state.sort = SORTS.indexOf(sort) === -1 ? savedSort() : sort
+    state.q = (q.get('q') || '').slice(0, 80)
     state.cat = q.get('cat') || ''
     state.tag = q.get('tag') || ''
     state.year = q.get('y') || ''
-    state.month = q.get('m') || ''
+    var g = q.get('g')
+    if (g === null) {
+      state.gLinks = true; state.gSeries = true; state.gIsolated = false
+    } else {
+      var tokens = g.split(',')
+      state.gLinks = tokens.indexOf('l') !== -1
+      state.gSeries = tokens.indexOf('s') !== -1
+      state.gIsolated = tokens.indexOf('i') !== -1
+    }
     state.limit = PAGE_SIZE
   }
 
-  // replaceState：不产生历史记录爆炸，但地址栏与分享链接仍然正确
   function writeQuery () {
     var q = new URLSearchParams()
     if (state.view !== 'timeline') q.set('view', state.view)
-    // 密度只在「用户这次主动选过」或「非默认值」时才落进地址栏：
-    // 前者让刚点的那一下就能被复制分享，后者保证分享链接能还原
     if (densityTouched || state.density !== DEFAULT_DENSITY) q.set('density', state.density)
+    if (state.sort !== DEFAULT_SORT) q.set('sort', state.sort)
+    if (state.q) q.set('q', state.q)
     if (state.cat) q.set('cat', state.cat)
     if (state.tag) q.set('tag', state.tag)
     if (state.year) q.set('y', state.year)
-    if (state.month) q.set('m', state.month)
+    var g = graphFlagString()
+    if (g !== 'l,s') q.set('g', g)
     var qs = q.toString()
     var url = location.pathname + (qs ? '?' + qs : '')
-    if (url !== location.pathname + location.search) {
-      history.replaceState(null, '', url)
-    }
+    if (url !== location.pathname + location.search) history.replaceState(null, '', url)
   }
 
-  // 解析 '?view=&cat=&tag=&density=&y=&m='，与 state 比较后返回是否有变化。
-  // 外部（pjax / popstate）改了查询串时要靠它决定需不需要重画。
-  // 注意 density 缺省时回落到 localStorage，而不是硬编码的默认值，
-  // 否则用户记住了「网格」，每次 pjax 回来都会被签名比对判成「有变化」。
   function querySignature (search) {
     var q = new URLSearchParams(search)
     var view = q.get('view')
     var density = q.get('density')
+    var sort = q.get('sort')
+    var g = q.get('g')
     return [
-      view === 'categories' || view === 'tags' ? view : 'timeline',
+      VIEWS.indexOf(view) === -1 ? 'timeline' : view,
       DENSITIES.indexOf(density) === -1 ? savedDensity() : density,
+      SORTS.indexOf(sort) === -1 ? savedSort() : sort,
+      (q.get('q') || '').slice(0, 80),
       q.get('cat') || '',
       q.get('tag') || '',
       q.get('y') || '',
-      q.get('m') || ''
+      g === null ? 'l,s' : g
     ].join('\u0000')
   }
 
   function signatureOf (s) {
-    return [s.view, s.density, s.cat, s.tag, s.year, s.month].join('\u0000')
+    return [s.view, s.density, s.sort, s.q, s.cat, s.tag, s.year, graphFlagString()].join('\u0000')
   }
 
-  /* ---------------- 统计 ---------------- */
+  /* ---------------- 数据筛选 / 排序 ---------------- */
 
   function countBy (list, index) {
     var map = new Map()
     list.forEach(function (p) {
-      (p[index] || []).forEach(function (name) {
-        map.set(name, (map.get(name) || 0) + 1)
-      })
+      (p[index] || []).forEach(function (name) { map.set(name, (map.get(name) || 0) + 1) })
     })
     return map
   }
-
-  // 按出现次数降序，次数相同按名称排，避免每次刷新顺序乱跳
   function sortedEntries (map) {
     return Array.from(map.entries()).sort(function (a, b) {
       return b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')
     })
   }
 
-  // 文章的「YYYY」「M」两段，按本地时区取，和 fmtDate 的口径一致
-  function yearOf (p) {
-    return String(new Date(p[3]).getFullYear())
+  function matchesQuery (p, q) {
+    if (!q) return true
+    var meta = p[8] || {}
+    var hay = [p[1], p[2], meta.excerpt].concat(p[6] || []).concat(p[7] || []).join(' ').toLowerCase()
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every(function (word) { return hay.indexOf(word) !== -1 })
+  }
+  function matchesExceptTag (p) {
+    if (state.cat && (p[6] || []).indexOf(state.cat) === -1) return false
+    if (state.year && yearOf(p) !== state.year) return false
+    return matchesQuery(p, state.q)
   }
 
-  function monthOf (p) {
-    return String(new Date(p[3]).getMonth() + 1)
+  function sortComparator (a, b) {
+    var av = state.sort === 'published' ? a[3] : (a[4] || a[3])
+    var bv = state.sort === 'published' ? b[3] : (b[4] || b[3])
+    return bv - av || b[3] - a[3] || String(a[1]).localeCompare(String(b[1]), 'zh-Hans-CN')
   }
 
   function filtered () {
@@ -171,76 +244,87 @@
       if (state.cat && (p[6] || []).indexOf(state.cat) === -1) return false
       if (state.tag && (p[7] || []).indexOf(state.tag) === -1) return false
       if (state.year && yearOf(p) !== state.year) return false
-      if (state.month && monthOf(p) !== state.month) return false
-      return true
-    })
+      return matchesQuery(p, state.q)
+    }).sort(sortComparator)
   }
 
-
-  /* ---------------- 渲染：时间轴 ---------------- */
-
-  // 年份下那排月份胶囊：月份链路 = 中枢（年）→ 链路（月）→ 明细（文章）。
-  // 只在「当前分类/标签筛选结果」范围内统计，这样点月份才不会点出空月份。
-  function monthRailHTML (year, list) {
-    var byMonth = new Map()
-    list.forEach(function (p) {
-      if (yearOf(p) !== year) return
-      var m = monthOf(p)
-      byMonth.set(m, (byMonth.get(m) || 0) + 1)
-    })
-
-    var mHTML = ''
-    for (var m = 1; m <= 12; m++) {
-      var key = String(m)
-      var n = byMonth.get(key) || 0
-      if (!n) continue // 没有文章的月份不出胶囊，免得链路空转
-      var on = state.year === year && state.month === key
-      mHTML += '<button type="button" class="ar-month" data-year="' + year + '" data-month="' + key +
-        '" aria-pressed="' + on + '">' +
-        (m < 10 ? '0' + m : m) + '月<span class="ar-month-n">' + n + '</span></button>'
-    }
-
-    return '<div class="ar-rail" role="group" aria-label="' + year + ' 年的月份">' + mHTML + '</div>'
+  function activeFilterCount () {
+    return [state.cat, state.tag, state.year, state.q].filter(Boolean).length
   }
 
-  function renderTimeline () {
-    var list = filtered()
-    var tl = state.root.querySelector('#ar-timeline')
-    var more = state.root.querySelector('#ar-more')
+  /* ---------------- 通用片段 ---------------- */
+
+  function catPill (cat) {
+    var c = colorFor(cat)
+    return '<button type="button" class="ar-catpill" data-cat="' + escapeHTML(cat) + '" ' +
+      'style="--cat-color:' + c.fg + ';--cat-bg:' + c.bg + '" title="按分类筛选：' + escapeHTML(cat) + '">' +
+      escapeHTML(cat) + '</button>'
+  }
+
+  function tagButtons (p, tags, max) {
     var html = ''
-    var shown = 0
-    var year = ''
-
-    // 密度挂在时间轴容器上，CSS 用 .is-compact / .is-standard / .is-grid 分支
-    tl.className = 'ar-timeline is-' + state.density
-
-    for (var i = 0; i < list.length; i++) {
-      var p = list[i]
-      var y = yearOf(p)
-      // 截断面落在「年」的边界上，避免一年被劈成两半（用户点「加载更多」
-      // 通常是「这一年的还没看完」，而不是「再多 20 条」）
-      if (shown >= state.limit && y === year) break
-      if (y !== year) {
-        if (year) html += '</ul>'
-        year = y
-        html += '<div class="ar-year"><span>' + y + '</span><i></i></div>' +
-          '<ul class="ar-list">'
-      }
-      html += itemHTML(p)
-      shown++
+    var expanded = !!expandedTags[p[0]]
+    tags.slice(0, max).forEach(function (t) {
+      html += '<button type="button" class="ar-tag" data-tag="' + escapeHTML(t) + '">' + escapeHTML(t) + '</button>'
+    })
+    if (tags.length > max) {
+      html += '<button type="button" class="ar-tag-more' + (expanded ? ' is-open' : '') + '" data-expand="1" ' +
+        'aria-expanded="' + expanded + '" aria-label="展开其余 ' + (tags.length - max) + ' 个标签">+' + (tags.length - max) + '</button>'
+      html += '<span class="ar-tags-rest"' + (expanded ? '' : ' hidden') + '>' +
+        tags.slice(max).map(function (t) {
+          return '<button type="button" class="ar-tag" data-tag="' + escapeHTML(t) + '">' + escapeHTML(t) + '</button>'
+        }).join('') + '</span>'
     }
-    if (year) html += '</ul>'
+    return html
+  }
 
-    tl.innerHTML = html
+  // 构建期 scripts/biko-index.js 已把标题拆成 titleParts；
+  // 这里做一次本地兜底，保证旧索引或测试假数据也能正确分层。
+  function splitTitleOf (p) {
+    var parts = (p[8] || {}).titleParts
+    if (parts && parts.topic) return parts
+    var raw = String(p[1] || '')
+    var kicker = '', rest = raw
+    var dot = raw.indexOf('·')
+    if (dot > 0 && dot <= 30) { kicker = raw.slice(0, dot).trim(); rest = raw.slice(dot + 1).trim() }
+    var topic = rest, subtitle = ''
+    var colon = rest.indexOf('：')
+    if (colon > 0) { topic = rest.slice(0, colon).trim(); subtitle = rest.slice(colon + 1).trim() }
+    return { kicker: kicker, topic: topic || raw, subtitle: subtitle }
+  }
 
-    bindCoverFallback(tl)
-    more.hidden = shown >= list.length
-    more.textContent = '加载更多（还有 ' + (list.length - shown) + ' 篇）'
+  function kickerBadge (kicker) {
+    if (!kicker) return ''
+    return '<span class="ar-kicker" title="系列徽标">' + escapeHTML(kicker) + '</span>'
+  }
+
+  function topicFor (name) {
+    return state.topics[name] || { title: name || '随笔', description: '沿着这个主题继续阅读', icon: 'fa-book-open', theme: 'build' }
+  }
+
+  function safeImage (src) {
+    src = String(src || '')
+    return /^(\/(?!\/)|https?:\/\/)/i.test(src) ? src : ''
+  }
+
+  function coverHTML (topic, src, kind, cat, label) {
+    var icon = /^fa-[a-z0-9-]+$/.test(topic.icon) ? topic.icon : 'fa-book-open'
+    src = safeImage(src)
+    var tint = colorFor(cat)
+    var watermark = '<span class="ar-cover-wm" aria-hidden="true">' +
+      '<i class="fas ' + icon + '"></i>' +
+      '<span class="ar-cover-cat">' + escapeHTML(cat || '随笔') + '</span>' +
+      '<span class="ar-cover-label">' + escapeHTML(String(label || '').slice(0, 12)) + '</span>' +
+      '</span>'
+    return watermark.replace('<span class="ar-cover-wm"', '<span class="ar-cover-wm" style="--cat-color:' + tint.fg + '"') +
+      (src ? '<img src="' + escapeHTML(src) + '" data-raw="' + escapeHTML(src.split('?')[0]) +
+        '" alt="" width="640" height="360" loading="lazy" decoding="async" class="' + (kind === 'diagram' ? 'is-diagram' : '') + '">' : '')
   }
 
   function bindCoverFallback (container) {
-    // Preserve the cover slot on failure; reveal the topic icon instead of collapsing the row.
     Array.prototype.forEach.call(container.querySelectorAll('img'), function (img) {
+      if (img.dataset.fallbackBound === '1') return
+      img.dataset.fallbackBound = '1'
       var retry = function () {
         img.removeEventListener('error', retry)
         var raw = img.getAttribute('data-raw')
@@ -253,215 +337,420 @@
         }
       }
       img.addEventListener('error', retry)
-      // 已在缓存里失败过的图不会再触发 error
       if (img.complete && img.naturalWidth === 0) retry()
     })
-
   }
 
-  function topicFor (name) {
-    return state.topics[name] || { title: name || '随笔', description: '沿着这个主题继续阅读', icon: 'fa-book-open', theme: 'build' }
-  }
+  /* ---------------- 渲染：单条文章（三密度） ---------------- */
 
-  function safeImage (src) {
-    src = String(src || '')
-    return /^(\/(?!\/)|https?:\/\/)/i.test(src) ? src : ''
-  }
-
-  function coverHTML (topic, src, kind) {
-    var icon = /^fa-[a-z0-9-]+$/.test(topic.icon) ? topic.icon : 'fa-book-open'
-    src = safeImage(src)
-    return '<span class="ar-cover-symbol" aria-hidden="true"><i class="fas ' + icon + '"></i></span>' +
-      (src ? '<img src="' + escapeHTML(src) + '" data-raw="' + escapeHTML(src.split('?')[0]) +
-        '" alt="" width="640" height="360" loading="lazy" decoding="async" class="' + (kind === 'diagram' ? 'is-diagram' : '') + '">' : '')
-  }
-
-  function itemHTML (p) {
+  function itemHTML (p, mode) {
     var path = escapeHTML(p[0])
-    var title = escapeHTML(p[1])
+    var title = escapeHTML(p[1]) // 完整标题：仅用于 a[title] 与无障碍
+    var parts = splitTitleOf(p)
+    var topic = escapeHTML(parts.topic)
+    var subtitle = escapeHTML(parts.subtitle || '')
     var presentation = p[8] || {}
     var desc = escapeHTML(p[2] || presentation.excerpt || '')
     var cats = p[6] || []
     var tags = p[7] || []
-    var topic = topicFor(cats[0])
+    var topicInfo = topicFor(cats[0])
     var legacy = String(p[5] || '')
     var thumb = presentation.cover || (legacy.split('?')[0] !== '/img/banner.jpg' ? legacy : '')
-    var meta = ''
+    var date = fmtDate(p[3])
+    var cat = cats.length ? catPill(cats[0]) : ''
+    var moreCats = cats.length > 1 ? cats.slice(1).map(catPill).join('') : ''
+    var coverTint = colorFor(cats[0])
+    var thumbStyle = ' style="--cat-color:' + coverTint.fg + ';--cat-ink:' + coverTint.bg + '"'
+    var kickerBadgeHTML = kickerBadge(parts.kicker)
 
-    cats.forEach(function (c) {
-      meta += '<button type="button" class="ar-cat" data-cat="' + escapeHTML(c) + '">' +
-        '<i class="fas fa-folder-open" aria-hidden="true"></i>' + escapeHTML(c) + '</button>'
-    })
-
-    // 标签只露前 1 个，其余收进「+N」：分类与标签保持紧凑，
-    // 也不至于把整页拉长。点「+N」展开后就地显示全部（仍可点选筛选）。
-    var VISIBLE_TAGS = 1
-    var expanded = !!expandedTags[p[0]]
-    tags.slice(0, VISIBLE_TAGS).forEach(function (t) {
-      meta += '<button type="button" class="ar-tag" data-tag="' + escapeHTML(t) + '">' +
-        escapeHTML(t) + '</button>'
-    })
-    if (tags.length > VISIBLE_TAGS) {
-      meta += '<button type="button" class="ar-tag-more' + (expanded ? ' is-open' : '') +
-        '" data-expand="1" aria-expanded="' + expanded + '" ' +
-        'aria-label="展开其余 ' + (tags.length - VISIBLE_TAGS) + ' 个标签">' +
-        '+' + (tags.length - VISIBLE_TAGS) + '</button>'
-      meta += '<span class="ar-tags-rest"' + (expanded ? '' : ' hidden') + '>' +
-        tags.slice(VISIBLE_TAGS).map(function (t) {
-          return '<button type="button" class="ar-tag" data-tag="' + escapeHTML(t) + '">' +
-            escapeHTML(t) + '</button>'
-        }).join('') + '</span>'
+    if (mode === 'compact') {
+      var meta = tagButtons(p, tags, VISIBLE_TAGS)
+      var inlineKicker = parts.kicker
+        ? '<span class="ar-kicker-inline">' + escapeHTML(parts.kicker) + '</span>'
+        : ''
+      return '<article class="ar-rowcard" data-path="' + path + '">' +
+        '<time class="ar-date" datetime="' + date + '">' + fmtShortDate(p[3]) + '</time>' +
+        (cat ? '<span class="ar-rowcard-cat">' + cat + '</span>' : '') +
+        '<h2 class="ar-title"><a href="' + path + '" title="' + title + '">' + inlineKicker + topic + '</a></h2>' +
+        (meta ? '<div class="ar-meta">' + meta + '</div>' : '') +
+      '</article>'
     }
 
-    var date = fmtDate(p[3])
-    return '<li class="ar-item">' +
-      '<article class="ar-card" data-path="' + path + '">' +
-        '<a class="ar-thumb" href="' + path + '" tabindex="-1" aria-hidden="true" data-topic="' + escapeHTML(topic.theme || 'build') + '">' + coverHTML(topic, thumb, presentation.kind) + '</a>' +
-        '<div class="ar-body">' +
-          '<time class="ar-date" datetime="' + date + '">' + date + '</time>' +
-          '<h2 class="ar-title"><a href="' + path + '">' + title + '</a></h2>' +
-          (desc ? '<p class="ar-desc">' + desc + '</p>' : '') +
-          (meta ? '<div class="ar-meta">' + meta + '</div>' : '') +
-        '</div>' +
-      '</article></li>'
+    var isGrid = mode === 'grid'
+    var meta2 = tagButtons(p, tags, VISIBLE_TAGS)
+    return '<article class="ar-card ' + (isGrid ? 'ar-card-grid' : 'ar-card-std') + '" data-path="' + path + '">' +
+      '<a class="ar-thumb" href="' + path + '" tabindex="-1" aria-hidden="true" data-topic="' + escapeHTML(topicInfo.theme || 'build') + '"' + thumbStyle + '>' +
+        coverHTML(topicInfo, thumb, presentation.kind, cats[0], parts.topic) +
+      '</a>' +
+      '<div class="ar-body">' +
+        '<div class="ar-top">' + (cat || '<span></span>') + kickerBadgeHTML + moreCats + '<time class="ar-date" datetime="' + date + '">' + date + '</time></div>' +
+        '<h2 class="ar-title"><a href="' + path + '" title="' + title + '">' + topic + '</a></h2>' +
+        (subtitle ? '<p class="ar-subtitle">' + subtitle + '</p>' : '') +
+        (desc ? '<p class="ar-desc">' + desc + '</p>' : '') +
+        (meta2 ? '<div class="ar-meta">' + meta2 + '</div>' : '') +
+      '</div>' +
+    '</article>'
   }
 
-  /* ---------------- 渲染：分类磁贴 ---------------- */
+  /* ---------------- 渲染：时间轴 ---------------- */
+
+  function renderTimeline () {
+    var list = filtered()
+    var tl = state.root.querySelector('#ar-timeline')
+    var more = state.root.querySelector('#ar-more')
+    tl.className = 'ar-timeline is-' + state.density
+    if (!list.length) {
+      tl.innerHTML = ''
+      more.hidden = true
+      return
+    }
+    var byYear = new Map()
+    list.forEach(function (p) { var y = yearOf(p); byYear.set(y, (byYear.get(y) || 0) + 1) })
+
+    var html = ''
+    var shown = 0
+    var year = ''
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i]
+      var y = yearOf(p)
+      // 截断面落在「年」的边界上，避免一年被劈成两半
+      if (shown >= state.limit && y === year) break
+      if (y !== year) {
+        if (year) html += '</ul>'
+        year = y
+        html += '<div class="ar-year"><b class="ar-year-n">' + y + '</b><span class="ar-year-c">· ' + byYear.get(y) + ' 篇</span><i></i></div>' +
+          '<ul class="ar-list">'
+      }
+      html += '<li class="ar-item">' + itemHTML(p, state.density) + '</li>'
+      shown++
+    }
+    if (year) html += '</ul>'
+    tl.innerHTML = html
+    bindCoverFallback(tl)
+    more.hidden = shown >= list.length
+    more.textContent = '加载更多 · 已显示 ' + shown + ' / ' + list.length
+  }
+
+  function renderSkeleton () {
+    var tl = state.root.querySelector('#ar-timeline')
+    if (!tl || state.posts.length) return
+    tl.className = 'ar-timeline is-grid'
+    var cards = ''
+    for (var i = 0; i < 6; i++) {
+      cards += '<li class="ar-item"><div class="ar-skel-card"><span class="ar-skel-cover"></span>' +
+        '<span class="ar-skel-line w60"></span><span class="ar-skel-line"></span><span class="ar-skel-line w80"></span></div></li>'
+    }
+    tl.innerHTML = '<ul class="ar-list">' + cards + '</ul>'
+  }
+
+  /* ---------------- 渲染：专题 ---------------- */
 
   function renderCategories () {
-    var map = countBy(state.posts, 6)
-    var wall = state.root.querySelector('#ar-catwall')
+    var box = state.root.querySelector('#ar-catgroups')
+    var list = filtered()
+    box.className = 'ar-catgroups is-' + state.density
+    if (!list.length) { box.innerHTML = ''; return }
 
-    wall.innerHTML = sortedEntries(map).map(function (row) {
-      var topic = topicFor(row[0])
-      return '<button type="button" class="ar-tile" data-cat="' + escapeHTML(row[0]) + '" ' +
-        'aria-label="查看' + escapeHTML(row[0]) + '，' + row[1] + '篇文章" ' +
-        'aria-pressed="' + (state.cat === row[0]) + '">' +
-        '<span class="ar-topic-cover" data-topic="' + escapeHTML(topic.theme || 'build') + '">' + coverHTML(topic, topic.cover, 'diagram') + '</span>' +
-        '<span class="ar-tile-name">' + escapeHTML(topic.title) + '</span>' +
-        '<span class="ar-tile-desc">' + escapeHTML(topic.description || '') + '</span>' +
-        '<span class="ar-tile-n">' + row[1] + ' 篇文章 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
-      '</button>'
+    var groups = new Map()
+    list.forEach(function (p) {
+      var cat = (p[6] || [])[0] || '未分类'
+      if (!groups.has(cat)) groups.set(cat, [])
+      groups.get(cat).push(p)
+    })
+    var entries = Array.from(groups.entries()).sort(function (a, b) {
+      return b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh-Hans-CN')
+    })
+
+    box.innerHTML = entries.map(function (entry) {
+      var cat = entry[0]
+      var items = entry[1]
+      var expanded = !!state.expandedCats[cat] || (state.cat && state.cat === cat) || items.length <= GROUP_PREVIEW
+      var visible = expanded ? items : items.slice(0, GROUP_PREVIEW)
+      var rows = visible.map(function (p) { return '<li class="ar-item">' + itemHTML(p, state.density) + '</li>' }).join('')
+      var toggle = items.length > GROUP_PREVIEW
+        ? '<button type="button" class="ar-catgroup-toggle" data-cat-more="' + escapeHTML(cat) + '" aria-expanded="' + expanded + '">' +
+          (expanded ? '收起' : '展开其余 ' + (items.length - GROUP_PREVIEW) + ' 篇') + '</button>'
+        : ''
+      return '<section class="ar-catgroup" data-cat="' + escapeHTML(cat) + '">' +
+        '<header class="ar-catgroup-h">' + catPill(cat) + '<span class="ar-catgroup-n">' + items.length + ' 篇</span>' + toggle + '</header>' +
+        '<ul class="ar-list ar-catgroup-b">' + rows + '</ul>' +
+      '</section>'
     }).join('')
-    bindCoverFallback(wall)
+    bindCoverFallback(box)
   }
 
-  /* ---------------- 渲染：标签云 ---------------- */
+  /* ---------------- 渲染：标签 ---------------- */
 
   function renderTags () {
-    var rows = sortedEntries(countBy(state.posts, 7))
     var cloud = state.root.querySelector('#ar-cloud')
+    var results = state.root.querySelector('#ar-tag-results')
+    var rows = sortedEntries(countBy(state.posts, 7))
     var max = rows.length ? rows[0][1] : 1
     var min = rows.length ? rows[rows.length - 1][1] : 1
-    // 字号按出现次数线性映射：13px ~ 22px。全都只出现一次时统一 15px。
+    var effective = state.tag || (rows[0] && rows[0][0]) || ''
     var sizeOf = function (n) {
-      return max === min ? 15 : 13 + (n - min) / (max - min) * 9
+      return max === min ? 13 : 12 + (n - min) / (max - min) * 3
+    }
+    // 全站约 300 个标签，其中大多数只出现一次：默认只铺「出现 ≥ 2 次」的常见标签，
+    // 其余收进「显示全部 N 个标签」，避免标签云变成一面 300 个胶囊的墙。
+    var common = rows.filter(function (row) { return row[1] >= 2 })
+    var cloudRows = state.cloudExpanded ? rows : common
+    if (!state.cloudExpanded && effective && !cloudRows.some(function (row) { return row[0] === effective })) {
+      var picked = rows.filter(function (row) { return row[0] === effective })[0]
+      if (picked) cloudRows = cloudRows.concat([picked])
     }
 
-    cloud.innerHTML = rows.map(function (row) {
-      return '<button type="button" data-tag="' + escapeHTML(row[0]) + '" ' +
-        'aria-pressed="' + (state.tag === row[0]) + '" ' +
-        'style="font-size:' + sizeOf(row[1]).toFixed(1) + 'px">' +
-        escapeHTML(row[0]) + '<span class="ar-cloud-n">' + row[1] + '</span></button>'
-    }).join('')
+    cloud.innerHTML = cloudRows.map(function (row) {
+      var on = row[0] === effective
+      return '<button type="button" class="ar-cloud-tag' + (on ? ' is-on' : '') + '" data-tag="' + escapeHTML(row[0]) + '" ' +
+        'aria-pressed="' + on + '" style="font-size:' + sizeOf(row[1]).toFixed(1) + 'px">' +
+        '#' + escapeHTML(row[0]) + '<span class="ar-cloud-n">' + row[1] + '</span></button>'
+    }).join('') +
+      (rows.length > common.length
+        ? '<button type="button" class="ar-cloud-toggle" data-cloud-toggle="1">' +
+          (state.cloudExpanded ? '只看出现 ≥ 2 次的 ' + common.length + ' 个' : '显示全部 ' + rows.length + ' 个标签') + '</button>'
+        : '')
+
+    if (!effective) { results.innerHTML = ''; return }
+    var list = state.posts.filter(function (p) {
+      return (p[7] || []).indexOf(effective) !== -1 && matchesExceptTag(p)
+    }).sort(sortComparator)
+    results.className = 'ar-tag-results is-' + state.density
+    results.innerHTML = '<div class="ar-tag-head"><b>#' + escapeHTML(effective) + '</b><span>· ' + list.length + ' 篇</span></div>' +
+      (list.length
+        ? '<ul class="ar-list">' + list.map(function (p) { return '<li class="ar-item">' + itemHTML(p, state.density) + '</li>' }).join('') + '</ul>'
+        : '<p class="ar-tag-empty">该标签下暂无符合其他条件的随笔</p>')
+    bindCoverFallback(results)
   }
 
-  /* ---------------- 渲染：筛选条 / 当前筛选 / 视图切换 ---------------- */
+  /* ---------------- 渲染：图谱 ---------------- */
 
-  function renderCatbar () {
-    var bar = state.root.querySelector('#ar-catbar')
-    var html = '<button type="button" class="ar-chip" data-cat="" aria-pressed="' +
-      (state.cat === '') + '">全部<span class="ar-chip-n">' + state.posts.length + '</span></button>'
+  function graphOptions () {
+    return { showLinks: state.gLinks, showSeries: state.gSeries, hideIsolated: state.gIsolated }
+  }
 
-    sortedEntries(countBy(state.posts, 6)).forEach(function (row) {
-      html += '<button type="button" class="ar-chip" data-cat="' + escapeHTML(row[0]) + '" ' +
-        'aria-pressed="' + (state.cat === row[0]) + '">' +
-        escapeHTML(row[0]) + '<span class="ar-chip-n">' + row[1] + '</span></button>'
+  function destroyGraph () {
+    if (state.graph) {
+      state.graph.destroy()
+      state.graph = null
+    }
+    lastGraphSig = ''
+  }
+
+  function renderGraph (list) {
+    var host = state.root.querySelector('#ar-graph')
+    if (!window.BikoArchivesGraph) {
+      host.innerHTML = '<p class="ar-gempty">图谱脚本未加载，请刷新页面重试。</p>'
+      return
+    }
+    if (!state.graph) {
+      state.graph = window.BikoArchivesGraph.createGraph(host, {
+        colorFor: colorFor,
+        labelFor: function (cat) { return (state.topics[cat] && state.topics[cat].title) || cat || '未分类' },
+        options: graphOptions(),
+        onOpen: function (path) { navigate(path) },
+        onOptionsChange: function (opts) {
+          state.gLinks = !!opts.showLinks
+          state.gSeries = !!opts.showSeries
+          state.gIsolated = !!opts.hideIsolated
+          writeQuery()
+          lastGraphSig = ''
+          render()
+        }
+      })
+    }
+    var sig = list.map(function (p) { return p[0] }).join('|') + '#' + JSON.stringify(graphOptions())
+    if (sig !== lastGraphSig) {
+      lastGraphSig = sig
+      state.graph.update(list, graphOptions())
+    }
+  }
+
+  /* ---------------- 渲染：工具条 / 筛选面板 ---------------- */
+
+  function renderTabs () {
+    Array.prototype.forEach.call(state.root.querySelectorAll('.ar-tabs button'), function (b) {
+      var on = b.getAttribute('data-view') === state.view
+      b.setAttribute('aria-selected', on ? 'true' : 'false')
+      b.tabIndex = on ? 0 : -1
     })
-    bar.innerHTML = html
+    Array.prototype.forEach.call(state.root.querySelectorAll('.ar-view'), function (v) {
+      v.hidden = v.getAttribute('data-view') !== state.view
+    })
+    var densityBox = state.root.querySelector('#ar-density')
+    var graph = state.view === 'graph'
+    densityBox.classList.toggle('is-muted', graph)
+    densityBox.setAttribute('aria-hidden', graph ? 'true' : 'false')
+    Array.prototype.forEach.call(densityBox.querySelectorAll('button'), function (b) { b.disabled = graph })
   }
 
-  function renderDatebar () {
-    var years = Array.from(new Set(state.posts.map(yearOf)))
-    state.root.querySelector('#ar-datebar').innerHTML = years.map(function (year) {
-      return '<p class="ar-date-year">' + year + ' 年</p>' + monthRailHTML(year, state.posts)
-    }).join('')
-    var count = [state.cat, state.tag, state.year].filter(Boolean).length
-    state.root.querySelector('#ar-filter-count').textContent = count ? ' · ' + count + ' 项' : ''
+  function renderDensity () {
+    Array.prototype.forEach.call(state.root.querySelectorAll('#ar-density button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-density') === state.density ? 'true' : 'false')
+    })
+  }
+
+  function renderSort () {
+    var label = state.sort === 'published' ? '最新发布' : '最近更新'
+    state.root.querySelector('#ar-sort-label').textContent = label
+    var densityLabel = state.density === 'compact' ? '紧凑' : state.density === 'standard' ? '标准' : '网格'
+    var densitySpan = state.root.querySelector('#ar-sort-density')
+    if (densitySpan) densitySpan.textContent = densityLabel
+    var btn = state.root.querySelector('#ar-sort')
+    btn.setAttribute('aria-expanded', state.sortOpen ? 'true' : 'false')
+    var menu = state.root.querySelector('#ar-sortmenu')
+    menu.hidden = !state.sortOpen
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-sort]'), function (item) {
+      item.setAttribute('aria-checked', item.getAttribute('data-sort') === state.sort ? 'true' : 'false')
+    })
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-density]'), function (item) {
+      item.setAttribute('aria-checked', item.getAttribute('data-density') === state.density ? 'true' : 'false')
+    })
+  }
+
+  function renderSummary () {
+    var box = state.root.querySelector('#ar-summary')
+    var total = state.posts.length
+    var hit = filtered().length
+    if (activeFilterCount()) {
+      box.innerHTML = '命中 <b>' + hit + '</b> / ' + total + ' 篇'
+    } else {
+      var cats = state.stats ? state.stats.cats : countBy(state.posts, 6).size
+      var tags = state.stats ? state.stats.tags : countBy(state.posts, 7).size
+      box.textContent = total + ' 篇 · ' + cats + ' 专题 · ' + tags + ' 标签'
+    }
+  }
+
+  function activeChipsHTML () {
+    var chips = []
+    if (state.cat) {
+      chips.push('<button type="button" class="ar-actchip" data-clear="cat" aria-label="取消分类筛选：' + escapeHTML(state.cat) + '">' +
+        '<span class="ar-dot" style="background:' + colorFor(state.cat).fg + '"></span>' + escapeHTML(state.cat) + '<i class="fas fa-times" aria-hidden="true"></i></button>')
+    }
+    if (state.tag) {
+      chips.push('<button type="button" class="ar-actchip" data-clear="tag" aria-label="取消标签筛选：' + escapeHTML(state.tag) + '">#' + escapeHTML(state.tag) + '<i class="fas fa-times" aria-hidden="true"></i></button>')
+    }
+    if (state.year) {
+      chips.push('<button type="button" class="ar-actchip" data-clear="year" aria-label="取消年份筛选：' + escapeHTML(state.year) + '">' + escapeHTML(state.year) + ' 年<i class="fas fa-times" aria-hidden="true"></i></button>')
+    }
+    if (!chips.length) return ''
+    var shown = chips.slice(0, 2)
+    if (chips.length > 2) {
+      shown.push('<button type="button" class="ar-actchip is-more" data-open-panel="1" aria-label="查看全部已选条件">+' + (chips.length - 2) + '</button>')
+    }
+    return shown.join('')
   }
 
   function renderActive () {
     var box = state.root.querySelector('#ar-active')
-    var parts = []
-
-    if (state.cat) {
-      parts.push('<span class="ar-active-tag">分类：' + escapeHTML(state.cat) +
-        '<button type="button" data-clear="cat" aria-label="取消分类筛选">' +
-        '<i class="fas fa-times"></i></button></span>')
-    }
-    if (state.tag) {
-      parts.push('<span class="ar-active-tag">标签：#' + escapeHTML(state.tag) +
-        '<button type="button" data-clear="tag" aria-label="取消标签筛选">' +
-        '<i class="fas fa-times"></i></button></span>')
-    }
-    if (state.year) {
-      parts.push('<span class="ar-active-tag">' +
-        (state.month ? state.year + ' 年 ' + state.month + ' 月' : state.year + ' 年') +
-        '<button type="button" data-clear="ym" aria-label="取消年月筛选">' +
-        '<i class="fas fa-times"></i></button></span>')
-    }
-    if (parts.length) parts.push('<span>共 ' + filtered().length + ' 篇</span>')
-    box.innerHTML = parts.join('')
-    box.hidden = !parts.length
+    var html = activeChipsHTML()
+    box.innerHTML = html
+    box.hidden = !html
   }
 
-  // 密度切换：紧凑（一屏看完一年）/ 标准（带摘要卡片）/ 网格（封面平铺）
-  function renderDensity () {
-    var box = state.root.querySelector('#ar-density')
-    var labels = { compact: '紧凑', standard: '标准', grid: '网格' }
-    var icons = { compact: 'fa-list', standard: 'fa-list-ul', grid: 'fa-table-cells-large' }
-    box.innerHTML = DENSITIES.map(function (d) {
-      return '<button type="button" data-density="' + d + '" ' +
-        'aria-pressed="' + (state.density === d) + '" title="' + labels[d] + ' 视图">' +
-        '<i class="fas ' + icons[d] + '" aria-hidden="true"></i>' +
-        '<span>' + labels[d] + '</span></button>'
+  function renderMoreBtn () {
+    var btn = state.root.querySelector('#ar-morebtn')
+    var count = activeFilterCount()
+    var badge = state.root.querySelector('#ar-more-n')
+    btn.classList.toggle('is-open', state.panelOpen)
+    btn.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false')
+    state.root.querySelector('#ar-morebtn-text').textContent = state.panelOpen ? '收起' : '更多筛选'
+    badge.hidden = !count
+    badge.textContent = count ? String(count) : ''
+    var panel = state.root.querySelector('#ar-panel')
+    panel.hidden = !state.panelOpen
+  }
+
+  function renderPanel () {
+    var root = state.root
+    var stats = state.stats || {}
+    var total = state.posts.length
+    var cats = countBy(state.posts, 6)
+    var tags = countBy(state.posts, 7)
+    var years = Array.from(new Set(state.posts.map(yearOf))).sort(function (a, b) { return b - a })
+
+    root.querySelector('#ar-stats').innerHTML =
+      '<div class="ar-stat"><b>' + total + '</b><span>篇文章</span></div>' +
+      '<div class="ar-stat"><b>' + (stats.cats !== undefined ? stats.cats : cats.size) + '</b><span>个专题</span></div>' +
+      '<div class="ar-stat"><b>' + (stats.tags !== undefined ? stats.tags : tags.size) + '</b><span>个标签</span></div>' +
+      '<div class="ar-stat"><b>' + (years.length ? years[years.length - 1] + (years.length > 1 ? '–' + years[0] : '') : '—') + '</b><span>年份跨度</span></div>'
+
+    var catHTML = '<button type="button" class="ar-chip" data-cat="" aria-pressed="' + (state.cat === '') + '">全部<i>' + total + '</i></button>'
+    sortedEntries(cats).forEach(function (row) {
+      catHTML += '<button type="button" class="ar-chip" data-cat="' + escapeHTML(row[0]) + '" aria-pressed="' + (state.cat === row[0]) + '">' +
+        '<span class="ar-dot" style="background:' + colorFor(row[0]).fg + '"></span>' + escapeHTML(row[0]) + '<i>' + row[1] + '</i></button>'
+    })
+    root.querySelector('#ar-catbar').innerHTML = catHTML
+
+    var yearCounts = new Map()
+    state.posts.forEach(function (p) { var y = yearOf(p); yearCounts.set(y, (yearCounts.get(y) || 0) + 1) })
+    var yearHTML = '<button type="button" class="ar-chip" data-year="" aria-pressed="' + (state.year === '') + '">全部<i>' + total + '</i></button>'
+    sortedEntries(yearCounts).forEach(function (row) {
+      yearHTML += '<button type="button" class="ar-chip" data-year="' + escapeHTML(row[0]) + '" aria-pressed="' + (state.year === row[0]) + '">' + escapeHTML(row[0]) + '<i>' + row[1] + '</i></button>'
+    })
+    root.querySelector('#ar-yearbar').innerHTML = yearHTML
+
+    var tagRows = sortedEntries(tags)
+    var commonTags = tagRows.filter(function (row) { return row[1] >= 2 })
+    var visible = state.tagExpanded ? commonTags.slice() : tagRows.slice(0, 12)
+    if (state.tag && !visible.some(function (row) { return row[0] === state.tag })) {
+      var hit = tagRows.filter(function (row) { return row[0] === state.tag })[0]
+      if (hit) visible.unshift(hit)
+    }
+    var tagHTML = visible.map(function (row) {
+      return '<button type="button" class="ar-chip" data-tag="' + escapeHTML(row[0]) + '" aria-pressed="' + (state.tag === row[0]) + '">#' + escapeHTML(row[0]) + '<i>' + row[1] + '</i></button>'
     }).join('')
+    if (tagRows.length > 12) {
+      tagHTML += '<button type="button" class="ar-chip is-more" data-tag-toggle="1">' +
+        (state.tagExpanded ? '收起标签' : '展开更多标签（共 ' + tagRows.length + ' 个）') + '<i class="fas fa-chevron-' + (state.tagExpanded ? 'up' : 'down') + '" aria-hidden="true"></i></button>'
+    }
+    root.querySelector('#ar-tagbar').innerHTML = tagHTML
+
+    root.querySelector('#ar-shown').textContent = filtered().length
+    root.querySelector('#ar-total').textContent = total
+    root.querySelector('#ar-clearall').disabled = activeFilterCount() === 0
   }
 
-  function renderViews () {
-    Array.prototype.forEach.call(state.root.querySelectorAll('.ar-view'), function (v) {
-      v.hidden = v.getAttribute('data-view') !== state.view
-    })
-    Array.prototype.forEach.call(state.root.querySelectorAll('.ar-tabs button'), function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-view') === state.view ? 'true' : 'false')
-    })
+  function renderEmpty () {
+    var hit = filtered().length
+    var box = state.root.querySelector('#ar-empty')
+    var show = state.posts.length > 0 && hit === 0
+    box.hidden = !show
+    if (show) {
+      box.querySelector('p').textContent = state.q
+        ? '没有匹配「' + state.q + '」的随笔'
+        : '没有符合当前筛选的随笔'
+    }
   }
 
   function render () {
-    // 分类/标签视图是用来「选」筛选条件的，计数一律按全量算：
-    // 否则选了分类之后标签云会越点越少，自己把自己筛没。
-    state.root.querySelector('#ar-n-timeline').textContent = state.posts.length
-    state.root.querySelector('#ar-n-categories').textContent = countBy(state.posts, 6).size
-    state.root.querySelector('#ar-n-tags').textContent = countBy(state.posts, 7).size
-
-    renderViews()
+    if (!state.root) return
+    renderTabs()
     renderDensity()
-    renderCatbar()
-    renderDatebar()
+    renderSort()
+    renderSummary()
     renderActive()
-    renderTimeline()
-    renderCategories()
-    renderTags()
+    renderMoreBtn()
+    renderPanel()
+    // 只渲染当前视图：隐藏视图等切过去再画，避免三份 DOM 重复与无效开销
+    if (state.view === 'timeline') renderTimeline()
+    else if (state.view === 'categories') renderCategories()
+    else if (state.view === 'tags') renderTags()
+    renderEmpty()
 
-    var hit = filtered().length
-    var noHit = state.view === 'timeline' && hit === 0
-    state.root.querySelector('#ar-empty').hidden = !noHit
+    if (state.view === 'graph') {
+      var list = filtered()
+      if (list.length) renderGraph(list)
+      else destroyGraph()
+    } else {
+      destroyGraph()
+    }
+
     if (state.posts.length && !state.root.dataset.viewRestored) {
       state.root.dataset.viewRestored = '1'
       var saved = window.BikoView?.read('archives')
       if (saved?.query === location.search && !location.hash) window.BikoView?.restoreScroll(saved.y, state.root)
     }
-    // Keep filters available even when no article matches, so users can recover in the same panel.
   }
 
   /* ---------------- 交互 ---------------- */
@@ -473,97 +762,247 @@
     render()
   }
 
+  function navigate (path) {
+    if (window.pjax && typeof window.pjax.loadUrl === 'function') window.pjax.loadUrl(path)
+    else window.location.href = path
+  }
+
   function scrollToRoot () {
-    // 只有筛选后视野已经跑远时才滚回去，免得每点一下都跳
     var top = state.root.getBoundingClientRect().top
     if (top < -120) state.root.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  function onRootClick (e) {
-    var target = e.target.closest ? e.target.closest('button') : null
-    // 点在卡片空白处 / 锚点上时拿不到按钮，直接放过（不 preventDefault，链接照常跳转）
-    if (!target || !state.root.contains(target)) return
+  function syncSearchInput () {
+    var input = state.root.querySelector('#ar-q')
+    if (input && input.value !== state.q) input.value = state.q
+  }
 
-    // 封面和标题使用独立链接；筛选按钮只更新当前列表，不触发文章跳转。
+  function clearAll () {
+    var input = state.root.querySelector('#ar-q')
+    if (input) input.value = ''
+    apply({ cat: '', tag: '', year: '', q: '' })
+  }
+
+  function onRootClick (e) {
+    var root = state.root
+    if (!root) return
+    var target = e.target.closest ? e.target.closest('button, [data-path]') : null
+    if (!target || !root.contains(target)) return
+
+    if (target.tagName !== 'BUTTON') {
+      // 点在卡片空白处：走卡片跳转；点在链接 / 按钮上交给默认行为
+      if (e.target.closest('a, button')) return
+      var path = target.getAttribute('data-path')
+      if (path) navigate(path)
+      return
+    }
+
     e.preventDefault()
     e.stopPropagation()
 
-    if (target.hasAttribute('data-close-filters')) {
-      state.root.querySelector('#ar-filters').open = false
-      state.root.querySelector('#ar-filters summary').focus()
+    if (target.id === 'ar-morebtn' || target.hasAttribute('data-open-panel')) {
+      state.panelOpen = target.hasAttribute('data-open-panel') ? true : !state.panelOpen
+      renderMoreBtn()
+      renderPanel()
       return
     }
-    if (target.hasAttribute('data-reset-filters')) return apply({ cat: '', tag: '', year: '', month: '' })
+    if (target.id === 'ar-sort') {
+      state.sortOpen = !state.sortOpen
+      renderSort()
+      return
+    }
+    var sort = target.getAttribute('data-sort')
+    if (sort) {
+      state.sortOpen = false
+      rememberSort(sort)
+      apply({ sort: sort })
+      return
+    }
+    if (target.hasAttribute('data-tag-toggle')) {
+      state.tagExpanded = !state.tagExpanded
+      renderPanel()
+      return
+    }
+    if (target.hasAttribute('data-cloud-toggle')) {
+      state.cloudExpanded = !state.cloudExpanded
+      renderTags()
+      return
+    }
+    if (target.id === 'ar-clearall' || target.id === 'ar-reset') {
+      clearAll()
+      return
+    }
+    if (target.id === 'ar-more') {
+      state.limit += PAGE_SIZE
+      renderTimeline()
+      renderPanel()
+      return
+    }
 
-    // 切换视图（三个 tab）
     var view = target.getAttribute('data-view')
     if (view) {
       apply({ view: view })
       return
     }
 
-    // 切换密度：只换渲染，不动筛选条件；记住选择供下次访问
     var density = target.getAttribute('data-density')
     if (density) {
+      state.sortOpen = false
       rememberDensity(density)
       densityTouched = true
       apply({ density: density })
       return
     }
 
-    // 月份链路：点一下把该月设为筛选，再点一次取消
-    var month = target.getAttribute('data-month')
-    if (month) {
-      var year = target.getAttribute('data-year')
-      var same = state.year === year && state.month === month
-      apply({ year: same ? '' : year, month: same ? '' : month })
-      scrollToRoot()
-      return
-    }
-
-    // 卡片上的「+N」：就地展开剩余标签，不参与筛选
     if (target.hasAttribute('data-expand')) {
-      var card = target.closest('.ar-card')
-      var path = card ? card.getAttribute('data-path') : ''
-      if (path) {
-        // 记在路径上再重画：切密度、换筛选之后展开状态也不会丢
-        if (expandedTags[path]) delete expandedTags[path]
-        else expandedTags[path] = true
-        renderTimeline()
+      var card = target.closest('[data-path]')
+      var cardPath = card ? card.getAttribute('data-path') : ''
+      if (cardPath) {
+        if (expandedTags[cardPath]) delete expandedTags[cardPath]
+        else expandedTags[cardPath] = true
+        render()
       }
       return
     }
 
-    // 卡片 / 磁贴 / 筛选条上的分类：同一个再点一次＝取消
+    var catMore = target.getAttribute('data-cat-more')
+    if (catMore) {
+      if (state.expandedCats[catMore]) delete state.expandedCats[catMore]
+      else state.expandedCats[catMore] = true
+      renderCategories()
+      return
+    }
+
+    var year = target.getAttribute('data-year')
+    if (target.hasAttribute('data-year')) {
+      apply({ year: state.year === year ? '' : year })
+      scrollToRoot()
+      return
+    }
+
     if (target.hasAttribute('data-cat')) {
       var cat = target.getAttribute('data-cat')
-      apply({ cat: state.cat === cat ? '' : cat, view: 'timeline' })
+      apply({ cat: state.cat === cat ? '' : cat })
       scrollToRoot()
       return
     }
 
-    // 卡片 / 标签云上的标签
     if (target.hasAttribute('data-tag')) {
       var tag = target.getAttribute('data-tag')
-      apply({ tag: state.tag === tag ? '' : tag, view: 'timeline' })
+      apply({ tag: state.tag === tag ? '' : tag })
       scrollToRoot()
       return
     }
 
-    // 取消某一条筛选
     var clear = target.getAttribute('data-clear')
     if (clear === 'cat') return apply({ cat: '' })
     if (clear === 'tag') return apply({ tag: '' })
-    if (clear === 'ym') return apply({ year: '', month: '' })
+    if (clear === 'year') return apply({ year: '' })
+    if (clear === 'q') {
+      var input = state.root.querySelector('#ar-q')
+      if (input) input.value = ''
+      return apply({ q: '' })
+    }
+  }
+
+  function onRootInput (e) {
+    if (e.target && e.target.id === 'ar-q') {
+      var value = e.target.value.trim()
+      if (searchTimer) clearTimeout(searchTimer)
+      searchTimer = setTimeout(function () {
+        searchTimer = 0
+        if (state.q === value) return
+        apply({ q: value })
+      }, 200)
+    }
+  }
+
+  function onRootKeydown (e) {
+    var tabs = e.target.closest ? e.target.closest('.ar-tabs') : null
+    if (tabs && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      var btns = Array.prototype.slice.call(tabs.querySelectorAll('button'))
+      var i = btns.indexOf(document.activeElement)
+      if (i === -1) return
+      e.preventDefault()
+      var next = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]
+      next.focus()
+      next.click()
+    }
+  }
+
+  /* ---------------- document 级监听（成对管理） ---------------- */
+
+  var listening = false
+
+  function onDocClick (event) {
+    // 点击排序菜单外部 → 收起
+    if (state.sortOpen && state.root && !event.target.closest('.ar-sort')) {
+      state.sortOpen = false
+      renderSort()
+    }
+  }
+
+  function onDocKeydown (event) {
+    if (!state.root || !state.root.isConnected) return
+    var target = event.target
+    var typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+
+    if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      var input = state.root.querySelector('#ar-q')
+      if (input) {
+        event.preventDefault()
+        input.focus()
+        input.select()
+      }
+      return
+    }
+    if (event.key === 'Escape') {
+      if (target && target.id === 'ar-q') {
+        if (target.value) {
+          target.value = ''
+          if (state.q) apply({ q: '' })
+        }
+        target.blur()
+        event.preventDefault()
+        return
+      }
+      if (state.sortOpen) {
+        state.sortOpen = false
+        renderSort()
+        var sortBtn = state.root.querySelector('#ar-sort')
+        if (sortBtn) sortBtn.focus()
+        return
+      }
+      if (state.panelOpen) {
+        state.panelOpen = false
+        renderMoreBtn()
+        renderPanel()
+        var moreBtn = state.root.querySelector('#ar-morebtn')
+        if (moreBtn) moreBtn.focus()
+        event.preventDefault()
+      }
+    }
+  }
+
+  function attachOnce () {
+    if (listening) return
+    listening = true
+    document.addEventListener('click', onDocClick)
+    document.addEventListener('keydown', onDocKeydown)
+  }
+
+  function detach () {
+    state.root = null
+    if (searchTimer) { clearTimeout(searchTimer); searchTimer = 0 }
+    destroyGraph()
+    document.removeEventListener('click', onDocClick)
+    document.removeEventListener('keydown', onDocKeydown)
+    listening = false
   }
 
   /* ---------------- 顶栏高亮 ---------------- */
 
-  var navItem = null
-
   function refreshNavHighlight () {
-    // 顶栏由 scripts/biko-index.js 在构建期渲染好，并放在 pjax 不会替换的位置：
-    // 进 /archives/ 时补点亮「文章」（例如从 /tags/xx/ 重定向进来）。
     var items = document.querySelectorAll('#menu-container .menu-item-main')
     if (!items.length) return
     if (!navItem) {
@@ -575,36 +1014,14 @@
     navItem.classList.add('is-active')
   }
 
-  /* ---------------- 启动 / 卸载 ---------------- */
+  /* ---------------- 启动 ---------------- */
 
-  // 本页每次「活着」期间只绑定一次监听（绑在 document/window 上，
-  // pjax 换掉 #body-wrap 时不会跟着消失，所以需要自己管理生命周期）
-  var listening = false
-  function closeFilters (restoreFocus) {
-    var panel = state.root && state.root.querySelector('#ar-filters')
-    if (!panel || !panel.open) return
-    panel.open = false
-    if (restoreFocus) panel.querySelector('summary').focus()
-  }
-  function onFilterOutsideClick (event) {
-    if (!event.target.closest('#ar-filters')) closeFilters(false)
-  }
-  function onFilterEscape (event) {
-    if (event.key === 'Escape') closeFilters(true)
-  }
-
-  function attachOnce () {
-    if (listening) return
-    listening = true
-    document.addEventListener('click', onFilterOutsideClick)
-    document.addEventListener('keydown', onFilterEscape)
-  }
-
-  function detach () {
-    state.root = null
-    document.removeEventListener('click', onFilterOutsideClick)
-    document.removeEventListener('keydown', onFilterEscape)
-    listening = false
+  function bindRootOnce (root) {
+    if (root.dataset.arBound === '1') return
+    root.dataset.arBound = '1'
+    root.addEventListener('click', onRootClick)
+    root.addEventListener('input', onRootInput)
+    root.addEventListener('keydown', onRootKeydown)
   }
 
   function boot () {
@@ -616,39 +1033,12 @@
     var savedView = window.BikoView?.read('archives')
     if (root.dataset.arBound !== '1' && !location.search && savedView?.query) history.replaceState(history.state, '', location.pathname + savedView.query)
     window.BikoView?.register('archives', function () { return { query: location.search, limit: state.limit, y: window.scrollY } })
-    // 先把「本页活着」这件事登记好，再处理查询串与数据；
-    // 这样 pjax / popstate 改 ?view= 时能立刻被接到（见下面的签名比对）
     attachOnce()
     readQuery()
     if (savedView?.query === location.search && Number.isFinite(savedView.limit)) state.limit = Math.max(PAGE_SIZE, Math.min(savedView.limit, 500))
     refreshNavHighlight()
-
-    // 同一份 DOM 上不要重复绑定
-    if (root.dataset.arBound !== '1') {
-      root.dataset.arBound = '1'
-
-      root.addEventListener('click', onRootClick)
-      root.querySelector('#ar-more').addEventListener('click', function () {
-        state.limit += PAGE_SIZE
-        renderTimeline()
-      })
-      root.querySelector('#ar-reset').addEventListener('click', function () {
-        apply({ cat: '', tag: '', year: '', month: '' })
-      })
-
-      // ← → 在三个视图之间切换
-      var tabs = root.querySelector('.ar-tabs')
-      tabs.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
-        var btns = Array.prototype.slice.call(tabs.querySelectorAll('button'))
-        var i = btns.indexOf(document.activeElement)
-        if (i === -1) return
-        e.preventDefault()
-        var next = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]
-        next.focus()
-        next.click()
-      })
-    }
+    bindRootOnce(root)
+    syncSearchInput()
 
     if (state.posts.length) {
       render()
@@ -656,69 +1046,62 @@
     }
 
     root.setAttribute('aria-busy', 'true')
-    render()
+    state.loading = true
+    renderSkeleton()
+    renderEmpty()
     var loading = root.querySelector('#ar-loading')
-    loading.hidden = false
-    loading.setAttribute('role', 'status')
-    loading.setAttribute('aria-live', 'polite')
+    if (loading) {
+      loading.hidden = false
+      loading.setAttribute('role', 'status')
+      loading.setAttribute('aria-live', 'polite')
+    }
     root.querySelector('#ar-empty').hidden = true
+
     loadIndex()
       .then(function (data) {
-        if (state.root !== root || !root.isConnected) return // 数据回来前已经切走，别覆盖新页面
-        state.posts = (data.posts || []).slice().sort(function (a, b) { return b[3] - a[3] })
+        if (state.root !== root || !root.isConnected) return
+        state.loading = false
+        state.posts = (data.posts || []).slice()
         state.topics = data.topics || {}
+        state.stats = data.stats || null
         root.removeAttribute('aria-busy')
-        loading.hidden = true
+        if (loading) loading.hidden = true
         root.querySelector('#ar-empty').innerHTML = root._initialEmpty
         render()
       })
       .catch(function () {
         if (state.root !== root || !root.isConnected) return
+        state.loading = false
         root.removeAttribute('aria-busy')
-        loading.hidden = true
+        if (loading) loading.hidden = true
         var box = root.querySelector('#ar-empty')
         box.hidden = false
         box.setAttribute('role', 'status')
-        box.innerHTML = '<p>文章暂时加载失败，请检查网络后重试。</p><button class="ui-retry" type="button">重试</button>'
+        box.innerHTML = '<p>文章暂时加载失败，请检查网络后重试。</p><button class="ar-retry ui-retry" type="button">重试</button>'
         box.querySelector('button').onclick = function () { boot() }
       })
   }
 
-  /**
-   * 地址栏里的查询串与当前 state 不一致时，重读并重画。
-   *
-   * 为什么需要这一步：
-   *   - pjax 只比较「路径」，从 /tags/ 跳到 /archives/?view=tags 这种
-   *     查询串变化不会触发换页（pjax 认为已经在目标路径上了），
-   *     页面上还是旧视图；
-   *   - 同理浏览器前进/后退改的也可能只是查询串。
-   * 两个入口（pjax:complete / popstate）都走这里，行为一致。
-   */
   function syncFromUrl () {
     var root = document.querySelector(ROOT_SEL)
     if (!root) { detach(); return }
     if (!state.root) { boot(); return }
     if (querySignature(location.search) === signatureOf(state)) return
     readQuery()
+    syncSearchInput()
     render()
   }
 
   function onPjax () {
-    // pjax 换页后 DOM 已换新，boot 内部会拿新的 #ar-root
     if (!document.querySelector(ROOT_SEL)) { detach(); navItem = null; return }
     boot()
     syncFromUrl()
   }
 
-  function onPop () {
-    syncFromUrl()
-  }
+  function onPop () { syncFromUrl() }
 
-  // Keep exactly one route listener alive; only page-specific handlers detach.
-  // Pjax may evaluate this script again when returning to archives.
   window.BikoArchives = { refresh: onPjax }
   document.addEventListener('pjax:complete', onPjax)
-  // Browser history events are dispatched on window, not document.
   window.addEventListener('popstate', onPop)
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, { once: true })
