@@ -4064,3 +4064,89 @@ body.home-dashboard .dash-calendar__lunar {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* ============================================================
+ * 深色模式图像遮罩修正（2026-12）
+ * 图像遮罩必须使用固定的深色语义令牌，不能使用会随主题反相的
+ * --rdx-slate-a* 文字透明色阶，否则 dark 下会叠加浅色雾面。
+ * ============================================================ */
+html[data-theme="dark"] body.home-dashboard .dash-veil {
+  background: rgba(3, 7, 16, .46);
+}
+
+/* 轮播：只压暗图片底部的文字区域，保留顶部图片亮度与细节。 */
+html[data-theme="dark"] body.home-dashboard .dash-slider .blog-slider__img::after {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 8, 18, .06) 0%,
+    rgba(3, 8, 18, .18) 34%,
+    rgba(3, 8, 18, .58) 68%,
+    rgba(3, 8, 18, .84) 100%
+  );
+}
+
+/* 工作日历：保留插画色彩，底部渐进压暗以保证日期信息可读。 */
+html[data-theme="dark"] body.home-dashboard .dash-card.dash-calendar {
+  background: #111923;
+}
+html[data-theme="dark"] body.home-dashboard .dash-calendar::after {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 11, 22, .18) 0%,
+    rgba(5, 11, 22, .42) 48%,
+    rgba(5, 11, 22, .78) 100%
+  );
+}
+
+/* 每日拾光 / NMR 日报 / 文献雷达：左侧文字区保持深色，右侧插画不整体压黑。 */
+html[data-theme="dark"] body.home-dashboard .dash-ai__veil {
+  background: linear-gradient(
+    to right,
+    rgba(4, 9, 19, .88) 0%,
+    rgba(4, 9, 19, .72) 34%,
+    rgba(4, 9, 19, .38) 66%,
+    rgba(4, 9, 19, .10) 100%
+  );
+}
+html[data-theme="dark"] body.home-dashboard .dash-ai__poster-top,
+html[data-theme="dark"] body.home-dashboard .dash-ai__stats {
+  color: rgba(245, 248, 255, .86);
+}
+html[data-theme="dark"] body.home-dashboard .dash-ai__tag {
+  color: #d7e8ff;
+  border-color: rgba(173, 205, 245, .38);
+  background: rgba(55, 91, 137, .34);
+}
+
+/* 网站信息卡：与日历卡使用同一套深色遮罩逻辑，保留背景图层次。 */
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo {
+  background: #111923;
+}
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo::after {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 11, 22, .20) 0%,
+    rgba(5, 11, 22, .46) 55%,
+    rgba(5, 11, 22, .78) 100%
+  );
+}
+
+/* 深色模式下信息卡内的细线与文字保持稳定对比度。 */
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo .dash-card__head {
+  color: #f0f4fa;
+  border-bottom-color: rgba(210, 225, 245, .18);
+}
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo .dash-card__head i {
+  color: #b9d6f5;
+}
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo__row {
+  border-bottom-color: rgba(210, 225, 245, .16);
+}
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo__key {
+  color: rgba(232, 239, 249, .72);
+}
+html[data-theme="dark"] body.home-dashboard .dash-siteinfo__val {
+  color: #f4f7fc;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .52);
+}
